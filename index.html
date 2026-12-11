@@ -495,6 +495,9 @@ html.lsub #lobby button.shc.soon{filter:grayscale(.6) brightness(.8);border-styl
 #hs .hcard .hcl .e{background:#000b;border:max(1px,.12cqw) solid #ffd54a;border-radius:99px;padding:.2cqw .9cqw;color:#ffe28a}
 #hs .hcard .hcl .dzc{margin:0;background:#000b;border-radius:.6cqw;padding:.2cqw .8cqw;font-size:1.25cqw;white-space:nowrap}
 #stg .dzh{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px}#stg .dzh .dzc{margin:0;font-size:15px}
+#frpop{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;display:flex;gap:12px;align-items:center;max-width:min(92vw,520px);padding:12px 16px;background:#0b1f5ef5;border:3px solid #ffd54a;border-radius:16px;color:#fff;box-shadow:0 8px 30px #000b;font-size:15px}#frpop[hidden]{display:none}#frpop>i{width:46px;height:46px;flex:none;border-radius:10px;background-color:#0c2c7a}#frpop .row{margin:8px 0 0;gap:8px}#frpop b{color:#ffe066}
+#frtip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:61;padding:10px 18px;background:#0b1f5ef5;border:2px solid #8fe3ff;border-radius:14px;color:#fff;font-weight:700;box-shadow:0 6px 20px #000a}#frtip[hidden]{display:none}
+.fri .fst{display:block;font-size:12px}.fri .fst em{font-style:normal}.fri .fst em.on{color:#7dff9a}.fri .fst em.off{color:#9aa7c4}.fri.fon>i{box-shadow:0 0 0 2px #4be07a}.frbd{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#ff3b4e;color:#fff;font-size:13px;text-align:center}
 </style></head><body>
 <div id="intro"><canvas id="ic"></canvas><div class="pak"><i>&lt;&lt;</i> PRESS ANY KEY <i class="r">&gt;&gt;</i></div></div><div id="lobby"></div><div id="game" hidden><div id="stg">
 <canvas id="c" width="1920" height="1080"></canvas>
@@ -1094,7 +1097,7 @@ function putUnit(res,prefer){
   if(res.g<=1){const k=S.slots.findIndex(x=>stkRoom(x,res));if(k>=0){S.slots[k].c=cOf(S.slots[k])+1;return k}}
   let i=(prefer!=null&&!S.slots[prefer])?prefer:S.slots.indexOf(null);if(i<0)return -1;S.slots[i]={n:res.n,g:res.g,cd:0,c:1};return i}
 function summon(){
-  if(S.over)return;if(S.spv>=0){S.spv=-1;spvUi()}
+  if(S.over)return;if(S.spv>=0)spvOff();
   if(S.gold<SUMC){S.msg='데이터가 부족합니다.';sfx('deny');return}
   const x=Math.random();let u;
   if(x<.8){ /* 소환 확률: 성장기 80% / 성숙기 20% (완전체는 소환 불가) */
@@ -1316,7 +1319,7 @@ function szBadge(){const Z=S.z;if(!Z)return;const e=$('szb');if(e){e.textContent
  if(sg!==Z.sg){Z.sg=sg;const all=Z.done>=SZ.length;document.querySelectorAll('#stg .pt .pr').forEach((e,i)=>{const l=Z.L[i];if(!l)return;let n=e.querySelector('.szn');if(!n){n=document.createElement('em');n.className='szn';e.appendChild(n)}
   const c=l.u.filter(Boolean).length;n.textContent=all?'✔':c+'/'+SZLIM;n.hidden=!(SZON[i]&&(c||all));n.classList.toggle('ok',all)})}}
 /* 스토리 화면 켜고 끄기 (맵 중앙의 내 라인 ↔ 스토리존) */
-function szView(on){if(!S.z)return;if(S.spv>=0){S.spv=-1;SPC=null;spvUi()}S.sv=on===undefined?!S.sv:!!on;if(S.sv)S.z.vt=performance.now();S.sel=-1;S.ask=null;S.lack=null;S.zq=null;S.zl=null;DRG=null;SZD=null;S.z.sel=null;S.z.dsel=0;szHex(-1,0);
+function szView(on){if(!S.z)return;if(S.spv>=0)spvOff();S.sv=on===undefined?!S.sv:!!on;if(S.sv)S.z.vt=performance.now();S.sel=-1;S.ask=null;S.lack=null;S.zq=null;S.zl=null;DRG=null;SZD=null;S.z.sel=null;S.z.dsel=0;szHex(-1,0);
  S.msg=S.sv?(szN()>1?'스토리존 — 마왕을 1단계부터 차례로 격파! 최다 피해 자리에 보상 추가 · 유닛을 누르면 정보 · 우측으로 끌면 회수':'스토리존 — 유닛 3마리로 마왕 '+SZ.length+'체를 1단계부터 차례로 격파! 유닛을 누르면 정보 · 우측으로 끌면 회수'):'';szBadge()}
 /* 필드 공식과 같은 기본 공격 DPS (보스 방어력 적용 전) */
 function szDps(u){const T=st(u),K=SK[u.n],ro=T.ro,per=K?T.atk*T.f:T.dps/T.rate*(ro==='aoe'?.6:ro==='slow'?.5:ro==='pierce'?.8:1);return per*T.rate*(1+SYN.sp)*enhK(u)*(1+SYN.at)*awk(u)}
@@ -2029,7 +2032,7 @@ async function clProf(){ /* 내 닉네임·코드·대표 디지몬을 공개 �
    if(!hit.length)break;A.code=frCode();ch=1}
   if(CL.u!==u){CL.pf=0;return}
   const F=CL.F,fs=F.fs;
-  await clTO(fs.setDoc(fs.doc(F.db,'profiles',u.uid),{nick,nl:nick.toLowerCase(),code:A.code,rep:A.rep,re:A.enh[A.rep]||0,ut:Date.now()}));
+  await clTO(fs.setDoc(fs.doc(F.db,'profiles',u.uid),{nick,nl:nick.toLowerCase(),code:A.code,rep:A.rep,re:A.enh[A.rep]||0,ut:Date.now()},{merge:true}));FRX.t=0; /* merge: 친구 요청·접속 상태 같은 다른 칸은 지우지 않음 */
   CL.psig=sig();if(ch)save();if(PANEL==='pf'||PANEL==='fr')renderLobby()
  }catch(e){}
  CL.pf=0}
@@ -2047,25 +2050,100 @@ async function frAdd(){
   if(!f)frMsg('찾을 수 없어요. 닉네임과 코드를 다시 확인해 주세요.');
   else if(f.id===CL.u.uid)frMsg('내 계정이에요.');
   else if((A.fl||[]).some(x=>x.u===f.id))frMsg('이미 친구예요.');
-  else{A.fl=[...(A.fl||[]),{u:f.id,n:f.nick,c:f.code,r:f.rep,e:f.re|0}];save();FRS.msg=f.nick+' #'+f.code+' 님을 친구로 추가했어요!';FRS.busy=0;if($('frn'))$('frn').value=$('frc').value='';return frRe()}
+   else if(FRX.in[f.id]){FRS.busy=0;if($('frn'))$('frn').value=$('frc').value='';return frAcc(f.id)} /* 상대가 먼저 요청했으면 바로 친구 */
+   else if((A.fo||[]).length>=20&&!(A.fo||[]).some(x=>x.u===f.id))frMsg('보낸 요청이 너무 많아요. 보낸 요청을 정리해 주세요.');
+   else{const ok=await pfUpd({['rq.'+f.id]:Date.now()});
+    if(!ok)frMsg('요청을 보내지 못했어요. 잠시 뒤에 다시 해 주세요.');
+    else{A.fo=[...(A.fo||[]).filter(x=>x.u!==f.id),{u:f.id,n:f.nick,c:f.code,r:f.rep,e:f.re|0,t:Date.now()}];save();FRS.msg=f.nick+' #'+f.code+' 님에게 친구 요청을 보냈어요! 상대가 수락하면 친구가 돼요.';FRS.busy=0;if($('frn'))$('frn').value=$('frc').value='';return frRe()}}
+  
  }catch(e){frMsg(e&&e.code==='permission-denied'?'Firestore 규칙에서 막혔어요(규칙에 profiles를 추가해야 해요)':navigator.onLine?'친구를 찾지 못했어요. 잠시 뒤에 다시 해 주세요.':'오프라인이에요.')}
  FRS.busy=0}
 function frDel(u){A.fl=(A.fl||[]).filter(x=>x.u!==u);save();FRS.msg='친구를 삭제했어요.';frRe()}
 async function frLoad(){ /* 친구들의 최신 닉네임·대표 디지몬 */
  if(!frOk()||!(A.fl||[]).length)return;const F=CL.F,fs=F.fs;FRS.t=Date.now();let ch=0;
  try{await Promise.all(A.fl.map(async f=>{const d=await fs.getDoc(fs.doc(F.db,'profiles',f.u));if(!d.exists())return;const x=d.data();
-  if(f.n!==x.nick||f.c!==x.code||f.r!==x.rep||(f.e|0)!==(x.re|0)){f.n=x.nick;f.c=x.code;f.r=x.rep;f.e=x.re|0;ch=1}}));
-  if(ch){save();if(PANEL==='fr')frRe()}}catch(e){}}
+  const lv={on:x.on||0,st:x.st||'',rm:x.rm||''},o=FRX.live[f.u];if(!o||o.st!==lv.st||o.rm!==lv.rm||frOn(o)!==frOn(lv))ch=ch||2;FRX.live[f.u]=lv;
+   if(f.n!==x.nick||f.c!==x.code||f.r!==x.rep||(f.e|0)!==(x.re|0)){f.n=x.nick;f.c=x.code;f.r=x.rep;f.e=x.re|0;ch=1}}));
+  if(ch===1)save();if(ch&&PANEL==='fr'&&!lob.hidden)frRe()}catch(e){}}
 function frH(){
  if(!CL.cfg)return'<p class="small">이 화면에서는 친구 기능을 쓸 수 없어요. 게임의 웹 주소로 열어 주세요.</p>';
  if(!CL.u)return'<p>로그인하면 친구를 추가할 수 있어요.</p><div class="row"><button onclick="lgOpen()">로그인 · 계정 만들기</button></div>';
  if(!frOk())return'<p class="small">이 화면에서는 친구 기능을 쓸 수 없어요. 게임의 웹 주소로 열어 주세요.</p>';
- if(Date.now()-FRS.t>60000)setTimeout(frLoad,0);
+ if(Date.now()-FRS.t>20000)setTimeout(frLoad,0);
  const L=A.fl||[];
  return `<div class="frw"><p class="frme">${!A.nset?'친구 기능은 닉네임을 정해야 써요. <button class="sm" onclick="NKM=\'\';showLobby(\'pf\')">닉네임 정하기</button>':A.code?'내 코드 <b>'+clE(A.nick)+' #'+A.code+'</b>':'코드 만드는 중…'}</p>
  <h3>친구 추가</h3><div class="frm"><input class="frn" id="frn" placeholder="닉네임" maxlength="10" aria-label="친구 닉네임" autocomplete="off"><span>#</span><input class="frc" id="frc" placeholder="코드" inputmode="numeric" maxlength="5" aria-label="친구 코드" autocomplete="off"><button class="sm" onclick="frAdd()">추가</button></div>
  <p class="frmsg" id="frmsg">${clE(FRS.msg||'친구의 닉네임과 코드(4자리)를 둘 다 입력해 주세요.')}</p>
- <h3>친구 ${L.length}명</h3>${L.length?L.map(f=>`<div class="fri"><i${pic(f.r)}></i><div><b>${clE(f.n)} <small>#${clE(f.c)}</small></b>대표 ${clE(f.r||'-')} +${f.e|0}강</div><button class="sm" onclick="frDel('${clE(f.u)}')">삭제</button></div>`).join(''):'<p class="small">아직 친구가 없어요.</p>'}</div>`}
+ ${frReqH()}<h3>친구 ${L.length}명 <small>· 접속 ${L.filter(f=>frOn(FRX.live[f.u])).length}명</small></h3>${L.length?[...L].sort((a,b)=>frOn(FRX.live[b.u])-frOn(FRX.live[a.u])).map(f=>{const lv=FRX.live[f.u],on=frOn(lv);return `<div class="fri${on?' fon':''}"><i${pic(f.r)}></i><div><b>${clE(f.n)} <small>#${clE(f.c)}</small></b><span class="fst">${frStT(lv)}</span> · 대표 ${clE(f.r||'-')} +${f.e|0}강</div>${frBtn(f.u,lv)}<button class="sm" onclick="frDel('${clE(f.u)}')">삭제</button></div>`}).join(''):'<p class="small">아직 친구가 없어요.</p>'}</div>`}
+/* ===== 친구: 접속 상태 · 친구 요청(수락/거절) · 초대/같이하기 — 모두 내 공개 프로필(profiles/{내 uid})에만 써요
+   on: 마지막 접속 시각 · st: lobby|wait|q|game|mp|off · rm: 들어올 수 있는 대기 방 코드 · lv: 내 라인 실시간(구경용)
+   rq.{상대}: 친구 요청 · an.{상대}: 수락 · rj.{상대}: 거절 · iv.{상대}: {c:방 코드, t} 초대 — 상대는 자기 uid로 검색해서 받아요 */
+const FRX={ls:null,uid:'',in:{},iv:{},ivx:{},ivo:{},st:'',rm:'',t:0,live:{}};
+const frOn=x=>!!x&&x.st!=='off'&&Date.now()-(x.on||0)<150000;
+const frStT=x=>{if(!frOn(x)){const m=x&&x.on?Math.floor((Date.now()-x.on)/6e4):-1;return '<em class="off">⚫ 오프라인'+(m<0?'':m<60?' · '+Math.max(1,m)+'분 전':m<1440?' · '+Math.floor(m/60)+'시간 전':' · '+Math.floor(m/1440)+'일 전')+'</em>'}
+  return '<em class="on">'+({wait:'🏠 방에서 기다리는 중',q:'⚡ 빠른 대전 찾는 중',game:'🎮 솔로 게임 중',mp:'🌐 멀티 게임 중'}[x.st]||'🟢 접속 중')+'</em>'};
+async function pfUpd(o){if(!frOk()||!A.nset||!A.code||!CL.psig)return false;const F=CL.F;try{await clTO(F.fs.updateDoc(F.fs.doc(F.db,'profiles',CL.u.uid),o));return true}catch(e){return false}}
+function frSt(){if(inGame)return S&&S.mp?'mp':'game';if(MP.on&&!MP.go)return MP.q?'q':'wait';return 'lobby'}
+function frUnsub(){(FRX.ls||[]).forEach(f=>{try{f&&f()}catch(e){}});FRX.ls=null;FRX.uid='';FRX.in={};FRX.iv={}}
+function frSub(uid){const F=CL.F,fs=F.fs,col=fs.collection(F.db,'profiles');FRX.uid=uid;
+  const on=(f,cb)=>{try{return fs.onSnapshot(fs.query(col,fs.where(f,'>',0),fs.limit(20)),q=>{if(FRX.uid===uid)cb(q.docs.map(d=>({id:d.id,...d.data()})))},()=>{})}catch(e){return null}};
+  FRX.ls=[on('rq.'+uid,frGotRq),on('an.'+uid,L=>frGotAns(L,1)),on('rj.'+uid,L=>frGotAns(L,0)),on('iv.'+uid+'.t',frGotIv)]}
+function frBeat(){ /* 5초마다: 바뀐 게 있거나 1분이 지나면 접속 상태를 올림 */
+  if(!frOk()||!A.nset||!A.code||!CL.psig){if(FRX.ls)frUnsub();return}
+  const uid=CL.u.uid;if(FRX.uid!==uid){frUnsub();frSub(uid)}
+  const st=frSt(),d=MP.d,rm=st==='wait'&&d&&Object.keys(d.p||{}).length<(d.n||2)?MP.code:'',now=Date.now();
+  if(st===FRX.st&&rm===FRX.rm&&now-FRX.t<60000)return;
+  const o={on:now,st,rm},del=CL.F.fs.deleteField;
+  for(const k in FRX.ivo)if(now-FRX.ivo[k]>120000||st!=='wait'){o['iv.'+k]=del();delete FRX.ivo[k]}
+  if(st!=='mp')o.lv=del();
+  FRX.st=st;FRX.rm=rm;FRX.t=now;pfUpd(o).then(ok=>{if(!ok)FRX.t=now-45000})}
+function frGotRq(L){const fl=A.fl||[],rj=A.frj||{},an=A.fan||{};FRX.in={};
+  for(const x of L){const t=+(x.rq||{})[FRX.uid]||0;if(!t)continue;
+   if(fl.some(f=>f.u===x.id)){if(!(an[x.id]>=t))frAns(x.id,1);continue} /* 이미 친구면 수락 신호만 */
+   if(rj[x.id]===t)continue; /* 거절한 요청 */
+   const me={u:x.id,n:x.nick,c:x.code,r:x.rep,e:x.re|0,t};
+   if((A.fo||[]).some(f=>f.u===x.id)){FRX.in[x.id]=me;frAcc(x.id,1);continue} /* 서로 보냈으면 바로 친구 */
+   FRX.in[x.id]=me}
+  frNote()}
+function frAns(u,ok){const now=Date.now();if(ok){A.fan=A.fan||{};A.fan[u]=now}save();return pfUpd({[(ok?'an.':'rj.')+u]:now})}
+function frAcc(u,quiet){const x=FRX.in[u];if(!x)return;delete FRX.in[u];
+  if(!(A.fl||[]).some(f=>f.u===u))A.fl=[...(A.fl||[]),{u,n:x.n,c:x.c,r:x.r,e:x.e|0}];
+  if((A.fo||[]).some(f=>f.u===u)){A.fo=A.fo.filter(f=>f.u!==u);pfUpd({['rq.'+u]:CL.F.fs.deleteField()})}
+  frAns(u,1);FRS.msg=x.n+' 님과 친구가 됐어요!';frNote();if(!quiet&&PANEL==='fr')frRe()}
+function frRej(u){const x=FRX.in[u];if(!x)return;delete FRX.in[u];A.frj=A.frj||{};A.frj[u]=x.t;frAns(u,0);FRS.msg=x.n+' 님의 친구 요청을 거절했어요.';frNote();if(PANEL==='fr')frRe()}
+function frGotAns(L,ok){let ch=0;const del=CL.F.fs.deleteField;
+  for(const x of L){const t=+((ok?x.an:x.rj)||{})[FRX.uid]||0,f=(A.fo||[]).find(y=>y.u===x.id);if(!f||t<f.t)continue;
+   A.fo=A.fo.filter(y=>y.u!==x.id);pfUpd({['rq.'+x.id]:del()});ch=1;
+   if(ok){if(!(A.fl||[]).some(y=>y.u===x.id))A.fl=[...(A.fl||[]),{u:x.id,n:x.nick,c:x.code,r:x.rep,e:x.re|0}];FRS.msg=x.nick+' 님이 친구 요청을 수락했어요!'}
+   else FRS.msg=x.nick+' 님이 친구 요청을 거절했어요.'}
+  if(ch){save();if(PANEL==='fr'&&!lob.hidden)frRe();else if(!lob.hidden)tipLob(FRS.msg)}}
+function frCancel(u){A.fo=(A.fo||[]).filter(f=>f.u!==u);save();pfUpd({['rq.'+u]:CL.F.fs.deleteField()});FRS.msg='보낸 요청을 취소했어요.';frRe()}
+function frGotIv(L){FRX.iv={};const now=Date.now();
+  for(const x of L){const v=(x.iv||{})[FRX.uid];if(!v||!v.c||now-v.t>120000||!(A.fl||[]).some(f=>f.u===x.id))continue;FRX.iv[x.id]={u:x.id,n:x.nick,r:x.rep,c:v.c,t:v.t}}
+  frPop()}
+function frNote(){const b=document.querySelector('#hs .hfr');if(b)b.classList.toggle('nt',Object.keys(FRX.in).length>0);if(PANEL==='fr'&&!lob.hidden)frRe();frPop()}
+function tipLob(t){let e=$('frtip');if(!e){e=document.createElement('div');e.id='frtip';e.onclick=()=>e.hidden=true;document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,4000)}
+function frPop(){const now=Date.now(),v=Object.values(FRX.iv).filter(x=>now-x.t<120000&&FRX.ivx[x.u]!==x.t).sort((a,b)=>b.t-a.t)[0];let e=$('frpop');
+  if(!v||inGame||MP.go||(MP.on&&MP.code===v.c)){if(e)e.hidden=true;return}
+  if(!e){e=document.createElement('div');e.id='frpop';document.body.appendChild(e)}
+  const h=`<i${pic(v.r)}></i><div><b>📨 ${clE(v.n)}</b> 님이 같이 하자고 초대했어요!<div class="row"><button class="p" onclick="frIvGo('${clE(v.u)}')">같이하기</button><button onclick="frIvNo('${clE(v.u)}')">거절</button></div></div>`;
+  if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}e.hidden=false}
+function frIvNo(u){const v=FRX.iv[u];if(v)FRX.ivx[u]=v.t;frPop()}
+function frIvGo(u){const v=FRX.iv[u];if(!v)return;FRX.ivx[u]=v.t;frPop();frJoin(v.c)}
+async function frJoin(c){if(!c||MP.go||inGame)return;if(MP.on){if(MP.code===c)return showLobby('mp');await mpLeave(1)}MPT=1;showLobby('mp');mpJoin(c)}
+function frInv(u){if(!(MP.on&&!MP.go&&!MP.q))return;const now=Date.now();FRX.ivo[u]=now;pfUpd({['iv.'+u]:{c:MP.code,t:now}}).then(ok=>{const f=(A.fl||[]).find(x=>x.u===u),t=ok?(f?f.n+' 님에게 ':'')+'초대를 보냈어요!':'초대를 보내지 못했어요.';if(PANEL==='mp')mpMsg(t);else{FRS.msg=t;frRe()}})}
+function frBtn(u,lv){const on=frOn(lv),inv=MP.on&&!MP.go&&!MP.q,sent=FRX.ivo[u]&&Date.now()-FRX.ivo[u]<120000;
+  if(on&&lv.st==='wait'&&lv.rm&&!(MP.on&&MP.code===lv.rm)&&!inv)return `<button class="sm p" onclick="frJoin('${clE(lv.rm)}')">같이하기</button>`;
+  if(inv&&on&&(lv.st==='lobby'||lv.st==='wait')&&!(lv.rm&&lv.rm===MP.code))return `<button class="sm" onclick="frInv('${clE(u)}')"${sent?' disabled':''}>${sent?'초대함':'초대'}</button>`;
+  return ''}
+function frReqH(){const I=Object.values(FRX.in),O=A.fo||[];
+  return (I.length?`<h3>받은 친구 요청 <b class="frbd">${I.length}</b></h3>${I.map(x=>`<div class="fri"><i${pic(x.r)}></i><div><b>${clE(x.n)} <small>#${clE(x.c)}</small></b>대표 ${clE(x.r||'-')} +${x.e|0}강</div><button class="sm p" onclick="frAcc('${clE(x.u)}')">수락</button><button class="sm" onclick="frRej('${clE(x.u)}')">거절</button></div>`).join('')}`:'')
+   +(O.length?`<h3>보낸 요청 ${O.length}</h3>${O.map(x=>`<div class="fri"><i${pic(x.r)}></i><div><b>${clE(x.n)} <small>#${clE(x.c)}</small></b>수락을 기다리는 중</div><button class="sm" onclick="frCancel('${clE(x.u)}')">취소</button></div>`).join('')}`:'')}
+function frInvH(){if(!MP.on||MP.go||MP.q||!(A.fl||[]).length)return '';if(Date.now()-FRS.t>20000)setTimeout(()=>frLoad().then(()=>{if(PANEL==='mp'&&MP.on&&!MP.go)mpRe()}),0);
+  const L=(A.fl||[]).filter(f=>frOn(FRX.live[f.u])&&frBtn(f.u,FRX.live[f.u]));
+  return `<h3>친구 초대</h3>${L.length?L.map(f=>`<div class="fri"><i${pic(f.r)}></i><div><b>${clE(f.n)}</b><span class="fst">${frStT(FRX.live[f.u])}</span></div>${frBtn(f.u,FRX.live[f.u])}</div>`).join(''):'<p class="small">지금 초대할 수 있는 친구가 없어요. (접속 중인 친구만 보여요)</p>'}`}
+setInterval(()=>{try{frBeat();frPop();if(PANEL==='fr'&&!lob.hidden&&Date.now()-FRS.t>20000)frLoad()}catch(e){}},5000);
+addEventListener('pagehide',()=>{if(FRX.uid)pfUpd({st:'off',on:Date.now()})});
 /* ===== 닉네임: 로그인한 계정만 정함 · 한 번 정하면 변경 불가(닉네임 변경권으로만 변경) · 서버 'nicks' 문서(닉네임=문서 이름)로 중복 차단 ===== */
 let NKE=0,NKM='',NKB=0,NKA=0; /* 변경권 입력 중 · 안내 문구 · 처리 중 · 자동 안내(한 번만) */
 const NKX=/^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9][가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9_]{1,9}$/,NKBAD=['테이머','운영자','관리자','admin','system','claude','클로드'];
@@ -2139,7 +2217,7 @@ function mpBody(){
  if(MP.q)return `<div class="mpw"><p class="frme">⚡ 빠른 대전 · ${n}명 · ${d.hard?'하드':'노말'}</p><p class="small" id="mpel">${mpQt()}</p>${L.map(row).join('')}${Array.from({length:Math.max(0,n-L.length)},()=>'<div class="fri"><div><b>…</b>기다리는 중</div></div>').join('')}<div class="row"><button onclick="mpLeave()">취소</button></div>${m}<p class="rl">인원이 차면 바로 시작해요. 이 창을 닫으면 찾기를 멈춰요.</p></div>`;
  return `<div class="mpw"><p class="frme">방 코드 <b class="mpcode">${MP.code}</b> <button class="sm" onclick="mpCopy()">복사</button></p><p class="small">${n}명 방 · ${d.hard?'하드':'노말'} · 코드를 친구에게 알려 주세요</p>
  ${L.map(row).join('')}${Array.from({length:Math.max(0,n-L.length)},()=>'<div class="fri"><div><b>…</b>기다리는 중</div></div>').join('')}
- <div class="row">${host?`<button class="p" onclick="mpStart()"${L.length<2?' disabled':''}>게임 시작 (${L.length}/${n})</button>`:'<small>방장이 시작하면 바로 게임이 열려요</small>'}<button onclick="mpLeave()">나가기</button></div>${m}</div>`}
+ <div class="row">${host?`<button class="p" onclick="mpStart()"${L.length<2?' disabled':''}>게임 시작 (${L.length}/${n})</button>`:'<small>방장이 시작하면 바로 게임이 열려요</small>'}<button onclick="mpLeave()">나가기</button></div>${m}${L.length<n?frInvH():''}</div>`}
 function mpCopy(){const f=()=>mpMsg('코드: '+MP.code);try{navigator.clipboard.writeText(MP.code).then(()=>mpMsg('방 코드를 복사했어요.'),f)}catch(e){f()}}
 function mpEnter(code,ref,q){
  Object.assign(MP,{on:1,go:0,code,ref,d:null,uid:CL.u.uid,first:q?'wait':'',msg:'',seen:{},q:q?1:0,t1:Date.now()});
@@ -2153,9 +2231,9 @@ async function mpCreate(){
   try{await clTO(fs.setDoc(ref,{host:u.uid,n:MPN,hard:MPH,st:'wait',ut:Date.now(),p:{[u.uid]:mpMe()}}));MP.busy=0;return mpEnter(code,ref)}
   catch(e){if(e&&e.code==='timeout')break}} /* 코드가 겹치면(이미 있는 방) 다른 코드로 다시 */
  MP.busy=0;mpMsg('방을 만들지 못했어요. 잠시 후 다시 시도해 주세요.')}
-async function mpJoin(){
+async function mpJoin(c0){
  if(MP.busy||MP.on)return;if(!mpOk())return mpMsg('로그인하고 닉네임을 정해 주세요.');
- const code=(($('mpc')||{}).value||'').trim().toUpperCase();
+ const code=String(c0||($('mpc')||{}).value||'').trim().toUpperCase();
  if(!/^[A-Z2-9]{5}$/.test(code))return mpMsg('방 코드는 영문·숫자 5자리예요.');
  MP.busy=1;mpMsg('입장하는 중…');const F=CL.F,fs=F.fs,u=CL.u,ref=fs.doc(F.db,'rooms',code);let err='';
  try{await clTO(fs.runTransaction(F.db,async tx=>{err='';const s=await tx.get(ref);
@@ -2247,7 +2325,7 @@ async function mpLeave(quiet){ /* 대기실이면 방에서 빠지고(방장이�
 function mpOut(){if(!MP.on)return;if(S&&S.mp&&!S.over){S.over=true;S.msg='패배: 포기';mpFin(false)}mpLeave(1)}
 addEventListener('pagehide',()=>{if(MP.on&&MP.q&&!MP.go)mpLeave(1)}); /* 창을 닫으면 기다리던 빠른 대전에서 빠져요 (되는 만큼) */
 /* --- 게임 중 --- */
-function mpNew(){const on=!!(MP.on&&MP.go),pt=document.querySelector('#stg .pt'),sb=$('spb');if(sb)sb.hidden=true;SPC=null;if(pt)pt.classList.toggle('multi',on);MP.seen={};if(on)setTimeout(()=>{if(S&&S.mp)mpHud()},0);return on?{w:0,h:0,sg:'',gw:0,iv:Math.max(4,2*Object.keys((MP.d&&MP.d.p)||{}).length)}:null}
+function mpNew(){const on=!!(MP.on&&MP.go),pt=document.querySelector('#stg .pt'),sb=$('spb');if(sb)sb.hidden=true;SPC=null;spvSub(null);if(pt)pt.classList.toggle('multi',on);MP.seen={};if(on)setTimeout(()=>{if(S&&S.mp)mpHud()},0);return on?{w:0,h:0,sg:'',gw:0,iv:Math.max(4,2*Object.keys((MP.d&&MP.d.p)||{}).length)}:null}
 function mpState(){const Z=S.z,l=Z&&Z.L[ME],T=[]; /* sl: 칸(번호:이름:등급:겹침) · mo: 몬스터(거리:체력%:보스:종류번호) · mt: 몬스터 종류(이름|속성) — 다른 사람이 내 라인을 구경할 때 써요 */
   const mo=S.mon.map(m=>{const q=m.nm+'|'+m.at;let j=T.indexOf(q);if(j<0)j=T.push(q)-1;return Math.round(m.d)+':'+Math.round(Math.max(0,m.hp)/m.max*100)+':'+(m.boss?1:0)+':'+j}).join(',');
   return{r:S.r,mc:S.mon.length,sd:Z?Z.st:0,dn:Z?Z.done:0,dm:Math.round(l?l.dm:0),u:l?l.u.map(x=>x?x.n+':'+x.g:''):[],sl:S.slots.map((u,i)=>u?i+':'+u.n+':'+u.g+':'+cOf(u):'').filter(Boolean).join(','),mo,mt:T,t:Date.now()}}
@@ -2256,7 +2334,8 @@ function mpSend(fin){
  try{CL.F.fs.updateDoc(MP.ref,{['p.'+MP.uid+'.s']:s,ut:s.t}).catch(()=>{})}catch(e){}}
 function mpFin(win){const m=S.mp;if(!m||m.fin)return;m.fin=1;mpSend({fin:1,win:win?1:0,ep:win?99:+(S.r+Math.min(S.rt/25,.99)).toFixed(2)})}
 function mpWait(dt){const m=S.mp;m.gw+=dt;return m.gw<8} /* 30라운드 끝에 마왕이 남았으면, 다른 사람이 마지막 마왕을 잡았다는 소식을 잠깐(8초) 기다림 */
-function mpTick(dt){const m=S.mp;m.w+=dt;m.h+=dt;const Z=S.z,sg=Z?Z.st+'|'+Z.done:'';
+function mpTick(dt){const m=S.mp;m.w+=dt;m.h+=dt;
+  if(MP.d&&!m.fin&&(m.lv=(m.lv||0)+dt)>=1){m.lv=0;if(mpList(MP.d).some(x=>x.id!==MP.uid&&x.w===ME)){const q=mpState();pfUpd({lv:{t:q.t,mc:q.mc,sl:q.sl,mo:q.mo,mt:q.mt}})}} /* 누가 내 라인을 보고 있으면 1초마다 */const Z=S.z,sg=Z?Z.st+'|'+Z.done:'';
  if(m.w>=m.iv||(sg!==m.sg&&m.w>=2)){m.w=0;m.sg=sg;mpSend()}
  if(m.h>=1){m.h=0;mpApply()}}
 function mpGhost(ln,li,dt){ /* 다른 사람 자리: 피해가 들어오는 동안 공격하는 모션만 */
@@ -2287,19 +2366,24 @@ function mpHud(){
    e.classList.toggle('me',me);e.classList.toggle('vw',S.spv===i);e.classList.toggle('out',(!!s.fin&&!s.win)||!!off);e.classList.toggle('clr',!!(s.fin&&s.win))});spvUi()}
 /* ===== 다른 사람 라인 구경 (멀티): 1P~4P 육각형을 누르면 그 사람의 칸·몬스터를 보기만 해요 (몇 초마다 받는 정보 + 그 사이는 몬스터를 걸어가게 예측) ===== */
 let SPC=null;
+let SPV=null; /* 구경 중인 사람의 실시간 정보 (그 사람 공개 프로필의 lv) */
+function spvSub(id){if(SPV&&SPV.id===id)return;if(SPV&&SPV.un)try{SPV.un()}catch(e){}SPV=null;if(!id||!frOk())return;const F=CL.F;SPV={id,d:null};
+  try{SPV.un=F.fs.onSnapshot(F.fs.doc(F.db,'profiles',id),q=>{if(SPV&&SPV.id===id){const v=q.exists()&&q.data().lv;if(v)SPV.d=v}},()=>{})}catch(e){}}
+function mpWatch(k){if(!MP.on||!MP.ref||!CL.F)return;try{CL.F.fs.updateDoc(MP.ref,{['p.'+MP.uid+'.w']:k,ut:Date.now()}).catch(()=>{})}catch(e){}} /* 누구를 보고 있는지 방에 알림 → 그 사람이 1초마다 올려 줌 */
+function spvOff(){const was=S&&S.spv>=0;if(S)S.spv=-1;SPC=null;spvSub(null);if(was)mpWatch(-1);spvUi()}
 function spvGo(i){if(!S||!S.mp||S.over||!MP.d)return;
-  if(!(i>=0)||i===ME||S.spv===i){S.spv=-1;SPC=null;spvUi();mpHud();return}
+  if(!(i>=0)||i===ME||S.spv===i){spvOff();mpHud();return}
   if(!mpList(MP.d).some(y=>y.i===i))return;
   if(S.sv)szView(false);
-  S.spv=i;SPC=null;S.sel=-1;S.ask=null;S.lack=null;S.zq=null;S.zl=null;S.msel=null;DRG=null;S.msg='';spvUi();mpHud()}
+  S.spv=i;SPC=null;S.sel=-1;S.ask=null;S.lack=null;S.zq=null;S.zl=null;S.msel=null;DRG=null;S.msg='';const x=mpList(MP.d).find(y=>y.i===i);spvSub(x&&x.id);mpWatch(i);spvUi();mpHud()}
 function spvUi(){const e=$('spb'),k=S&&S.spv;if(!e)return;if(!(k>=0)){e.hidden=true;return}
   const x=MP.d&&mpList(MP.d).find(y=>y.i===k);if(!x){e.hidden=true;return}
-  const s=x.s||{},h=`👁 <b>${k+1}P ${clE((x.n||'').slice(0,8))}</b> 라인 구경 중 · 몬스터 <b>${s.mc|0}/${MWN}</b>${s.fin?' · '+(s.win?'클리어':'탈락'):''}<button onclick="spvGo(-1)">내 라인으로</button>`;
+  const s=SPV&&SPV.id===x.id&&SPV.d&&SPV.d.t>((x.s||{}).t||0)?Object.assign({},x.s,SPV.d):x.s||{},h=`👁 <b>${k+1}P ${clE((x.n||'').slice(0,8))}</b> 라인 구경 중 · 몬스터 <b>${s.mc|0}/${MWN}</b>${s.fin?' · '+(s.win?'클리어':'탈락'):''}<button onclick="spvGo(-1)">내 라인으로</button>`;
   if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}e.hidden=false}
 function spData(){const k=S.spv;if(!(k>=0))return null;
-  if(!S.mp||S.over||!MP.d){S.spv=-1;spvUi();return null}
-  const x=mpList(MP.d).find(y=>y.i===k);if(!x){S.spv=-1;spvUi();return null}
-  const s=x.s||{},now=performance.now();
+  if(!S.mp||S.over||!MP.d){spvOff();return null}
+  const x=mpList(MP.d).find(y=>y.i===k);if(!x){spvOff();return null}
+  const s0=x.s||{},s=SPV&&SPV.id===x.id&&SPV.d&&SPV.d.t>(s0.t||0)?Object.assign({},s0,SPV.d):s0,now=performance.now();
   if(!SPC||SPC.id!==x.id||SPC.t!==s.t){
    const sl=Array(COLS*ROWS).fill(null),T=s.mt||[];
    String(s.sl||'').split(',').forEach(q=>{const[i,n,g,c]=q.split(':');if(n&&+i>=0&&+i<sl.length)sl[+i]={n,g:+g,c:+c||1}});
@@ -2435,6 +2519,27 @@ function sndH(){const v=bgmVol(),nm=BGM.my?String(BGM.my.name).replace(/[<>&"]/g
  <div class="snd"><button class="sm" onclick="this.nextElementSibling.click()">🎵 내 음악 넣기</button><input type="file" accept="audio/*,video/mp4,.mp3,.m4a,.mp4,.aac,.ogg,.wav" onchange="bgmPick(this)" hidden>${BGM.my?'<button class="sm" onclick="bgmDefault()">기본 곡으로</button>':''}</div>
  <p class="small sndn">지금 곡: ${nm}${BGM.msg?' · '+BGM.msg:''}<br>고른 파일은 이 기기에만 저장돼요.</p>`}
 function sndRe(){if(!$('mdl').hidden)$('msnd').innerHTML=sndH();if(!lob.hidden&&PANEL==='set')renderLobby()}
+/* ===== 진행 상황 옮기기 코드: 저장(A)을 압축해 글자로 바꿈 (닉네임·친구처럼 계정에 묶인 것은 빼고) ===== */
+let TFM='',TFQ='';const TFK=['nick','nset','code','fl','fo','fan','frj','nt'];
+const tfMsg=t=>{if(t!=null)TFM=t;const e=$('tfm');if(e)e.textContent=TFM};
+const b64e=u=>{let q='';for(let i=0;i<u.length;i+=8192)q+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(q).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=t=>{const q=atob(t.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(q,c=>c.charCodeAt(0))};
+async function tfPipe(u,C){return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new C('deflate'))).arrayBuffer())}
+const tfSum=t=>{let h=7;for(let i=0;i<t.length;i++)h=(Math.imul(h,31)+t.charCodeAt(i))>>>0;return(h%1679616).toString(36).padStart(4,'0')};
+async function tfMake(){const o={};for(const k in A)if(!TFK.includes(k))o[k]=A[k];const j=new TextEncoder().encode(JSON.stringify(o));let z='0',b=j;
+  if(window.CompressionStream){try{b=await tfPipe(j,CompressionStream);z='1'}catch(e){b=j;z='0'}}
+  const p=z+b64e(b),c='DG'+tfSum(p)+p,e=$('tfx');if(e){e.value=c;e.select()}TFQ='';tfMsg('코드를 만들었어요 ('+c.length+'자). 전부 복사해서 옮길 주소의 설정 → 불러오기에 붙여 넣으세요.')}
+function tfCopy(){const e=$('tfx');if(!e||!e.value)return tfMsg('먼저 코드를 만들어 주세요.');e.select();
+  const ok=()=>tfMsg('복사했어요!'),no=()=>{try{document.execCommand('copy');ok()}catch(x){tfMsg('복사가 안 되면 칸을 길게 눌러 직접 복사해 주세요.')}};
+  try{navigator.clipboard.writeText(e.value).then(ok,no)}catch(x){no()}}
+async function tfLoad(){const e=$('tfx'),t=((e&&e.value)||'').replace(/\s+/g,'');
+  if(!/^DG[0-9a-z]{4}[01]/.test(t))return tfMsg('코드가 올바르지 않아요.');
+  const sum=t.slice(2,6),p=t.slice(6);if(tfSum(p)!==sum)return tfMsg('코드가 잘렸거나 틀렸어요. 전부 복사했는지 확인해 주세요.');
+  let o;try{let b=b64d(p.slice(1));if(p[0]==='1')b=await tfPipe(b,DecompressionStream);o=JSON.parse(new TextDecoder().decode(b))}catch(x){return tfMsg('코드를 읽지 못했어요.')}
+  if(!o||typeof o!=='object'||typeof o.coin!=='number')return tfMsg('코드를 읽지 못했어요.');
+  if(TFQ!==sum){TFQ=sum;return tfMsg('⚠️ 지금 이 주소의 진행 상황이 코드 내용(플레이 '+(o.games|0)+'회 · 💰'+(o.coin|0).toLocaleString()+')으로 바뀌어요. 한 번 더 누르면 불러와요.')}
+  TFQ='';const keep={};for(const k of TFK)if(k in A)keep[k]=A[k];
+  localStorage.setItem(KEY,JSON.stringify(Object.assign({},o,keep)));load();save();TFM='불러왔어요!'+(CL.u?' 로그인 중이라 클라우드에도 저장돼요.':'');renderLobby()}
 function showLobby(p){bgmMode('lobby');window.RS=0;HGO=0;inGame=false;$('game').hidden=true;lob.hidden=false;PANEL=p||'';LM='';ESSLAST=null;TSLAST=null;if(window.CLL)CLL();renderLobby()}
 const OWNER_UNLOCK=true; /* true: 상점 구매 없이 어드벤처 테이머 8명 모두 사용(임시 — 나중에 false로) */
 const tamerList=()=>[...new Set([...A.tamers,...(OWNER_UNLOCK?MIS.map(m=>m[0]):[])])].filter(t=>MISMAP[t]); /* 기존 테이머 5종은 삭제 — 어드벤처 테이머 8인만 */
@@ -2632,7 +2737,7 @@ const PANELS={
  dg:()=>dvH(),
  fr:()=>`<h2>친구</h2><p class="small">샘플 친구입니다. 온라인 연동 후 친구 대표 디지몬을 1분간 대여할 수 있습니다.</p>${FR.map(f=>`<div class="it">${f[0]} · 대표 ${f[1]} +${f[2]}강 <button class="sm" disabled>대여(준비중)</button></div>`).join('')}`,
  pf:()=>pfH(),
- set:()=>`<div class="row"><button onclick="tutPlay()">📘 튜토리얼 다시 보기</button></div><h3>소리</h3>${sndH()}<h3>화면</h3><div class="row"><button onclick="fsToggle()">⛶ 전체화면</button>${isApp()?'':'<button onclick="pwaInstall()">📲 앱으로 설치</button>'}</div><h3>화면 품질</h3><div class="row">${resHtml()}</div><p class="small">낮을수록 폰이 덜 버벅여요. (터치 기기 기본: 중간)</p><p class="small">도트 출처 · 메탈에테몬: Ripped by A.J. Nitro &amp; redblueyellow</p>`};
+ set:()=>`<div class="row"><button onclick="tutPlay()">📘 튜토리얼 다시 보기</button></div><h3>소리</h3>${sndH()}<h3>화면</h3><div class="row"><button onclick="fsToggle()">⛶ 전체화면</button>${isApp()?'':'<button onclick="pwaInstall()">📲 앱으로 설치</button>'}</div><h3>화면 품질</h3><div class="row">${resHtml()}</div><p class="small">낮을수록 폰이 덜 버벅여요. (터치 기기 기본: 중간)</p><h3>진행 상황 옮기기</h3><p class="small">다른 주소(예: claude.ai에서 하던 기록 → 게임 웹 주소)로 옮길 때 써요. 옮기기 전 주소에서 <b>코드 만들기</b> → 복사 → 옮길 주소의 설정에 붙여 넣고 <b>불러오기</b>. (닉네임·친구는 그대로 두고 게임 진행만 옮겨요)</p><textarea id="tfx" rows="3" placeholder="여기에 코드를 붙여 넣으세요" spellcheck="false" style="width:100%;box-sizing:border-box;font-size:12px;word-break:break-all"></textarea><div class="row"><button onclick="tfMake()">코드 만들기</button><button onclick="tfCopy()">복사</button><button onclick="tfLoad()">불러오기</button></div><p class="small" id="tfm">${clE(TFM)}</p><p class="small">도트 출처 · 메탈에테몬: Ripped by A.J. Nitro &amp; redblueyellow</p>`};
 /* ===== 로비 첫 화면: 가운데 = 선택한 테이머 + 대표 디지몬. 평소 대기, 게임 시작을 누르면 점프 + 공격 후 바로 시작 ===== */
 /* w,h: 도트 프레임 · x,y: 발 위치 · d,dh: 그 디지몬이 대표일 때의 키 · at: 파트너 공격 시작(ms) · idle: 대기 / go: 게임 시작 모션 [파일, 프레임별 ms, (태일 점프) 뜬 높이] · 도트 없는 테이머는 파트너만 */
 var HGO=0,HRAF=0,HIM={},HTM={
@@ -2681,10 +2786,10 @@ function homeAnim(){const c=$('hcv');if(!c||lob.hidden){HRAF=0;return}HRAF=reque
 const MSR={d:300,da:500,w:1000,wa:1500},MSV=3; /* MSV: 미션 목록을 바꾸면 올려서 오늘·이번 주 미션을 새로 뽑음 */
 const MSD={ /* id: [문구, 목표, 세는 일] */
  play:['게임 1판 하기',1,'play'],get:['오늘의 디지몬 {n} 만들기',1,'get'],evo:['진화 20번 하기',20,'evo'],kill:['몬스터 300마리 처치하기',300,'kill'],
- boss:['라운드 보스 5마리 처치하기',5,'boss'],mvp:['스토리 마왕 MVP 4번 하기',4,'mvp'],dz:['분해 1번 하기',1,'dz'],enh:['로비에서 강화 1번 하기',1,'enh'],
+ boss:['라운드 보스 5마리 처치하기',5,'boss'],mvp:['스토리 마왕 MVP 4번 하기',4,'mvp'],dz:['분해 3번 하기',3,'dz'],enh:['로비에서 강화 1번 하기',1,'enh'],
  hplay:['하드 모드 1판 하기',1,'hplay'],tam:['테이머 미션 완료하기 (문장 각성)',1,'tam'],syn:['시너지 2개 이상 켜고 클리어하기',1,'syn'],low:['필드 몬스터 10마리 미만으로 클리어하기',1,'low'],
  dall:['일일 미션 모두 완료하기 5일',5,'dall'],ult:['초궁극체 3번 만들기',3,'ult'],u50:['궁극체 50번 만들기',50,'u'],k3k:['몬스터 3,000마리 처치하기',3000,'kill'],
- clr:['클리어 5번 하기',5,'clr'],hard:['하드 모드 클리어하기',1,'hard'],tam3:['서로 다른 테이머 3명으로 클리어하기',3,'tam3'],sz20:['20라운드 안에 스토리 마왕 모두 격파하기',1,'sz20'],
+ clr:['클리어 5번 하기',5,'clr'],hard:['하드 모드 클리어하기',1,'hard'],tam3:['서로 다른 테이머 3명으로 클리어하기',3,'tam3'],sz20:['20라운드가 끝나기 전에 스토리 마왕 모두 격파하기 (노말 4체 · 하드 5체)',1,'sz20'],
  zero:['필드 몬스터 0마리로 클리어하기',1,'zero']};
 const MSP={d:['get','evo','kill','boss','mvp','enh','hplay','tam','syn','low'],w:['ult','u50','k3k','clr','hard','tam3','sz20','zero','dz']}; /* 랜덤 후보 */
 const msDay=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
@@ -2696,7 +2801,7 @@ function msPick(key,fix,pool){const r=msRng(key),P=[...pool];for(let i=P.length-
 function msInit(){const ms=A.ms||(A.ms={}),dk=msDay(),wk=msWeek();if(A.dtm){A.coin+=A.dtm;A.dtm=0} /* 예전에 디지타마로 받은 보상은 디지코인으로 */
  if(ms.v!==MSV){ms.v=MSV;ms.dk=ms.wk=''}
  if(ms.dk!==dk){ms.dk=dk;ms.dc=0;ms.da=0;ms.d=msPick('d'+dk,'play',MSP.d)}
- if(ms.wk!==wk){ms.wk=wk;ms.wa=0;ms.w=msPick('w'+wk,'dall',MSP.w)}
+ if(ms.wk!==wk){ms.wk=wk;ms.wa=0;ms.w=msPick('w'+wk,'dall',MSP.w.filter(k=>k!=='dz'||MIS.some(m=>tEnh(m[0])>0))) /* 분해는 테이머를 +1강 이상 올린 뒤에만 주간 미션에 나와요 */}
  return ms}
 let MSDIRTY=0;
 function msAdd(ev,v,quiet){const ms=msInit();let ch=0; /* ev: 세는 일. tam3은 v가 테이머 이름 */
