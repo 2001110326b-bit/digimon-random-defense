@@ -279,6 +279,8 @@ html.rot #intro .pak{font-size:clamp(11px,calc(2.17*var(--vw1)),32px)}
 .spk .spt{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.spk .spt b{font-size:20px;color:#ffe28a}.spk .spt small{font-size:12px;color:#cfe3ff}
 .spk .ecw{justify-content:center}.spk .spl{list-style:none;margin:4px auto 6px;padding:0;max-width:520px;text-align:left;font-size:13px;line-height:1.55;color:#e6f0ff}.spk .spl b{color:#fff}
 .spk .gcb{margin:6px auto 0}.spk.done{filter:grayscale(.5) brightness(.85)}
+.spsel{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.spsel button{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:99px;font-size:14px}
+.spsel button i{display:block;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #ffd54a}.spsel button.on{outline:3px solid #ffd54a;outline-offset:1px}.spsel button.dn{opacity:.65}.spsel button u{text-decoration:none;color:#9fffb0;font-weight:900}
 
 /* 필드 몬스터 45마리 이상 경고 */
 #stg #mwarn{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;font:900 43px sans-serif;color:#ff2a2a;text-shadow:0 0 6px #000,0 0 14px #000,0 3px 0 #5a0000,0 0 24px rgba(255,40,40,.8);white-space:nowrap;animation:mwp .9s ease-in-out infinite alternate}
@@ -1823,7 +1825,7 @@ const COST=ENHMAX.map(m=>Array.from({length:m},(_,i)=>i+1)); /* 강화 필요 �
 const TAM={'공격형 테이머':'아군 공격력 +3%','소환형 테이머':'시작 데이터 +100','보스형 테이머':'보스 피해 +5%','지원형 테이머':'공격속도 +3%','제어형 테이머':'CC +5%'};
 MIS.forEach(([t,k,a,b])=>TAM[t]=`${k}의 문장 · ${a}+${b} (1기: 재료 완전체, 2기: 공격력 +50% 각성)`);
 const FR=[['푸른갈기','그레이몬',3],['모래시계','가루몬',1],['별빛','엑스브이몬',5]];
-const DEF={coin:10000,dtm:0,ep:0,ess:[0,0,0,0],es:{},eggs:1,gauge:0,pity:0,enh:{},tamers:['신태일'],tamer:'신태일',maps:['숲 맵'],tenh:{},tes:{},nick:'테이머',rep:'아구몬',best:[0,0],games:0,clr:[0,0],set:{bgm:1,sfx:1},code:'',fl:[],nset:0,nt:0,eip:[0,0,0],eif:[0,0,0],eg:null,hc:0,egl:0,mclr:[0,0],mg:0,cash:0,sp:0}; /* 디지타마: eg 키우는 알 · eip 놀아주기 아이템 · eif 먹이 · hc 부화 횟수 | nset: 닉네임 확정(변경 불가) · nt: 닉네임 변경권 */
+const DEF={coin:10000,dtm:0,ep:0,ess:[0,0,0,0],es:{},eggs:1,gauge:0,pity:0,enh:{},tamers:['신태일'],tamer:'신태일',maps:['숲 맵'],tenh:{},tes:{},nick:'테이머',rep:'아구몬',best:[0,0],games:0,clr:[0,0],set:{bgm:1,sfx:1},code:'',fl:[],nset:0,nt:0,eip:[0,0,0],eif:[0,0,0],eg:null,hc:0,egl:0,mclr:[0,0],mg:0,cash:0,sp:0,sps:{}}; /* 디지타마: eg 키우는 알 · eip 놀아주기 아이템 · eif 먹이 · hc 부화 횟수 | nset: 닉네임 확정(변경 불가) · nt: 닉네임 변경권 */
 let A;
 function load(){try{A=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){A=JSON.parse(JSON.stringify(DEF))}const TR={'소라':'한소라','미나':'이미나','기본 테이머':'신태일'};A.tamers=(A.tamers||[]).map(t=>TR[t]||t).filter((t,i,a)=>a.indexOf(t)===i);if(TR[A.tamer])A.tamer=TR[A.tamer];if(!repOk(A.rep))A.rep='아구몬';A.clr=A.clr||[0,0];A.best.forEach((b,i)=>{if(b>=30&&!A.clr[i])A.clr[i]=1})}
 function save(){try{A.ut=Date.now();localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}if(window.CLP)CLP()}
@@ -2401,20 +2403,26 @@ function startGame(){if(MP.on&&!MP.go)mpLeave(1);bgmMode('battle');document.docu
 function finish(win){if(S.mp)mpFin(win);sfx(win?'win':'lose');msEnd(win);const c=Math.floor((S.earned*.1+(win?(S.hard?900:500):0))*(win&&S.hard&&S.clean?1.5:1));A.coin+=c;A.games++;if(S.mp){A.mg=(A.mg|0)+1;if(win){A.mclr=A.mclr||[0,0];A.mclr[S.hard?1:0]++}}else{if(win){A.clr=A.clr||[0,0];A.clr[S.hard?1:0]++}A.best[S.hard]=Math.max(A.best[S.hard],win?30:S.r-1)}S.msg+=' · 디지코인 +'+c;save();
  const why=win?'30라운드를 모두 막아내고 스토리 마왕 '+SZ.length+'체도 모두 파괴했습니다!':S.msg.replace(/^패배: /,'').replace(/ · 디지코인.*$/,''),g=$('gov');
  g.innerHTML=`<div class="gb2" style="--gc:${win?'#ffd54a':'#ff4d5e'}"><div class="gt">${win?'🏆 클리어!':S.mp?'💀 탈락':'💀 사망'}</div><div class="gs">${why}</div><div class="gst"><span>도달 라운드 <b>${win?30:S.r}R</b></span><span>획득 디지코인 <b>+${c}</b></span><span>${S.hard?'하드':'노말'} 최고 <b>${A.best[S.hard]}R</b></span></div>${S.mp?mpRes():'<div class="gbt"><button class="p" onclick="newGame()">다시 하기</button><button onclick="showLobby()">로비로</button></div>'}</div>`}
-/* ===== 스타터 팩 (캐쉬로 사는 첫 상품) — 계정당 1번 · 정수는 바로 보유 정수에 들어가요 ===== */
-const SPK={n:'신태일팩',p:5000,t:[['신태일',5]],e:[['아구몬',25],['그레이몬',20],['메탈그레이몬',10],['워그레이몬',6]]};
+/* ===== 스타터 팩 (캐쉬로 사는 상품) — 테이머마다 한 팩씩 · 팩마다 계정에서 1번만 · 정수는 바로 보유 정수에 들어가요 ===== */
+const SPT={p:5000,tn:5,a:[21,15,10,6]}; /* 모든 팩 공통: 캐쉬 5,000 · 그 테이머 정수 5개(1강) · 파트너 계열 성장기 21개(6강)·성숙기 15개(5강)·완전체 10개(4강)·궁극체 6개(3강) — 강화 단계에 딱 맞는 개수라 남는 게 없어요 */
+const SPL={'신태일':['아구몬','그레이몬','메탈그레이몬','워그레이몬'],'매튜':['파피몬','가루몬','워가루몬','메탈가루몬'],'한소라':['피요몬','버드라몬','가루다몬','페닉스몬'],'이미나':['팔몬','니드몬','릴리몬','로제몬'],'장한솔':['텐타몬','캅테리몬','아트라캅테리몬','헤라클레스캅테리몬'],'정석':['쉬라몬','원뿔몬','쥬드몬','바이킹몬'],'리키':['파닥몬','엔젤몬','홀리엔젤몬','세라피몬'],'신나리':['플루트몬','가트몬','엔젤우몬','홀리드라몬']};
+const spOf=t=>({n:t+'팩',p:SPT.p,t:[[t,SPT.tn]],e:SPL[t].map((n,i)=>[n,SPT.a[i]])});
+const spDone=t=>!!((A.sps&&A.sps[t])||(t==='신태일'&&A.sp)); /* A.sp = 예전(신태일팩만 있던 때) 저장값도 구매로 쳐요 */
+let SPSEL='신태일';
 function spLv(g,k,tm){let L=0,u=0;const mx=tm?5:ENHMAX[g];while(L<mx&&u+(tm?5:1)*(L+1)<=k){u+=(tm?5:1)*(L+1);L++}return [L,k-u]} /* k개로 몇 강까지 가는지 · 남는 개수 */
-function buyPack(){if(A.sp)return;if((A.cash|0)<SPK.p){LM='캐쉬가 부족합니다. (필요 💎'+SPK.p.toLocaleString()+' · 보유 💎'+(A.cash|0).toLocaleString()+')';return renderLobby()}
- A.cash-=SPK.p;A.sp=1;A.tes=A.tes||{};A.es=A.es||{};TSLAST={};ESSLAST={};
- SPK.t.forEach(([t,k])=>{A.tes[t]=(A.tes[t]||0)+k;TSLAST[t]=k});SPK.e.forEach(([n,k])=>{A.es[n]=(A.es[n]||0)+k;ESSLAST[n]=k});
- LM=SPK.n+' 구매 완료!';try{sfx('win')}catch(e){}save();renderLobby()}
-function packH(){const done=!!A.sp,ok=(A.cash|0)>=SPK.p,
-  ln=SPK.t.map(([t,k])=>{const[L,r]=spLv(0,k,1);return `<li><b>${t}</b> 정수 ${k}개 → <b>${L}강</b>${r?` (${r}개 남음)`:''}</li>`}).concat(SPK.e.map(([n,k])=>{const g=GOF[n],[L,r]=spLv(g,k);return `<li><b>${n}</b> 정수 ${k}개 → <b>${L}강</b> · 공격력 +${+(ENHR[g]*L*100).toFixed(1)}%${r?` (${r}개 남음)`:''}</li>`})).join(''),
-  res=TSLAST||ESSLAST?`<div class="gcm" onclick="if(event.target===this)gcClose()"><div class="gcmb"><button class="gcx" aria-label="닫기" onclick="gcClose()">✕</button><h3>🎁 ${SPK.n} 구매 완료!</h3>${tsNew()}${essNew()}<div class="row" style="margin-top:12px"><button onclick="gcClose()">확인</button></div></div></div>`:'';
- return `<h3>스타터 팩 <small>계정당 1번만 살 수 있어요</small></h3><div class="spk${done?' done':''}"><div class="spt"><b>🎁 ${SPK.n}</b><small>신태일과 파트너 아구몬 계열을 한 번에 키워요</small></div>
-  <div class="ecw">${SPK.t.map(([t,k])=>tsChip(t,k)).concat(SPK.e.map(([n,k])=>essChip(n,k))).join('')}</div>
+function buyPack(t){if(!SPL[t]||spDone(t))return;const K=spOf(t);if((A.cash|0)<K.p){LM='캐쉬가 부족합니다. (필요 💎'+K.p.toLocaleString()+' · 보유 💎'+(A.cash|0).toLocaleString()+')';return renderLobby()}
+ A.cash-=K.p;A.sps=A.sps||{};A.sps[t]=1;A.tes=A.tes||{};A.es=A.es||{};TSLAST={};ESSLAST={};
+ K.t.forEach(([x,k])=>{A.tes[x]=(A.tes[x]||0)+k;TSLAST[x]=k});K.e.forEach(([n,k])=>{A.es[n]=(A.es[n]||0)+k;ESSLAST[n]=k});
+ LM=K.n+' 구매 완료!';try{sfx('win')}catch(e){}save();renderLobby()}
+function packH(){const t=SPL[SPSEL]?SPSEL:'신태일',K=spOf(t),done=spDone(t),ok=(A.cash|0)>=K.p,
+  sel=Object.keys(SPL).map(x=>`<button class="${x===t?'on':''}${spDone(x)?' dn':''}" onclick="SPSEL='${x}';renderLobby()"><i${picT(x)}></i><b>${x}</b>${spDone(x)?'<u>✔</u>':''}</button>`).join(''),
+  ln=K.t.map(([x,k])=>{const[L,r]=spLv(0,k,1);return `<li><b>${x}</b> 정수 ${k}개 → <b>${L}강</b>${r?` (${r}개 남음)`:''}</li>`}).concat(K.e.map(([n,k])=>{const g=GOF[n],[L,r]=spLv(g,k);return `<li><b>${n}</b> 정수 ${k}개 → <b>${L}강</b> · 공격력 +${+(ENHR[g]*L*100).toFixed(1)}%${r?` (${r}개 남음)`:''}</li>`})).join(''),
+  res=TSLAST||ESSLAST?`<div class="gcm" onclick="if(event.target===this)gcClose()"><div class="gcmb"><button class="gcx" aria-label="닫기" onclick="gcClose()">✕</button><h3>🎁 ${K.n} 구매 완료!</h3>${tsNew()}${essNew()}<div class="row" style="margin-top:12px"><button onclick="gcClose()">확인</button></div></div></div>`:'';
+ return `<h3>스타터 팩 <small>테이머마다 한 팩 · 팩마다 계정에서 1번만 살 수 있어요</small></h3><div class="spsel">${sel}</div>
+  <div class="spk${done?' done':''}"><div class="spt"><b>🎁 ${K.n}</b><small>${t}와 파트너 ${K.e[0][0]} 계열을 한 번에 키워요</small></div>
+  <div class="ecw">${K.t.map(([x,k])=>tsChip(x,k)).concat(K.e.map(([n,k])=>essChip(n,k))).join('')}</div>
   <p class="small" style="margin:4px 0 0">강화로 바꾸면</p><ul class="spl">${ln}</ul>
-  <button class="gcb${done||!ok?' no':''}" ${done?'disabled':'onclick="buyPack()"'}>${done?'구매 완료 ✔':'구매하기'}<u>💎 ${SPK.p.toLocaleString()}</u></button></div>
+  <button class="gcb${done||!ok?' no':''}" ${done?'disabled':`onclick="buyPack('${t}')"`}>${done?'구매 완료 ✔':'구매하기'}<u>💎 ${K.p.toLocaleString()}</u></button></div>
   <p class="small">캐쉬는 로비의 🥚 디지타마를 부화시키면 받아요. (보유 💎 ${(A.cash|0).toLocaleString()})</p>`+res}
 function buy(k,x){const P={ess:5000,ess1:600,ts:5000,ts1:1200,egg:10000,t:4000,m:6000,nt:10000}[k];
  if(A.coin<P){LM='디지코인이 부족합니다.';return renderLobby()}
