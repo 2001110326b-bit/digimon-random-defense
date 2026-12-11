@@ -384,6 +384,21 @@ html.touch #stg .top .ro{min-width:120px;height:68px;font-size:48px}html.touch #
 #stg .pt.multi .pr .szn{right:auto;left:50%;bottom:-27px;transform:translateX(-50%);padding:0 12px;font-size:24px;line-height:30px;white-space:nowrap}#stg .pr.me{filter:drop-shadow(0 0 16px #fff)}#stg .pr.out{filter:grayscale(1) brightness(.55)}#stg .pr.clr{filter:drop-shadow(0 0 16px #ffe066)}
 #mpcd{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000b;color:#fff;font-weight:900;text-shadow:0 .05em 0 #0008}#mpcd b{font-size:26vmin;line-height:1;color:#ffe066}#mpcd small{font-size:6vmin}
 #gov .mpr{margin:0 0 26px;text-align:left}#gov .mpri{display:flex;align-items:center;gap:16px;font-size:30px;padding:6px 14px;border-radius:12px;background:#0006;margin:6px 0}#gov .mpri b{width:44px;color:#ffe066;text-align:center}#gov .mpri i{flex:none;width:52px;height:52px;border-radius:10px}#gov .mpri span{flex:1}#gov .mpri em{font-style:normal;color:#9fe3ff}
+#pop #eggb h3{margin:10px 0 4px;font-size:14px;text-align:left}#pop #eggb h3 small{font-weight:400;color:#b9d4ff;margin-left:6px}
+#pop .egd{height:124px;display:grid;place-items:center}
+#pop .egg{position:relative;width:80px;height:102px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 34% 28%,#fff 0,#d6ecff 26%,#7dbbff 68%,#3d86e6);box-shadow:inset -9px -12px 18px #1e5fc666,0 8px 22px #3aa0ff77;animation:egw 2.6s ease-in-out infinite;transform-origin:50% 100%}
+#pop .egg::before{content:"";position:absolute;left:14%;right:14%;top:42%;height:16%;border-radius:8px;background:repeating-linear-gradient(90deg,#1f63cf 0 7px,transparent 7px 13px);opacity:.55}
+#pop .egg.hot{animation-duration:.8s;box-shadow:inset -9px -12px 18px #1e5fc666,0 8px 26px #ffd54acc}
+@keyframes egw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+#pop .egrow{text-align:left;font-size:13px;margin:8px 2px}#pop .egrow small{display:block;color:#ffcf6e;margin-top:2px}
+#pop .egb{position:relative;height:14px;margin:4px 0 2px;border-radius:8px;background:#0008;border:1px solid #fff3}
+#pop .egb b{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(#ffd76a,#ff9a2e)}#pop .egb.fd b{background:linear-gradient(#8de37a,#2fae4a)}
+#pop .egb i{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.85}
+#pop .egi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#pop .egx{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px;font-size:12px;line-height:1.25;min-width:0}
+#pop .egx i{font-style:normal;font-size:24px}#pop .egx b{font-size:13px}#pop .egx u{text-decoration:none;color:#ffe066}#pop .egx.no{opacity:.5}
+#pop .egr{margin:6px 0 10px;padding:10px;border-radius:12px;background:linear-gradient(#264a9a,#16306a);border:2px solid #ffd54a}
+#pop .egr.bad{background:linear-gradient(#7a1f2e,#4a0f1a);border-color:#ff8a8a}#pop .egr p{margin:6px 0}#pop .egp{display:block;margin-top:2px;color:#ffe9a8}#pop .egi2{text-align:left;line-height:1.55;margin-top:10px}
 #pop .frmsg{min-height:16px;margin:4px 0 6px;font-size:12.5px;color:#9fe3ff;text-align:center}
 #pop .fri{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:4px 0;border-radius:10px;background:#0c2366cc;border:1px solid #2f6fd0}
 #pop .fri i{flex:none;width:40px;height:40px;border-radius:8px;border:2px solid #ffd54a}
@@ -1791,7 +1806,7 @@ const COST=ENHMAX.map(m=>Array.from({length:m},(_,i)=>i+1)); /* 강화 필요 �
 const TAM={'공격형 테이머':'아군 공격력 +3%','소환형 테이머':'시작 데이터 +100','보스형 테이머':'보스 피해 +5%','지원형 테이머':'공격속도 +3%','제어형 테이머':'CC +5%'};
 MIS.forEach(([t,k,a,b])=>TAM[t]=`${k}의 문장 · ${a}+${b} (1기: 재료 완전체, 2기: 공격력 +50% 각성)`);
 const FR=[['푸른갈기','그레이몬',3],['모래시계','가루몬',1],['별빛','엑스브이몬',5]];
-const DEF={coin:10000,dtm:0,ep:0,ess:[0,0,0,0],es:{},eggs:1,gauge:0,pity:0,enh:{},tamers:['신태일'],tamer:'신태일',maps:['숲 맵'],tenh:{},tes:{},nick:'테이머',rep:'아구몬',best:[0,0],games:0,clr:[0,0],set:{bgm:1,sfx:1},code:'',fl:[],nset:0,nt:0}; /* nset: 닉네임 확정(변경 불가) · nt: 닉네임 변경권 */
+const DEF={coin:10000,dtm:0,ep:0,ess:[0,0,0,0],es:{},eggs:1,gauge:0,pity:0,enh:{},tamers:['신태일'],tamer:'신태일',maps:['숲 맵'],tenh:{},tes:{},nick:'테이머',rep:'아구몬',best:[0,0],games:0,clr:[0,0],set:{bgm:1,sfx:1},code:'',fl:[],nset:0,nt:0,eip:[0,0,0],eif:[0,0,0],eg:null,hc:0,egl:0}; /* 디지타마: eg 키우는 알 · eip 놀아주기 아이템 · eif 먹이 · hc 부화 횟수 | nset: 닉네임 확정(변경 불가) · nt: 닉네임 변경권 */
 let A;
 function load(){try{A=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){A=JSON.parse(JSON.stringify(DEF))}const TR={'소라':'한소라','미나':'이미나','기본 테이머':'신태일'};A.tamers=(A.tamers||[]).map(t=>TR[t]||t).filter((t,i,a)=>a.indexOf(t)===i);if(TR[A.tamer])A.tamer=TR[A.tamer];if(!repOk(A.rep))A.rep='아구몬';A.clr=A.clr||[0,0];A.best.forEach((b,i)=>{if(b>=30&&!A.clr[i])A.clr[i]=1})}
 function save(){try{A.ut=Date.now();localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}if(window.CLP)CLP()}
@@ -2312,24 +2327,67 @@ function startGame(){if(MP.on&&!MP.go)mpLeave(1);bgmMode('battle');document.docu
 function finish(win){if(S.mp)mpFin(win);sfx(win?'win':'lose');msEnd(win);const c=Math.floor((S.earned*.1+(win?(S.hard?900:500):0))*(win&&S.hard&&S.clean?1.5:1));A.coin+=c;A.games++;if(win){A.clr=A.clr||[0,0];A.clr[S.hard?1:0]++}A.best[S.hard]=Math.max(A.best[S.hard],win?30:S.r-1);S.msg+=' · 디지코인 +'+c;save();
  const why=win?'30라운드를 모두 막아내고 스토리 마왕 '+SZ.length+'체도 모두 파괴했습니다!':S.msg.replace(/^패배: /,'').replace(/ · 디지코인.*$/,''),g=$('gov');
  g.innerHTML=`<div class="gb2" style="--gc:${win?'#ffd54a':'#ff4d5e'}"><div class="gt">${win?'🏆 클리어!':S.mp?'💀 탈락':'💀 사망'}</div><div class="gs">${why}</div><div class="gst"><span>도달 라운드 <b>${win?30:S.r}R</b></span><span>획득 디지코인 <b>+${c}</b></span><span>${S.hard?'하드':'노말'} 최고 <b>${A.best[S.hard]}R</b></span></div>${S.mp?mpRes():'<div class="gbt"><button class="p" onclick="newGame()">다시 하기</button><button onclick="showLobby()">로비로</button></div>'}</div>`}
-function buy(k,x){const P={ess:5000,ess1:600,ts:5000,ts1:1200,egg:8000,t:4000,m:6000,nt:10000}[k];
+function buy(k,x){const P={ess:5000,ess1:600,ts:5000,ts1:1200,egg:500,t:4000,m:6000,nt:10000}[k];
  if(A.coin<P){LM='디지코인이 부족합니다.';return renderLobby()}
  if(k=='ts'||k=='ts1'){A.tes=A.tes||{};if(!MIS.some(m=>tEnh(m[0])<5)){LM='모든 테이머가 5강이에요.';return renderLobby()}}
  A.coin-=P;
  if(k=='ess'||k=='ess1'){const N=k=='ess'?10:1,got={};for(let i=0;i<N;i++){const n=essPull();A.es[n]=(A.es[n]||0)+1;got[n]=(got[n]||0)+1}ESSLAST=got;LM='디지몬 정수 '+N+'개 획득!'}
  else if(k=='ts'||k=='ts1'){const N=k=='ts'?5:1,got={};A.tes=A.tes||{};for(let i=0;i<N;i++){const L=MIS.map(m=>m[0]).filter(t=>tEnh(t)<5);if(!L.length)break;const t=L[Math.floor(Math.random()*L.length)];A.tes[t]=(A.tes[t]||0)+1;got[t]=(got[t]||0)+1}TSLAST=got;LM='테이머 정수 '+N+'개 획득!'}
- else if(k=='egg'){A.eggs++;LM='알 구매! 디지몬 알 메뉴에서 키우세요.'}
+ else if(k=='egg'){A.eggs++;LM='알 구매! (보유 '+A.eggs+'개) 로비의 디지타마에서 키우세요.'}
  else if(k=='nt'){A.nt=(A.nt|0)+1;LM='닉네임 변경권 구매! (보유 '+A.nt+'장) 프로필에서 쓸 수 있어요.'}
  else if(k=='t'){A.tamers.push(x);LM=x+' 구매'}
  else{A.maps.push(x);LM=x+' 구매'}
  save();renderLobby()}
-function feed(){
- if(!A.eggs){LM='알이 없습니다. 상점에서 구매하세요.';return renderLobby()}
- A.gauge+=25;LM='먹이를 줬습니다.';
- if(A.gauge>=100){A.gauge=0;A.eggs--;A.pity++;const r=Math.random()*100;
-  if(Math.random()<.5){const g=Math.random()<.7?0:1;LM=essAdd(g,2)+'의 정수 2개 획득'}
-  else{A.coin+=1500;LM='디지코인 1500 획득'}}
- save();renderLobby()}
+/* ===== 디지타마 키우기 =====
+   · 놀아주기는 하루 1번 (+15/+30/+40). 놀아주기 게이지가 100이 되면 부화!
+   · 포만감(0~100)은 1시간에 6씩 줄어요. 30 미만일 때만 먹일 수 있고(먹이 +35/+60/+80, 100을 넘는 만큼은 버려져요), 하루 3번까지.
+     싼 먹이는 한꺼번에 못 먹이고, 싼 먹이만으로는 하루를 못 버텨요 (비싼 먹이일수록 오래가요).
+   · 포만감이 0인 채로 1시간이 지나면 부화에 실패해서 알이 사라져요!
+   · 하루는 한국 시간 0시 기준 */
+const EGDEC=6,EGMAX=30,EGFN=3,EGST=100,EGDIE=1;
+const EPL=[['⚽','공놀이',15,20],['🧸','장난감 놀이',30,50],['🎡','놀이공원',40,80]]; /* [아이콘, 이름, 놀아주기 게이지, 가격] */
+const EFD=[['🍙','사료',35,15],['🍖','고기',60,30],['🍰','특식',80,40]]; /* [아이콘, 이름, 포만감, 가격] */
+let EGHAT=null;
+const egDay=()=>Math.floor((Date.now()+324e5)/864e5);
+const egHg=()=>{const e=A.eg;return e?Math.max(0,Math.min(100,e.hg-(Date.now()-e.ht)/36e5*EGDEC)):0};
+const egFc=e=>e.fd===egDay()?e.fc:0;
+const egDeath=e=>e.ht+(e.hg/EGDEC+EGDIE)*36e5; /* 이 시각까지 먹이를 못 주면 알이 사라짐 */
+const egTm=ms=>{const m=Math.max(1,Math.ceil(ms/6e4)),h=Math.floor(m/60);return((h?h+'시간 ':'')+(m%60?m%60+'분':'')).trim()||'0분'};
+function egCheck(){const e=A.eg;if(e&&Date.now()>egDeath(e)){A.eg=null;A.egl=1;save();return 1}return 0}
+const egWarn=()=>!!(A.egl||(A.eg&&egHg()<20));
+const egEnd=m=>{LM=m;save();renderLobby()};
+function egStart(){if(A.eg)return;if(!A.eggs)return egEnd('알이 없어요. 상점에서 구매하세요.');A.eggs--;A.eg={pg:0,hg:EGST,ht:Date.now(),pd:-1,fd:-1,fc:0};A.egl=0;egEnd('알을 키우기 시작했어요!')}
+function egBuy(k,i){const T=k?EFD:EPL,L=k?A.eif:A.eip;if(A.coin<T[i][3]){LM='디지코인이 부족합니다.';return renderLobby()}A.coin-=T[i][3];L[i]++;egEnd(`${T[i][1]} 구매! (보유 ${L[i]})`)}
+function egFeed(i){if(egCheck())return renderLobby();const e=A.eg;if(!e)return;const h=egHg(),x=EFD[i];
+ if(!A.eif[i]){LM=`${x[1]}이(가) 없어요. 상점 → 디지타마에서 살 수 있어요.`;return renderLobby()}
+ if(egFc(e)>=EGFN){LM=`오늘은 먹이를 ${EGFN}번 모두 줬어요.`;return renderLobby()}
+ if(h>=EGMAX){LM=`아직 배불러요! 포만감이 ${EGMAX} 아래로 내려가면 먹일 수 있어요.`;return renderLobby()}
+ A.eif[i]--;e.fc=egFc(e)+1;e.fd=egDay();e.hg=Math.min(100,h+x[2]);e.ht=Date.now();egEnd(`${x[1]}을(를) 먹였어요! 포만감 +${x[2]}`)}
+function egPlay(i){if(egCheck())return renderLobby();const e=A.eg;if(!e)return;const x=EPL[i];
+ if(e.pd===egDay()){LM='놀아주기는 하루에 한 번만 할 수 있어요.';return renderLobby()}
+ if(!A.eip[i]){LM=`${x[1]} 아이템이 없어요. 상점 → 디지타마에서 살 수 있어요.`;return renderLobby()}
+ A.eip[i]--;e.pd=egDay();e.pg=Math.min(100,e.pg+x[2]);
+ if(e.pg>=100)return egHatch();
+ egEnd(`${x[1]}! 놀아주기 +${x[2]}`)}
+const EGRW=[[500,28],[800,20],[1000,14],[1500,12],[1800,10],[2000,10],[2500,5],[3000,1]]; /* [디지코인, 확률%] — 합 100 */
+function egRoll(){let r=Math.random()*100;for(const[v,p]of EGRW){if(r<p)return v;r-=p}return 500}
+function egHatch(){ /* 부화 보상: 디지코인 500~3,000 랜덤 (500이 가장 잘 나옴) */
+ const c=egRoll();A.coin+=c;A.eg=null;A.hc=(A.hc|0)+1;EGHAT={c};try{sfx('win')}catch(e){}egEnd('')}
+function eggInfo(){return `<p class="small egi2">· 놀아주기는 하루 1번, 먹이는 하루 ${EGFN}번이에요 (밤 12시에 초기화).<br>· 포만감은 1시간에 ${EGDEC}씩 줄어요. 먹이는 포만감이 ${EGMAX} 미만일 때만 줄 수 있고, 비싼 먹이일수록 포만감이 많이 올라요. (100을 넘는 만큼은 버려져요)<br>· <b>포만감이 0인 채로 1시간이 지나면 부화에 실패해서 알이 사라져요!</b><br>· 놀아주기 게이지가 100이 되면 부화! 디지코인 500~3,000을 받아요.<br><span class="egp">${EGRW.map(x=>x[0].toLocaleString()+' · '+x[1]+'%').join(' / ')}</span></p>`}
+function eggH(){
+ const e=A.eg,res=EGHAT?`<div class="egr"><b>🐣 부화했어요!</b><p>${EGHAT.c>=2500?'🎉 대박! ':''}💰 디지코인 <b>+${EGHAT.c.toLocaleString()}</b></p><button class="sm" onclick="EGHAT=null;renderLobby()">확인</button></div>`:'',
+  lost=A.egl?`<div class="egr bad"><b>😢 부화 실패…</b><p>포만감이 0인 채로 1시간이 지나서 알이 사라졌어요.</p><button class="sm" onclick="A.egl=0;save();renderLobby()">확인</button></div>`:'',msg=LM?`<p class="frmsg">${LM}</p>`:'';
+ if(!e)return res+lost+`<div class="egd"><div class="egg"></div></div><p>키우고 있는 알이 없어요.<br>보유 알 <b>${A.eggs}</b>개 · 지금까지 부화 <b>${A.hc|0}</b>번</p><div class="row">${A.eggs?'<button class="p" onclick="egStart()">🥚 알 키우기 시작</button>':'<button onclick="SHT=1;showLobby(\'shop\')">🛒 상점에서 알 사기</button>'}</div>${msg}${eggInfo()}`;
+ const hg=egHg(),z=Math.floor(hg)<1,fc=egFc(e),pl=e.pd===egDay(),bar=(v,c,mk)=>`<div class="egb ${c}"><b style="width:${v}%"></b>${mk?`<i style="left:${mk}%"></i>`:''}</div>`,
+  btn=(T,L,fn,ok)=>T.map((x,i)=>`<button class="egx${L[i]&&ok?'':' no'}" onclick="${fn}(${i})"><i>${x[0]}</i><b>${x[1]}</b><small>+${x[2]}</small><u>보유 ${L[i]}</u></button>`).join(''),
+  sub=z?'배고파요! 지금 먹이를 주세요':hg>=EGMAX?`배불러요 · 약 ${egTm((hg-EGMAX)/EGDEC*36e5)} 뒤부터 먹일 수 있어요 · 약 ${egTm(hg/EGDEC*36e5)} 뒤 0이 돼요`:`먹이를 줄 수 있어요 · 약 ${egTm(hg/EGDEC*36e5)} 뒤 0이 돼요`;
+ return res+lost+(z?`<div class="egr bad">⚠️ 포만감 0! <b>${egTm(egDeath(e)-Date.now())}</b> 안에 먹이를 주지 않으면 알이 사라져요!</div>`:'')+`<div class="egd"><div class="egg${e.pg>=60?' hot':''}"></div></div>
+ <div class="egrow">💞 놀아주기 <b>${e.pg}</b> / 100${bar(e.pg,'pl')}</div>
+ <div class="egrow">🍖 포만감 <b>${Math.floor(hg)}</b> / 100${bar(hg,'fd',EGMAX)}<small>${sub}</small></div>
+ <h3>놀아주기 <small>오늘 ${pl?1:0}/1</small></h3><div class="egi">${btn(EPL,A.eip,'egPlay',!pl)}</div>
+ <h3>먹이 <small>오늘 ${fc}/${EGFN}</small></h3><div class="egi">${btn(EFD,A.eif,'egFeed',fc<EGFN&&hg<EGMAX)}</div>
+ ${msg}<div class="row"><button class="sm" onclick="SHT=1;showLobby('shop')">🛒 상점</button></div>${eggInfo()}`}
+setInterval(()=>{const b=$('eggb');if(b&&PANEL==='egg'&&!lob.hidden){egCheck();b.innerHTML=eggH()}},30000);
 function up(n,g){const e=A.enh[n]||0;if(e>=COST[g].length)return;const c=COST[g][e],own=A.es[n]||0,lg=A.ess[g]||0;if(own+lg<c){LM=n+'의 정수가 부족합니다 (필요 '+c+')';return renderLobby()}const u=Math.min(own,c);A.es[n]=own-u;A.ess[g]=lg-(c-u);A.enh[n]=e+1;LM=n+' '+(e+1)+'강!';msAdd('enh',1,1);save();renderLobby()}
 /* ===== 로비 디지몬 도감 ===== */
 const DVTN=[...GR],DVR={};V6.forEach(r=>DVR[r[1]]=r);
@@ -2399,10 +2457,12 @@ const PANELS={
   const tb=['🎲 뽑기','🥚 디지타마','🎨 스킨','🎫 아이템'].map((t,i)=>`<button class="${SHT===i?'on':''}" onclick="SHT=${i};LM='';renderLobby()">${t}</button>`).join('');
   return `<h2>🛒 상점</h2><div class="sht">${tb}</div>`+[
    gachaH(),
-   `<h3>디지타마</h3><div class="shg">${c("buy('egg')",em('🥚'),'디지몬 알','키워서 부화시키면 보상을 받아요',8000)}</div><p class="small">보유 알 ${A.eggs}개 · 알 키우기는 로비의 디지타마 메뉴에서 해요.</p>`,
+   `<h3>디지타마</h3><div class="shg">${c("buy('egg')",em('🥚'),'디지몬 알','부화하면 디지코인 500~3,000! (보유 '+A.eggs+'개)',500)}</div>
+   <h3>놀아주기 <small>하루 1번 · 비쌀수록 게이지 ↑</small></h3><div class="shg">${EPL.map((x,i)=>c(`egBuy(0,${i})`,em(x[0]),x[1],`놀아주기 +${x[2]} (보유 ${A.eip[i]})`,x[3])).join('')}</div>
+   <h3>먹이 <small>하루 3번 · 포만감 30 미만일 때만</small></h3><div class="shg">${EFD.map((x,i)=>c(`egBuy(1,${i})`,em(x[0]),x[1],`포만감 +${x[2]} (보유 ${A.eif[i]})`,x[3])).join('')}</div><p class="small">알 키우기는 로비의 🥚 디지타마에서 해요. 먹이는 포만감 ${EGMAX} 미만일 때만 줄 수 있어서 싼 먹이는 나눠서 줘야 해요. 포만감이 0인 채로 1시간이 지나면 알이 사라져요!</p>`,
    `<h3>맵 디자인 <small>개당 6,000</small></h3><div class="shg">${['사막 맵','바다 맵'].map(m=>c(`buy('m','${m}')`,em(m[0]==='사'?'🏜️':'🌊'),m,'새로운 전장 배경',6000,A.maps.includes(m))).join('')}</div>`,
    `<h3>아이템</h3><div class="shg">${c("buy('nt')",em('🎫'),'닉네임 변경권','닉네임을 한 번 바꿀 수 있어요 (보유 '+(A.nt|0)+'장)',10000)}</div><p class="small">닉네임은 한 번 정하면 바꿀 수 없어요. 변경권은 프로필에서 써요.</p>`][SHT]},
- egg:()=>`<h2>디지몬 알</h2><p>보유 알 ${A.eggs}개 · 부화 게이지 ${A.gauge}% · 천장 ${A.pity}/100</p><button onclick="feed()">먹이 주기</button><p class="small">알을 키워 부화시키면 보상을 받습니다. 일반 정수·디지코인 보상. (수치는 초안)</p>`,
+ egg:()=>eggH(),
  dg:()=>dvH(),
  fr:()=>`<h2>친구</h2><p class="small">샘플 친구입니다. 온라인 연동 후 친구 대표 디지몬을 1분간 대여할 수 있습니다.</p>${FR.map(f=>`<div class="it">${f[0]} · 대표 ${f[1]} +${f[2]}강 <button class="sm" disabled>대여(준비중)</button></div>`).join('')}`,
  pf:()=>pfH(),
@@ -2421,7 +2481,7 @@ var HGO=0,HRAF=0,HIM={},HTM={
 const hImg=u=>HIM[u]||(HIM[u]=Object.assign(new Image(),{src:u}));
 function homeH(){return `<div id="home" style="--t:-${(performance.now()/1000).toFixed(2)}s"><div class="hbg"><i class="ry ra"></i><i class="ry rb"></i><i class="sun"></i><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><i class="sp s4"></i><i class="cl c1"></i><i class="cl c2"></i><i class="land"></i></div><div id="hs">
 <button class="hb hpf" onclick="showLobby('pf')"><i${pic(A.rep)}></i><span><b>${A.nick}</b></span></button>
-<button class="hb hms${msNew()?' nt':''}" onclick="showLobby('ms')">📋 미션</button><button class="hb hegg" onclick="showLobby('egg')">🥚 디지타마</button><button class="hb hfr" onclick="showLobby('fr')">👥 친구</button><div class="hcoin" title="디지코인">💰 ${A.coin.toLocaleString()}</div><button class="hb hset" title="설정" onclick="showLobby('set')">⚙</button>
+<button class="hb hms${msNew()?' nt':''}" onclick="showLobby('ms')">📋 미션</button><button class="hb hegg${egWarn()?' nt':''}" onclick="showLobby('egg')">🥚 디지타마</button><button class="hb hfr" onclick="showLobby('fr')">👥 친구</button><div class="hcoin" title="디지코인">💰 ${A.coin.toLocaleString()}</div><button class="hb hset" title="설정" onclick="showLobby('set')">⚙</button>
 <button class="hb hcard" title="테이머 바꾸기" onclick="pickTamer(1)"><i${picT(A.tamer)}></i><span class="hcl"><span class="e">+${tEnh(A.tamer)}강</span>${(L=>dzHtml({m:L[0],a:L[1]},L))(DZT[Math.min(5,tEnh(A.tamer))])}</span><em>⇄</em><b>${A.tamer}</b></button>
 <canvas id="hcv"></canvas>
 <button class="hb hshop" onclick="showLobby('shop')">🛒 상점</button><button class="hb hdex" onclick="showLobby('dg')">📖 디지몬 도감</button><button class="hb hmp" onclick="mpOpen()">🌐 멀티플레이</button><div class="hdf"><button class="${CFG.hard?'':'on'}" onclick="homeDf(0,this)">노말</button><button class="hard${CFG.hard?' on':''}" onclick="homeDf(1,this)">하드</button><button disabled>랭크 🔒</button></div><button class="hb hgo" onclick="homeGo()">▶ 게임 시작</button>
@@ -2501,9 +2561,9 @@ function msH(){const ms=msInit(),now=new Date(),left=new Date(now.getFullYear(),
  +`<p class="msm">보유 디지코인 💰 <b>${f(A.coin)}</b></p></div>`}
 /* 상점·도감만 전체화면. 나머지는 로비 위에 뜨는 창 (디지타마·친구는 개발 중 안내만) */
 const POPS={set:'설정',ms:'미션',egg:'디지타마',fr:'친구',mp:'멀티플레이'};
-function popH(k){return `<div id="pop"><div class="pb${k==='set'||k==='ms'||k==='fr'||k==='mp'?'':' dev'}"><h2>${POPS[k]}</h2><button class="tx" aria-label="닫기" onclick="showLobby()">✕</button>
- <div class="pbody" id="pbody">${k==='set'?PANELS.set()+`<p class="small">${LM}</p>`:k==='ms'?msH():k==='fr'?frH():k==='mp'?'<div id="mpb">'+mpBody()+'</div>':'<p>🚧 아직 개발 중이에요.</p>'}</div></div></div>`}
-function renderLobby(){
+function popH(k){return `<div id="pop"><div class="pb${k==='set'||k==='ms'||k==='fr'||k==='mp'||k==='egg'?'':' dev'}"><h2>${POPS[k]}</h2><button class="tx" aria-label="닫기" onclick="showLobby()">✕</button>
+ <div class="pbody" id="pbody">${k==='set'?PANELS.set()+`<p class="small">${LM}</p>`:k==='ms'?msH():k==='fr'?frH():k==='mp'?'<div id="mpb">'+mpBody()+'</div>':k==='egg'?'<div id="eggb">'+eggH()+'</div>':'<p>🚧 아직 개발 중이에요.</p>'}</div></div></div>`}
+function renderLobby(){egCheck();
  if(!PANEL||PANEL==='pf'||POPS[PANEL]){const y=$('pbody')?$('pbody').scrollTop:0;document.documentElement.classList.remove('lsub');lob.innerHTML=homeH()+(PANEL==='pf'?pfH():PANEL?popH(PANEL):'');if($('pbody'))$('pbody').scrollTop=y;if(!HRAF)HRAF=requestAnimationFrame(homeAnim);return}
  document.documentElement.classList.add('lsub');
  let h=`<div class="top"><b>${A.nick}</b><span>💰 ${A.coin.toLocaleString()} 디지코인</span><button class="sm" onclick="showLobby('set')">설정</button></div>`;
