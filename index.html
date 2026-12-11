@@ -1235,11 +1235,14 @@ function evAll(){const now=performance.now();if(EVC.S===S&&now-EVC.t<250)return 
   const set=new Set(),at=new Map();S.slots.forEach((u,i)=>{if(u){const a=at.get(u.n);a?a.push(i):at.set(u.n,[i])}});
   const{PRE}=evo();for(const n in PRE){const p=dxCan(n);if(p)for(const x of p){const a=at.get(x);if(a)a.forEach(i=>set.add(i))}}
   return EVC={t:now,S,set}.set}
-function evState(){if(S.over||!S.slots.some(Boolean))return null;const all=evAll();if(!all.size)return null;
-  const K=Array(S.slots.length).fill(0),su=S.sel>=0&&S.slots[S.sel],P=new Set();
-  if(su){S.slots.forEach((u,i)=>{if(u&&i!==S.sel&&pairRes(su,u))P.add(i)});if(cOf(su)>=2&&pairRes(su,su))P.add(S.sel)}
-  const hot=P.size>0;all.forEach(i=>{K[i]=hot?.32:.9});if(hot){P.forEach(i=>K[i]=1);K[S.sel]=1}
-  K.p=P;return K}
+function evState(){if(S.over)return null;const su=S.sel>=0&&S.slots[S.sel];if(!su)return null; /* 고른 유닛 + 그 유닛과 진화할 수 있는 유닛만 빛남 (아무것도 안 고르면 빛 없음) */
+  const K=Array(S.slots.length).fill(0),P=new Set();
+  S.slots.forEach((u,i)=>{if(u&&i!==S.sel&&pairRes(su,u))P.add(i)});if(cOf(su)>=2&&pairRes(su,su))P.add(S.sel);
+  for(const o of evo().NXT[su.n]||[])if(o.q&&dxCan(o.n))S.slots.forEach((u,i)=>{if(u&&i!==S.sel&&(u.n===o.p||u.n===o.q))P.add(i)}); /* 초궁극체(3재료): 나머지 재료가 다 있으면 같이 빛남 */
+  if(!P.size)return null;P.forEach(i=>K[i]=1);K[S.sel]=1;K.p=P;return K}
+function ask3(a,b){const A=S.slots[a],B=S.slots[b];if(!A||!B)return false; /* 빛나는 초궁극체 재료를 누르면 "진화할까요?" */
+  for(const o of evo().NXT[A.n]||[])if(o.q&&(o.p===B.n||o.q===B.n)){const ra={z:0,i:a},rb={z:0,i:b},c=o.p===B.n?o.q:o.p,rc=zRefs().find(r=>!zSame(r,ra)&&!zSame(r,rb)&&zU(r).n===c);if(rc&&z3Ask([ra,rb,rc]))return true}
+  return false}
 function evGlow(k,i){const t=dgT*3+i*1.7,a=k*(.78+.22*Math.sin(t));ctx.save();ctx.globalCompositeOperation='lighter';
   ctx.globalAlpha=.9*a;ctx.drawImage(EVG.halo,-58,8,116,40); /* 바닥 후광 */
   ctx.globalAlpha=.8*a;ctx.drawImage(EVG.beam,-34,-98,68,130); /* 위로 뻗는 빛기둥 */
@@ -1956,7 +1959,7 @@ cv.addEventListener('click',e=>{
     else if(u.g<=1&&S.slots[S.sel].n===u.n&&S.slots[S.sel].g===u.g){const v=S.slots[S.sel],m=Math.min(STKMAX[u.g]-cOf(u),cOf(v)); /* 자리가 남은 만큼만 옮겨 겹침 */
       if(m>0){u.c=cOf(u)+m;if(cOf(v)>m)v.c=cOf(v)-m;else S.slots[S.sel]=null;S.sel=-1}
       else if(!askMerge(S.sel,i)){S.sel=i;S.msg=`한 칸에는 ${u.g?'성숙기 2':'성장기 4'}마리까지 겹칠 수 있어요.`}}
-    else if(!askMerge(S.sel,i)){S.sel=i;S.msg='조합할 수 없는 조합입니다.'}
+    else if(!askMerge(S.sel,i)&&!ask3(S.sel,i)){S.sel=i;S.msg='조합할 수 없는 조합입니다.'}
   }else if(S.sel>=0){S.slots[i]=S.slots[S.sel];S.slots[S.sel]=null;S.sel=-1}
 });
 $('bs').onclick=summon;
