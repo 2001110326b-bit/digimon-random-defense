@@ -1242,6 +1242,12 @@ function evTxt(k,i,tx){const b=Math.sin(dgT*5+i)*2.5;ctx.save();ctx.font='bold 1
   const g=ctx.createLinearGradient(0,-78+b,0,-60+b);g.addColorStop(0,'#fffbe0');g.addColorStop(1,'#ffc928');ctx.fillStyle=g;ctx.fillText(tx,0,-62+b);ctx.restore()}
 function evLabel(i,u,k){if(i===S.sel)return cOf(u)>=2&&pairRes(u,u)?'한 번 더 클릭: 진화':'';return k<.5?'':(EVS&&EVS.p.has(i)?'▲ ':'')+'진화'}
 let EVS=null;
+/* 오메가몬 머시풀 스킨: 몸 뒤에서 계속 반짝이는 별빛 (가로 십자 + 빛망울, 천천히 떠오름) */
+function omSpk(seed){const R=k=>{const v=Math.sin(k*127.1+seed*311.7)*43758.5;return v-Math.floor(v)};ctx.save();ctx.globalCompositeOperation='lighter';
+  for(let k=0;k<14;k++){const ph=(dgT*(.45+R(k+30)*.35)+R(k))%1,al=Math.sin(Math.PI*ph);if(al<.05)continue;const x=(R(k+10)-.5)*96,y=-4-R(k+20)*56-ph*10,r=(3+R(k+40)*5)*(.6+.4*al);
+   const g=ctx.createRadialGradient(x,y,0,x,y,r*2.2);g.addColorStop(0,'rgba(255,255,255,'+(.9*al)+')');g.addColorStop(.4,'rgba(170,235,255,'+(.45*al)+')');g.addColorStop(1,'rgba(120,200,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*2.2,0,7);ctx.fill();
+   ctx.fillStyle='rgba(255,255,255,'+al+')';ctx.beginPath();ctx.moveTo(x-r*2.4,y);ctx.lineTo(x,y-r*.28);ctx.lineTo(x+r*2.4,y);ctx.lineTo(x,y+r*.28);ctx.fill();ctx.beginPath();ctx.moveTo(x,y-r*2.4);ctx.lineTo(x+r*.28,y);ctx.lineTo(x,y+r*2.4);ctx.lineTo(x-r*.28,y);ctx.fill()}
+  ctx.restore()}
 function draw(){
   const D=DRG&&DRG.on&&S.slots[DRG.i]===DRG.u?DRG:null,DT=D?cellAt(D.px,D.py):-1,GH=S.spv>=0?spData():null,SLX=GH?GH.sl:S.slots,MOX=GH?GH.mo:S.mon;
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,1920,1080);if(!S.sv)bgDraw();ctx.setTransform(1,0,0,1,0,0);
@@ -1254,7 +1260,7 @@ function draw(){
   EVS=!S.sv&&!D&&!GH?evState():null;
   (S.sv?[]:SLX).forEach((u,i)=>{
     if(!u||(D&&i===D.i))return;const[x,y]=slotXY(i);
-    spr(x,y,()=>{if(EVS&&EVS[i])evGlow(EVS[i],i);const ta=dgT-(u.a0==null?-9:u.a0),atk=ta<.5;
+    spr(x,y,()=>{if(EVS&&EVS[i])evGlow(EVS[i],i);if(u.n==='오메가몬'&&DGK['오메가몬']==='u_omnim')omSpk(i);const ta=dgT-(u.a0==null?-9:u.a0),atk=ta<.5;
       unitArt(u,atk?(u.bs&&u.n==='아마게몬'?'attacky':'attack'):(i===S.sel?'walking':'idle'),atk?ta:dgT+i*.13,atk?0:.21,u.fl,(u.n==='듀크몬'||u.g===4)?{l:1e5,t:prj(x,y)[1]/STK-2,b:1e5,f:18}:cellLim(x,y))});
     if(i===S.sel){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ring(x,y,st(u).rng);strokeS()}
   });
@@ -1794,7 +1800,13 @@ function uApo(f,a){const q=uQ(),sc=f.sc,ox=f.ox,oy=f.oy,tx=f.tx,ty=f.ty,dx=tx-ox
  const fz=uP(a,1.5,2);if(fz>0&&fz<1){const ng=Math.floor(8*q);for(let i=0;i<ng;i++){const t=i/ng*6.2832+a*1.5,x=gx+Math.cos(t)*rx*.95,y=gy+Math.sin(t)*ry*.95;ctx.save();ctx.translate(x,y);ctx.rotate(t+1.57);ctx.globalAlpha=(1-fz)*.8;ctx.strokeStyle='rgb(230,170,255)';ctx.lineWidth=2.6*sc;ctx.beginPath();ctx.ellipse(0,0,(i%2?9:5.5)*sc,(i%2?4:5.5)*sc,0,0,6.2832);ctx.stroke();ctx.restore()}} /* 땅에 남는 사슬 고리(둔화) */
 }
 
-const UFN={imp:uImp,omn:uOmn,mal:uMal,apo:uApo};
+/* 오메가몬 머시풀 스킨: 스킬에 크고 많은 반짝이를 더함 */
+function uOmnM(f,a){if(!f.big)return;const sc=f.sc,ox=f.ox,oy=f.oy,dx=f.tx-ox,dy=f.ty-oy,px=t=>ox+dx*t,py=t=>oy+dy*t-Math.sin(Math.PI*t)*70*sc,cp=uP(a,0,.38),lp=uP(a,.38,.74),ls=lp*lp*(3-2*lp),tw=i=>.55+.45*Math.sin(a*38+i*2.3);
+  if(a<.46){const cf=1-uP(a,.38,.46);for(let i=0;i<36;i++){const t=uR(i,41)*6.2832+a*(2+uR(i,42)*3),R=(40+uR(i,43)*170)*sc*(1-.55*uO(cp));uT(ox+Math.cos(t)*R,oy+Math.sin(t)*R*.8,(24+34*uR(i,44))*sc,i%3?CW:CIC,tw(i)*cf*(.4+.6*cp),t)}} /* 모일 때 큰 반짝이 */
+  if(lp>0&&lp<1){for(let i=0;i<52;i++){const age=uR(i,45)*.5,t=Math.max(0,ls-age),o=(uR(i,46)-.5)*170*sc*(.4+age*2);uT(px(t),py(t)+o,(26+46*uR(i,47))*sc*(1-age),i%2?CW:CIC,tw(i)*(1-age*1.5),i)}} /* 날아가는 길의 반짝이 */
+  if(a>=.74){const h=uP(a,.74,1.62),fo=1-uP(a,1.05,1.62);for(let i=0;i<72;i++){const an=uR(i,48)*6.2832,d=(f.rx||100)*(.2+1.8*uR(i,49))*uO(uP(a,.74,1.1+uR(i,50)*.3)),x=f.gx+Math.cos(an)*d,y=f.gy-12*sc+Math.sin(an)*d*.6-h*60*sc*uR(i,51);uT(x,y,(32+62*uR(i,52))*sc,i%3?CW:CIC,tw(i)*fo,an+a*3)}
+   uT(f.gx,f.gy-30*sc,230*sc*fo,CW,.9*fo,a*2);uT(f.gx,f.gy-30*sc,170*sc*fo,CIC,.8*fo,.78-a*2)}} /* 맞은 자리에서 크게 터지는 반짝이 */
+const UFN={imp:uImp,omn:(f,a)=>{uOmn(f,a);if(DGK['오메가몬']==='u_omnim')uOmnM(f,a)},mal:uMal,apo:uApo};
 const prune=L=>{for(let i=L.length;i--;)if(dgT-L[i].t0>=L[i].dur)L.splice(i,1)};
 const pass=(L,geo)=>{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.lineCap='round';ctx.lineJoin='round';
  for(const e of L){const a=dgT-e.t0;if(a<0||a>=e.dur)continue;ctx.globalAlpha=1;uM('lighter');UFN[e.k](geo?geo(e):e,a)}ctx.restore()};
@@ -1872,7 +1884,7 @@ MIS.forEach(([t,k,a,b])=>TAM[t]=`${k}의 문장 · ${a}+${b} (1기: 재료 완�
 const FR=[['푸른갈기','그레이몬',3],['모래시계','가루몬',1],['별빛','엑스브이몬',5]];
 const DEF={coin:10000,dtm:0,ep:0,ess:[0,0,0,0],es:{},eggs:1,gauge:0,pity:0,enh:{},tamers:['신태일'],tamer:'신태일',maps:['숲 맵'],tenh:{},tes:{},nick:'테이머',rep:'아구몬',best:[0,0],games:0,clr:[0,0],set:{bgm:1,sfx:1},code:'',fl:[],nset:0,nt:0,eip:[0,0,0],eif:[0,0,0],eg:null,hc:0,egl:0,mclr:[0,0],mg:0,cash:0,sp:0,sps:{}}; /* 디지타마: eg 키우는 알 · eip 놀아주기 아이템 · eif 먹이 · hc 부화 횟수 | nset: 닉네임 확정(변경 불가) · nt: 닉네임 변경권 */
 let A;
-const SKINS=[{id:'omm',n:'오메가몬',t:'머시풀 컬러',ds:'하얀 날개와 일본도 · 게임과 도감에서 모습이 바뀌어요',k:'u_omnim',o:'u_omni',p:3000}];
+const SKINS=[{id:'omm',n:'오메가몬',t:'머시풀 컬러',ds:'하얀 날개와 일본도 · 게임과 도감에서 모습이 바뀌어요',k:'u_omnim',o:'u_omni',p:10000}];
 function skApply(){for(const x of SKINS)DGK[x.n]=A.skin&&A.skin[x.n]===x.id?x.k:x.o} /* 고른 스킨으로 그림 바꾸기 */
 function skBuy(id){const x=SKINS.find(y=>y.id===id);if(!x)return;A.sko=A.sko||{};A.skin=A.skin||{};
   if(A.sko[id]){A.skin[x.n]=A.skin[x.n]===id?'':id;LM=x.n+(A.skin[x.n]?' 스킨을 적용했어요.':' 기본 모습으로 돌렸어요.')}
