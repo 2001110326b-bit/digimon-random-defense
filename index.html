@@ -313,7 +313,7 @@ html.touch #stg .top .ro{min-width:120px;height:68px;font-size:48px}html.touch #
 #hs .hdf{position:absolute;right:2.5%;bottom:24.2%;width:31%;height:8.8%;display:flex;gap:.5cqw;padding:.4cqw;background:#0007;border:max(1px,.14cqw) solid #000a;border-radius:99px}
 #hs .hdf button{flex:1;margin:0;padding:0;border:0;border-radius:99px;background:none;color:#fff;font-size:2.1cqw;font-weight:800;text-shadow:0 .15cqw 0 #000c}
 #hs .hdf button.on{outline:0;background:linear-gradient(#3fb4ff,#1459c9);box-shadow:inset 0 0 0 max(1px,.16cqw) #fff9}#hs .hdf button.hard.on{background:linear-gradient(#ff6b5a,#b81420)}
-#hs .hshop{left:2.5%;bottom:3.5%;width:21.5%;height:13%}#hs .hdex{left:25.5%;bottom:3.5%;width:21.5%;height:13%}
+#hs .hmp{left:48.5%;bottom:3.5%;width:17%;height:13%;font-size:2.1cqw}#hs .hshop{left:2.5%;bottom:3.5%;width:21.5%;height:13%}#hs .hdex{left:25.5%;bottom:3.5%;width:21.5%;height:13%}
 #hs .hgo{right:2.5%;bottom:3.5%;width:31%;height:19%;font-size:4.4cqw;background:linear-gradient(#ffb52b,#e2560d);border-color:#fff27a}
 #hcv{position:absolute;left:26%;top:14%;width:73.44%;height:auto;aspect-ratio:940/520;pointer-events:none;background:none;border:0;border-radius:0;box-shadow:none}
 #hs .hmsg{position:absolute;left:30%;right:30%;top:15%;margin:0;text-align:center;font-size:1.6cqw;text-shadow:0 0 4px #000,0 0 2px #000;pointer-events:none}
@@ -376,6 +376,14 @@ html.touch #stg .top .ro{min-width:120px;height:68px;font-size:48px}html.touch #
 #pop .frm{display:flex;gap:6px;align-items:center;margin:6px 0 2px}
 #pop .frm input{padding:7px 8px;font-size:15px;border-radius:8px;border:1px solid #2f6fd0;background:#07122c;color:#fff;min-width:0;-webkit-user-select:text;user-select:text}
 #pop .frm .frn{flex:1 1 0}#pop .frm .frc{flex:none;width:72px;text-align:center}#pop .frm span{opacity:.8}
+#pop .mpw{text-align:center}#pop .mpw h3{margin:8px 0 4px;font-size:14px;text-align:left}#pop .mpw .row{display:flex;justify-content:center;align-items:center;gap:6px;margin:6px 0;flex-wrap:wrap}
+#pop .mpw button.on{background:linear-gradient(#3fb4ff,#1459c9);outline:2px solid #fff9}#pop .mpw .mpcode{font-size:26px;letter-spacing:4px;color:#ffe066}
+#pop .mpw input{padding:7px 8px;font-size:16px;text-transform:uppercase;text-align:center;letter-spacing:3px;border-radius:8px;border:1px solid #2f6fd0;background:#07122c;color:#fff;width:150px;min-width:0;-webkit-user-select:text;user-select:text}
+#pop .mpw .rl{text-align:left;font-size:12px;color:#b9d4ff;line-height:1.55;margin:8px 0 2px}#pop .mpw .fri{text-align:left}
+#stg .pt.multi .pr button{font-size:34px}#stg .pr button small{display:block;max-width:116px;margin:0 auto;font-size:19px;font-weight:800;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stg .pt.multi .pr .szn{right:auto;left:50%;bottom:-27px;transform:translateX(-50%);padding:0 12px;font-size:24px;line-height:30px;white-space:nowrap}#stg .pr.me{filter:drop-shadow(0 0 16px #fff)}#stg .pr.out{filter:grayscale(1) brightness(.55)}#stg .pr.clr{filter:drop-shadow(0 0 16px #ffe066)}
+#mpcd{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000b;color:#fff;font-weight:900;text-shadow:0 .05em 0 #0008}#mpcd b{font-size:26vmin;line-height:1;color:#ffe066}#mpcd small{font-size:6vmin}
+#gov .mpr{margin:0 0 26px;text-align:left}#gov .mpri{display:flex;align-items:center;gap:16px;font-size:30px;padding:6px 14px;border-radius:12px;background:#0006;margin:6px 0}#gov .mpri b{width:44px;color:#ffe066;text-align:center}#gov .mpri i{flex:none;width:52px;height:52px;border-radius:10px}#gov .mpri span{flex:1}#gov .mpri em{font-style:normal;color:#9fe3ff}
 #pop .frmsg{min-height:16px;margin:4px 0 6px;font-size:12.5px;color:#9fe3ff;text-align:center}
 #pop .fri{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:4px 0;border-radius:10px;background:#0c2366cc;border:1px solid #2f6fd0}
 #pop .fri i{flex:none;width:40px;height:40px;border-radius:8px;border:2px solid #ffd54a}
@@ -976,9 +984,9 @@ function misCheck(){
   const i=S.slots.indexOf(null);if(i<0){if(!S.misW){S.misW=1;S.msg=`${A.tamer} 1단계 달성! 빈 칸이 생기면 재료 완전체가 지급됩니다.`}return}
   const miss=mats.filter(n=>!h.includes(n)),L=miss.length?miss:mats,n=L[Math.floor(Math.random()*L.length)];S.slots[i]={n,g:2,cd:0,c:1};S.mis1=1;S.msg=`${A.tamer} 1단계 달성! ${other} 재료 ${n} 지급`}
 const W=800;let S;
-function newGame(){
+function newGame(){mpReset();
   S={r:1,rt:0,spawned:0,gold:900,mon:[],slots:Array(COLS*ROWS).fill(null),sel:-1,speed:2,over:false,hard:CFG.hard,enh:0,earned:0,fx:[],final:false,msg:'게임 시작! 소환 버튼으로 디지몬을 뽑아보세요.'};
-  S.z=szInit();szBadge();bossAlive=false;{const z=DZT[Math.min(5,tEnh(A.tamer))];S.dz={m:z[0],a:z[1]}}
+  S.z=szInit();S.mp=mpNew();szBadge();bossAlive=false;{const z=DZT[Math.min(5,tEnh(A.tamer))];S.dz={m:z[0],a:z[1]}}
 }
 let bossAlive=false;
 /* ===== 분해: 테이머 강화(+0~5)에 따라 한 판에 쓸 수 있는 횟수가 정해짐. [성숙기만, 성숙기·완전체 아무거나] ===== */
@@ -1126,7 +1134,7 @@ function update(dt){
   }
   if(S.rt>=25){
     if(bossAlive)return lose('보스를 해당 라운드 안에 처치하지 못했습니다');
-    if(S.r<30){S.r++;S.rt=0;S.spawned=0;if(S.r%5)sfx('round')}else{if(szAlive()>0)return lose('스토리 마왕 '+szAlive()+'체를 파괴하지 못했습니다');S.clean=S.mon.length===0;S.over=true;S.msg='30라운드 클리어! 승리!';finish(true);return}
+    if(S.r<30){S.r++;S.rt=0;S.spawned=0;if(S.r%5)sfx('round')}else{if(szAlive()>0){if(S.mp&&mpWait(dt)){szTick(dt);mpTick(dt);return}return lose('스토리 마왕 '+szAlive()+'체를 파괴하지 못했습니다')}S.clean=S.mon.length===0;S.over=true;S.msg='30라운드 클리어! 승리!';finish(true);return}
   }
   for(const m of S.mon){if(m.slow>0)m.slow-=dt;if(m.amT>0&&(m.amT-=dt)<=0)m.amN=m.amV=0;if(m.drT>0&&(m.drT-=dt)<=0)m.dr=0;if(m.stun>0)m.stun-=dt;else m.d+=m.sp*(m.slow>0?(m.boss?.75:.5):1)*(1-Math.min(.7,SYN.ig)*(m.boss?.5:1))*dt*S.speed}
   const mult=(1+SYN.at);
@@ -1142,7 +1150,7 @@ function update(dt){
     u.a0=dgT;u.fl=bx<ux;S.fx.push({x1:ux,y1:uy,x2:bx,y2:by,t:.15,c:COL[u.g],aoe});ufxF(u,ux,uy,bx,by,0,K);u.bs=1;sfx('atk',u.g);
   });
   S.mon=S.mon.filter(m=>{if(m.hp>0)return true;const g=Math.floor(m.rw*(S.misDone?1.25:1));S.gold+=g;S.earned+=g;if(m.boss){bossAlive=false;S.msb=(S.msb||0)+1}S.msk=(S.msk||0)+1;sfx(m.boss?'bosskill':'kill');return false});
-  S.fx.forEach(f=>f.t-=dt);S.fx=S.fx.filter(f=>f.t>0);szTick(dt);
+  S.fx.forEach(f=>f.t-=dt);S.fx=S.fx.filter(f=>f.t>0);szTick(dt);if(S.mp)mpTick(dt);
   if(S.mon.length>=MWN)lose('필드 몬스터 50마리 도달');
   if(S.final&&S.mon.length===0&&!S.over){if(szAlive()>0)lose('스토리 마왕 '+szAlive()+'체를 파괴하지 못했습니다');else{S.over=true;S.msg='30라운드 클리어! 승리!';finish(true)}}
 }
@@ -1197,7 +1205,7 @@ for(const f of (S.sv?[]:S.fx)){ctx.strokeStyle=f.c;ctx.lineWidth=2;if(f.aoe){ctx
 /* rw = [파괴 보상 수, 최다 피해 자리 추가 보상 수] — 보상은 완전체 랜덤 */
 const PM=0,SZLIM=3; /* PM: 0=솔로 1=2인 2=4인 */
 const SZON=[1,0,0,0]; /* 솔로에서 열어 둘 자리 (1P~4P) — 솔로는 내 자리(1P)만, 2인·4인을 만들 때 1로 바꾸면 열림 */
-const ME=0; /* 내 자리 = 1P */
+let ME=0; /* 내 자리 = 1P (멀티에서는 방에 들어온 순서대로 1P~4P) */
 let SZD=null,szDg=false; /* 스토리 화면에서 끌고 있는 유닛 · 끌기 직후 클릭 무시 */
 /* 노말은 4단계(발바몬→벨페몬→마왕몬→리리스몬), 하드는 5단계(…→마왕몬→리바이어몬→더 강한 리리스몬). 하드 1~4단계는 노말 1~4단계와 같은 수치 */
 const SZALL={
@@ -1223,7 +1231,8 @@ const szPos=(li,k)=>szN()===1&&SZON[li]?SZS1[k]:SZS[li][k];
 const szOrd=li=>[0,1,2].sort((a,b)=>szPos(li,a)[1]-szPos(li,b)[1]); /* 뒤(위)에서 앞(아래) 순서로 그리기 */
 const SZN=[[691,354],[1229,354],[629,471],[1291,471]]; /* 1P~4P 번호표 · 피해량 (각 L자 안쪽 빈 칸) */
 const SZB=[960,552]; /* 마왕 발 위치 (바닥 반 칸만큼 위) */
-const szV=(b,k)=>{const a=b[k];return a[PM]!=null?a[PM]:a[0]};
+let PHP=1; /* 마왕 체력 배율: 솔로 1 · 2인 1.8 · 3~4인 3.8 (MPHP) */
+const szV=(b,k)=>{const a=b[k];return k==='hp'?Math.round(a[0]*PHP):a[0]};
 const szBoss=i=>{const b=SZ[i],hp=szV(b,'hp'),df=szV(b,'df');return{hp,max:hp,pd:df,md:df,at:b.at,boss:true,d:0}};
 function szInit(){szSet(S.hard);ufxClear();return{L:[0,1,2,3].map(()=>({u:[null,null,null],fx:[],dm:0,dmg:0,dt:0})),b:szBoss(0),st:0,done:0,dk:0,dead:0,nt:0,en:1,top:-1,fl:[],as:-9,nx:2+Math.random()*3,pend:[],wait:[],lr:0,sg:'',sel:null}}
 const szAlive=()=>S.z?SZ.length-S.z.done:0;
@@ -1267,12 +1276,12 @@ function szKill(){
  let top=-1,mx=0;Z.L.forEach((l,i)=>{if(l.dm>mx){mx=l.dm;top=i}});Z.top=top;if(top===ME&&!S.tut)msAdd('mvp',1);
  const fin=Z.done>=SZ.length,names=[];if(fin&&S.r<=20&&!S.tut)msAdd('sz20',1,1);
  for(let k=0;k<b.rw[0]+(top>=0?b.rw[1]:0);k++){const n=TIER[2][Math.floor(Math.random()*TIER[2].length)];Z.pend.push({n,g:2});names.push(n)}
- if(fin){Z.sel=null;Z.L.forEach(l=>l.u.forEach((u,i)=>{if(u){l.u[i]=null;szBack(u)}}))}else Z.nt=2.6;
+ if(fin){Z.sel=null;Z.L.forEach((l,li)=>l.u.forEach((u,i)=>{if(u){l.u[i]=null;if(!S.mp||li===ME)szBack(u)}}))}else Z.nt=2.6;
  szFlush();
  S.msg=(fin?'스토리 클리어!':`${b.n} 파괴! ${Z.done}/${SZ.length}`)+(top>=0&&szN()>1?` · 최다 피해 ${top+1}P`:'')+` · 보상 ${names.join(', ')}${Z.pend.length?' (빈 칸이 생기면 지급)':''}`;
  szBadge()}
 function szNext(){const Z=S.z;Z.st++;Z.b=szBoss(Z.st);Z.dk=0;Z.dead=0;Z.nt=0;Z.en=0;Z.top=-1;Z.as=-9;Z.nx=2+Math.random()*3;Z.fl.length=0;
- Z.L.forEach(l=>{l.dm=0;l.dmg=0;l.dt=0;l.fx.length=0});
+ Z.L.forEach(l=>{l.dm=0;l.dmg=0;l.dt=0;l.fx.length=0});Z.rd=0;
  S.msg=`${Z.st+1}단계 ${SZ[Z.st].n} 등장! 더 강해졌어요`;szBadge()}
 /* 전투: 파견된 유닛이 본 필드와 같은 공식으로 마왕을 때림 (마왕은 움직이지 않고 공격도 하지 않음) */
 function szTick(dt){
@@ -1288,6 +1297,7 @@ function szTick(dt){
  const B=Z.b,mult=(1+SYN.at);
  if(B.slow>0)B.slow-=dt;if(B.amT>0&&(B.amT-=dt)<=0)B.amN=B.amV=0;if(B.drT>0&&(B.drT-=dt)<=0)B.dr=0;if(B.stun>0)B.stun-=dt;
  Z.L.forEach((ln,li)=>{
+  if(S.mp&&li!==ME){mpGhost(ln,li,dt);return} /* 멀티: 다른 사람 자리는 그 사람 화면에서 계산해 알려준 피해만 반영 */
   const P=ln.u.filter(Boolean),h0=B.hp;
   ln.u.forEach((u,k)=>{
    if(!u)return;curAt=ATTR[u.n];u.cd-=dt;const K0=SK[u.n];
@@ -1398,7 +1408,7 @@ function szScene(){
    ctx.strokeStyle=f.c;ctx.lineWidth=f.s?7:3;ctx.globalAlpha=Math.min(1,f.t/.1);ctx.beginPath();ctx.moveTo(x,y-46);ctx.lineTo(bx,by-H*.5);ctx.stroke();ctx.globalAlpha=1}});
  ufxDrawS(bx,by,H,dw);
  if(Z.sel){const U=Z.L[Z.sel.li]&&Z.L[Z.sel.li].u[Z.sel.k];if(U){ctx.save();ctx.textAlign='center';ctx.font='bold 18px sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#14062e';ctx.fillStyle='#ffe066';
-  Z.L.forEach((ln,li)=>{if(!SZON[li])return;ln.u.forEach((V,k)=>{if(V&&V!==U&&pairRes(U,V)){const[x,y]=szPos(li,k);ctx.strokeText('▲ 진화',x,y-106);ctx.fillText('▲ 진화',x,y-106)}})});ctx.restore()}}
+  Z.L.forEach((ln,li)=>{if(!SZON[li]||S.mp&&li!==ME)return;ln.u.forEach((V,k)=>{if(V&&V!==U&&pairRes(U,V)){const[x,y]=szPos(li,k);ctx.strokeText('▲ 진화',x,y-106);ctx.fillText('▲ 진화',x,y-106)}})});ctx.restore()}}
  evoDraw();
  ctx.textAlign='center';
  for(const f of Z.fl){ctx.globalAlpha=Math.min(1,f.t/.3);ctx.fillStyle='#ffe066';ctx.strokeStyle='#000';ctx.lineWidth=4;ctx.font='bold 28px sans-serif';const yy=by-H*.6-(1-f.t/f.tt)*54;ctx.strokeText(szFmt(f.n),bx+f.x,yy);ctx.fillText(szFmt(f.n),bx+f.x,yy);ctx.globalAlpha=1}
@@ -1415,12 +1425,12 @@ function szClick(e){const Z=S.z;if(!Z||S.over)return;if(szDg){szDg=false;return}
  const[px,py]=ptr(e),h=szUnitAt(px,py);if(!h){if(szDemonAt(px,py)){Z.sel=null;Z.dsel=1;S.zq=null;S.zl=null}return} /* 빈 곳을 눌러도 고른 유닛은 그대로 (라인과 같음) */
  S.zq=null;S.zl=null;const c=Z.sel;
  if(c&&c.li===h.li&&c.k===h.k){Z.sel=null;return}
- if(c&&Z.L[c.li].u[c.k]){if(zAsk({z:1,li:c.li,k:c.k},{z:1,li:h.li,k:h.k}))return;S.msg='조합할 수 없는 조합입니다.'}
+ if(c&&Z.L[c.li].u[c.k]&&(!S.mp||c.li===ME&&h.li===ME)){if(zAsk({z:1,li:c.li,k:c.k},{z:1,li:h.li,k:h.k}))return;S.msg='조합할 수 없는 조합입니다.'}
  Z.sel=h;Z.dsel=0}
 function szDragDone(drop){const D=SZD;SZD=null;cv.style.cursor='';szHex(-1,0);if(!D||!D.on)return;szDg=true;
  if(drop&&!S.over&&D.hx>=0&&S.z&&S.z.L[D.li].u[D.k]===D.u)szRecall(D.li,D.k)}
 cv.addEventListener('pointerdown',e=>{szDg=false;if(!S.sv||e.button||!e.isPrimary||S.over)return;
- const[px,py]=ptr(e),h=szUnitAt(px,py);if(!h)return;
+ const[px,py]=ptr(e),h=szUnitAt(px,py);if(!h||S.mp&&h.li!==ME)return; /* 멀티: 남의 유닛은 누르기만 가능(끌어서 회수 불가) */
  e.preventDefault();SZD={id:e.pointerId,li:h.li,k:h.k,u:S.z.L[h.li].u[h.k],sx:e.clientX,sy:e.clientY,px,py,ref:px,fl:false,on:false,hx:-1};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{const D=SZD;if(!D||e.pointerId!==D.id)return;
  if(!D.on){if(Math.hypot(e.clientX-D.sx,e.clientY-D.sy)<8)return;D.on=true;S.z.sel={li:D.li,k:D.k};cv.style.cursor='grabbing'}
@@ -1735,7 +1745,7 @@ return{K:KK,DUR,
 })(ctx);
 const UFK=UFXM.K,ufxF=UFXM.F,ufxS=UFXM.S,ufxDrawF=UFXM.DF,ufxDrawS=UFXM.DS,ufxClear=UFXM.clear;
 let last=performance.now();
-function loop(t){const dt=Math.min(.1,(t-last)/1000);last=t;if(inGame){if(!S.pause){update(dt);dgT+=dt;if(!S.over)msTick(dt)}draw()}tutTick(dt);requestAnimationFrame(loop)}
+function loop(t){const dt=Math.min(S&&S.mp?.25:.1,(t-last)/1000);last=t;if(inGame){if(!S.pause){update(dt);dgT+=dt;if(!S.over)msTick(dt)}draw()}tutTick(dt);requestAnimationFrame(loop)}
 const ptr=e=>{const b=cv.getBoundingClientRect();return ROT?[(e.clientY-b.top)*1920/b.height,(b.right-e.clientX)*1080/b.width]:[(e.clientX-b.left)*1920/b.width,(e.clientY-b.top)*1080/b.height]}; /* 세로로 든 휴대폰은 화면을 90° 돌려 그리므로 좌표도 돌려서 */
 function cellAt(px,py,grab){const[x,y]=unprj(px,py),c=Math.floor((x-OX)/CS);let r=Math.floor((y-OY)/CS);
   if(c<0||c>=COLS||r<0||r>=ROWS)return -1;
@@ -1772,7 +1782,7 @@ cv.addEventListener('click',e=>{
 });
 $('bs').onclick=summon;
 $('bsell').onclick=()=>{if(S.sel>=0){const u=S.slots[S.sel];S.gold+=100*(u.g+1);if(cOf(u)>1)u.c=cOf(u)-1;else{S.slots[S.sel]=null;S.sel=-1}}};
-$('brs').onclick=newGame;$('blob').onclick=()=>showLobby();
+$('brs').onclick=()=>{if(!S.mp)newGame()};$('blob').onclick=()=>{mpOut();showLobby()};
 
 /* ===== 로비 ===== */
 let inGame=false,PANEL='',LM='';const CFG={hard:0},lob=$('lobby'),KEY='digidef1';
@@ -2020,6 +2030,135 @@ async function nkSet(){
  }catch(e){NKB=0;
   try{const s=await clTO(fs.getDoc(ref));if(s.exists()&&s.data().u!==u.uid)return nkMsg('이미 사용 중인 닉네임이에요.')}catch(x){}
   nkMsg('저장하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.')}}
+/* ===== 멀티플레이: 방 코드로 입장 (2~4인) =====
+   각자 자기 필드에서 진행하고, 스토리 마왕은 모두의 피해를 합쳐서 깎아요 (체력: 솔로 1배 · 2인 1.8배 · 3~4인 3.8배). 필드에 몬스터 50마리가 쌓인 사람만 탈락, 나머지는 계속.
+   Firestore rooms/{코드} = {host,n,hard,st:'wait'|'play',t0,ut,p:{uid:{n,r,e,jt,s:{내 상태}}}} — 내 상태(s)만 4~8초마다 올려요 (인원이 많을수록 느리게 — 문서 하나에 초당 1회 쓰기 한도가 있고 무료 사용량도 아끼려고) */
+const MP={on:0,go:0,code:'',ref:null,un:null,d:null,uid:'',msg:'',busy:0,first:'',hard0:-1,seen:{}};
+let MPN=2,MPH=0;const MPHP={2:1.8,3:3.8,4:3.8};
+const MPA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const mpCode=()=>Array.from({length:5},()=>MPA[Math.floor(Math.random()*MPA.length)]).join('');
+const mpOk=()=>frOk()&&!!A.nset;
+const mpMe=()=>({n:A.nick,r:A.rep,e:A.enh[A.rep]|0,jt:Date.now()});
+const mpRe=()=>{const e=$('mpb');if(e)e.innerHTML=mpBody()};
+const mpMsg=t=>{MP.msg=t;const e=$('mpm');if(e)e.textContent=t};
+function mpOpen(){MP.msg='';showLobby('mp')}
+function mpList(d){const p=(d&&d.p)||{};return Object.keys(p).map(id=>({id,...p[id]})).sort((a,b)=>(a.jt||0)-(b.jt||0)||(a.id<b.id?-1:1)).map((x,i)=>({...x,i}))}
+function mpBody(){
+ if(!CL.u)return '<p>로그인하면 멀티플레이를 할 수 있어요.</p><div class="row"><button onclick="lgOpen()">로그인 · 계정 만들기</button></div>';
+ if(!frOk())return '<p class="small">이 화면에서는 멀티플레이를 쓸 수 없어요. 게임의 웹 주소로 열어 주세요.</p>';
+ if(!A.nset)return '<p>멀티플레이는 닉네임을 정해야 할 수 있어요.</p><div class="row"><button onclick="NKM=\'\';showLobby(\'pf\')">닉네임 정하기</button></div>';
+ const m=`<p class="frmsg" id="mpm">${clE(MP.msg)}</p>`;
+ if(!MP.on)return `<div class="mpw"><h3>방 만들기</h3><div class="row"><span>인원</span>${[2,3,4].map(n=>`<button class="sm${MPN===n?' on':''}" onclick="MPN=${n};mpRe()">${n}명</button>`).join('')}</div><div class="row"><span>난이도</span>${['노말','하드'].map((t,i)=>`<button class="sm${MPH===i?' on':''}" onclick="MPH=${i};mpRe()">${t}</button>`).join('')}</div><div class="row"><button class="p" onclick="mpCreate()">방 만들기</button></div>
+ <h3>방 참가</h3><div class="row"><input id="mpc" placeholder="방 코드" maxlength="5" autocomplete="off" aria-label="방 코드"><button class="sm" onclick="mpJoin()">입장</button></div>${m}
+ <p class="rl">· 각자 자기 필드에서 진행하고, 몬스터가 50마리 쌓이면 그 사람만 탈락해요.<br>· 스토리 마왕은 모두의 피해를 합쳐서 깎아요. (마왕 체력: 2명 1.8배 · 3~4명 3.8배)<br>· 같은 방 사람끼리는 같은 난이도로 시작해요.</p></div>`;
+ const d=MP.d;
+ if(!d)return `<div class="mpw"><p>방에 연결하는 중…</p><div class="row"><button onclick="mpLeave()">나가기</button></div>${m}</div>`;
+ const L=mpList(d),host=d.host===MP.uid,n=d.n||2;
+ const row=x=>`<div class="fri"><i${pic(x.r)}></i><div><b>${clE(x.n)}${x.id===d.host?' ♛':''}${x.id===MP.uid?' <small>(나)</small>':''}</b>대표 ${clE(x.r||'-')} +${x.e|0}강</div></div>`;
+ return `<div class="mpw"><p class="frme">방 코드 <b class="mpcode">${MP.code}</b> <button class="sm" onclick="mpCopy()">복사</button></p><p class="small">${n}명 방 · ${d.hard?'하드':'노말'} · 코드를 친구에게 알려 주세요</p>
+ ${L.map(row).join('')}${Array.from({length:Math.max(0,n-L.length)},()=>'<div class="fri"><div><b>…</b>기다리는 중</div></div>').join('')}
+ <div class="row">${host?`<button class="p" onclick="mpStart()"${L.length<2?' disabled':''}>게임 시작 (${L.length}/${n})</button>`:'<small>방장이 시작하면 바로 게임이 열려요</small>'}<button onclick="mpLeave()">나가기</button></div>${m}</div>`}
+function mpCopy(){const f=()=>mpMsg('코드: '+MP.code);try{navigator.clipboard.writeText(MP.code).then(()=>mpMsg('방 코드를 복사했어요.'),f)}catch(e){f()}}
+function mpEnter(code,ref){
+ Object.assign(MP,{on:1,go:0,code,ref,d:null,uid:CL.u.uid,first:'',msg:'',seen:{}});
+ MP.un=CL.F.fs.onSnapshot(ref,mpSnap,()=>mpMsg('연결이 불안정해요. 잠시 후 다시 시도해 주세요.'));mpRe()}
+async function mpCreate(){
+ if(MP.busy||MP.on)return;if(!mpOk())return mpMsg('로그인하고 닉네임을 정해 주세요.');
+ MP.busy=1;mpMsg('방 만드는 중…');const F=CL.F,fs=F.fs,u=CL.u;
+ for(let i=0;i<6;i++){const code=mpCode(),ref=fs.doc(F.db,'rooms',code);
+  try{await clTO(fs.setDoc(ref,{host:u.uid,n:MPN,hard:MPH,st:'wait',ut:Date.now(),p:{[u.uid]:mpMe()}}));MP.busy=0;return mpEnter(code,ref)}
+  catch(e){if(e&&e.code==='timeout')break}} /* 코드가 겹치면(이미 있는 방) 다른 코드로 다시 */
+ MP.busy=0;mpMsg('방을 만들지 못했어요. 잠시 후 다시 시도해 주세요.')}
+async function mpJoin(){
+ if(MP.busy||MP.on)return;if(!mpOk())return mpMsg('로그인하고 닉네임을 정해 주세요.');
+ const code=(($('mpc')||{}).value||'').trim().toUpperCase();
+ if(!/^[A-Z2-9]{5}$/.test(code))return mpMsg('방 코드는 영문·숫자 5자리예요.');
+ MP.busy=1;mpMsg('입장하는 중…');const F=CL.F,fs=F.fs,u=CL.u,ref=fs.doc(F.db,'rooms',code);let err='';
+ try{await clTO(fs.runTransaction(F.db,async tx=>{err='';const s=await tx.get(ref);
+   if(!s.exists()){err='방을 찾을 수 없어요. 코드를 다시 확인해 주세요.';return}
+   const d=s.data(),p=d.p||{};if(p[u.uid])return;
+   if(d.st!=='wait'){err='이미 시작한 방이에요.';return}
+   if(Object.keys(p).length>=(d.n||2)){err='방이 가득 찼어요.';return}
+   tx.update(ref,{['p.'+u.uid]:mpMe(),ut:Date.now()})}));
+  MP.busy=0;if(err)return mpMsg(err);mpEnter(code,ref)}
+ catch(e){MP.busy=0;mpMsg('입장하지 못했어요. 코드를 확인하고 다시 시도해 주세요.')}}
+async function mpStart(){
+ const d=MP.d;if(!MP.on||!d||d.host!==MP.uid||d.st!=='wait'||MP.busy)return;
+ if(mpList(d).length<2)return mpMsg('2명 이상 모여야 시작할 수 있어요.');
+ MP.busy=1;try{await clTO(CL.F.fs.updateDoc(MP.ref,{st:'play',t0:Date.now(),ut:Date.now()}))}catch(e){mpMsg('시작하지 못했어요. 다시 눌러 주세요.')}MP.busy=0}
+function mpSnap(snap){
+ if(!MP.on)return;
+ if(!snap.exists()){mpDrop();MP.msg='방이 닫혔어요.';if(PANEL==='mp')mpRe();return}
+ const d=snap.data();MP.d=d;if(!MP.first)MP.first=d.st;
+ if(!d.p||!d.p[MP.uid]){mpDrop();MP.msg='방에서 나왔어요.';if(PANEL==='mp')mpRe();return}
+ if(d.st==='play'&&!MP.go){
+  if(MP.first!=='wait'){mpLeave(1);MP.msg='이미 시작한 방이에요.';if(PANEL==='mp')mpRe();return}
+  MP.go=1;mpGo(d)}
+ if(MP.go&&S&&S.mp)mpApply();
+ if(PANEL==='mp'&&!MP.go)mpRe()}
+function mpGo(d){
+ const L=mpList(d),me=L.findIndex(x=>x.id===MP.uid);if(me<0)return;
+ MP.hard0=CFG.hard;CFG.hard=d.hard?1:0;ME=me;PHP=MPHP[L.length]||3.8;SZON.fill(0);L.forEach((x,i)=>{SZON[i]=1});
+ if(!lob.hidden){PANEL='';renderLobby()}mpCount(3)}
+function mpCount(n){
+ let e=$('mpcd');if(!e){e=document.createElement('div');e.id='mpcd';document.body.appendChild(e)}
+ if(n<=0||!MP.on||!MP.go){e.remove();if(MP.on&&MP.go)startGame();return}
+ e.innerHTML=`<b>${n}</b><small>멀티플레이 시작!</small>`;setTimeout(()=>mpCount(n-1),1000)}
+function mpDrop(){
+ if(MP.un){try{MP.un()}catch(e){}}
+ Object.assign(MP,{on:0,go:0,code:'',ref:null,un:null,d:null,first:'',busy:0});
+ if(MP.hard0>=0){CFG.hard=MP.hard0;MP.hard0=-1}}
+function mpReset(){if(MP.go)return;ME=0;PHP=1;SZON.fill(0);SZON[0]=1} /* 솔로 게임은 항상 1P 한 자리 · 체력 1배 */
+async function mpLeave(quiet){ /* 대기실이면 방에서 빠지고(방장이면 방 닫기), 게임 중이면 기록만 남기고 연결만 끊음 */
+ if(!MP.on)return;const ref=MP.ref,d=MP.d,u=CL.u,F=CL.F,host=d&&d.host===MP.uid,play=d&&d.st==='play';
+ mpDrop();if(!quiet&&PANEL==='mp')mpRe();
+ if(play||!ref||!F||!u)return;
+ try{const fs=F.fs;if(host)await fs.deleteDoc(ref);else await fs.updateDoc(ref,{['p.'+u.uid]:fs.deleteField(),ut:Date.now()})}catch(e){}}
+function mpOut(){if(!MP.on)return;if(S&&S.mp&&!S.over){S.over=true;S.msg='패배: 포기';mpFin(false)}mpLeave(1)}
+/* --- 게임 중 --- */
+function mpNew(){const on=!!(MP.on&&MP.go),pt=document.querySelector('#stg .pt'),b=$('brs');if(pt)pt.classList.toggle('multi',on);if(b)b.style.display=on?'none':'';MP.seen={};if(on)setTimeout(()=>{if(S&&S.mp)mpHud()},0);return on?{w:0,h:0,sg:'',gw:0,iv:Math.max(4,2*Object.keys((MP.d&&MP.d.p)||{}).length)}:null}
+function mpState(){const Z=S.z,l=Z&&Z.L[ME];return{r:S.r,mc:S.mon.length,sd:Z?Z.st:0,dn:Z?Z.done:0,dm:Math.round(l?l.dm:0),u:l?l.u.map(x=>x?x.n+':'+x.g:''):[],t:Date.now()}}
+function mpSend(fin){
+ if(!MP.on||!MP.ref||!CL.F||!S.mp)return;const s=mpState();if(fin)Object.assign(s,fin);
+ try{CL.F.fs.updateDoc(MP.ref,{['p.'+MP.uid+'.s']:s,ut:s.t}).catch(()=>{})}catch(e){}}
+function mpFin(win){const m=S.mp;if(!m||m.fin)return;m.fin=1;mpSend({fin:1,win:win?1:0,ep:win?99:+(S.r+Math.min(S.rt/25,.99)).toFixed(2)})}
+function mpWait(dt){const m=S.mp;m.gw+=dt;return m.gw<8} /* 30라운드 끝에 마왕이 남았으면, 다른 사람이 마지막 마왕을 잡았다는 소식을 잠깐(8초) 기다림 */
+function mpTick(dt){const m=S.mp;m.w+=dt;m.h+=dt;const Z=S.z,sg=Z?Z.st+'|'+Z.done:'';
+ if(m.w>=m.iv||(sg!==m.sg&&m.w>=2)){m.w=0;m.sg=sg;mpSend()}
+ if(m.h>=1){m.h=0;mpApply()}}
+function mpGhost(ln,li,dt){ /* 다른 사람 자리: 피해가 들어오는 동안 공격하는 모션만 */
+ if(ln.act>dgT)ln.u.forEach((u,k)=>{if(!u)return;if((u.cd-=dt)<=0){u.cd=.7+Math.random()*.6;u.a0=dgT;ln.fx.push({k,t:.14,c:COL[u.g],n:u.n});ufxS(u,li,k,0)}})}
+function mpApply(){
+ const Z=S.z,d=MP.d;if(!Z||!d||!S.mp)return;
+ const L=mpList(d),now=performance.now();let rd=0,mx=Z.done;
+ L.forEach(x=>{
+  if(x.id===MP.uid||x.i>3)return;
+  const s=x.s||{},ln=Z.L[x.i];if(!ln)return;
+  const k=MP.seen[x.id];if(!k||k.t!==s.t)MP.seen[x.id]={t:s.t,at:now};
+  const us=s.u||[];
+  for(let j=0;j<SZLIM;j++){const t=us[j]||'';
+   if(!t){if(ln.u[j])ln.u[j]=null;continue}
+   const[n,g]=t.split(':');if(!ln.u[j]||ln.u[j].n!==n)ln.u[j]={n,g:+g,cd:Math.random(),c:1}}
+  const dm=s.sd===Z.st?s.dm|0:0;
+  if(dm>ln.dm){ln.act=dgT+S.mp.iv+1;if(Z.fl.length<24)Z.fl.push({n:dm-ln.dm,t:.9,tt:.9,x:(x.i%2?1:-1)*(20+Math.random()*50),c:SZC[x.i]})}
+  ln.dm=dm;rd+=dm;if((s.dn|0)>mx)mx=s.dn|0});
+ if(!Z.dk&&Z.done<SZ.length){if(rd>(Z.rd||0)){Z.b.hp-=rd-(Z.rd||0);Z.rd=rd}if(mx>Z.done){Z.b.hp=0;Z.en=1}}else if(Z.dk&&mx>Z.done&&Z.nt>.4)Z.nt=.4; /* 다른 사람의 피해를 마왕 체력에서 빼고, 이미 잡혔다는 소식이면 바로 처치 */
+ szBadge();mpHud();const e=$('mpr');if(e&&S.over)e.innerHTML=mpRank()}
+function mpHud(){
+ const d=MP.d;if(!d||!S.mp)return;const L=mpList(d),now=performance.now();
+ document.querySelectorAll('#stg .pt .pr').forEach((e,i)=>{const x=L.find(y=>y.i===i),b=e.querySelector('button');if(!b)return;
+  if(!x){e.style.display='none';return}e.style.display='';
+  const s=x.s||{},me=x.id===MP.uid,k=MP.seen[x.id],off=!s.fin&&!me&&k&&now-k.at>30000;
+  const mc=me?S.mon.length:(s.mc|0),h=`${i+1}P${x.id===d.host?' ♛':''}<small>${clE((x.n||'').slice(0,6))}</small><small>${s.fin?(s.win?'클리어':'탈락'):off?'끊김':mc+'/'+MWN}</small>`;
+  if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}
+  e.classList.toggle('me',me);e.classList.toggle('out',(!!s.fin&&!s.win)||!!off);e.classList.toggle('clr',!!(s.fin&&s.win))})}
+function mpRank(){
+ const d=MP.d;if(!d)return '';const now=performance.now();
+ const R=mpList(d).map(x=>{const s=x.s||{},me=x.id===MP.uid,k=MP.seen[x.id],off=!s.fin&&!me&&!!k&&now-k.at>30000,st=s.fin?(s.win?3:1):off?1:2,ep=s.fin?(s.win?99:+s.ep||0):(+s.r||0);
+  return{x,s,me,st,ep,lb:s.fin?(s.win?'🏆 클리어':'💀 탈락 R'+Math.floor(+s.ep||0)):off?'📴 연결 끊김 R'+(s.r|0):'⚔️ 진행 중 R'+(s.r|0)}});
+ R.sort((a,b)=>b.st-a.st||(a.st===3?(a.s.t||0)-(b.s.t||0):b.ep-a.ep)||(b.s.dm|0)-(a.s.dm|0));
+ return R.map((o,i)=>`<div class="mpri"><b>${i+1}</b><i${pic(o.x.r)}></i><span>${clE(o.x.n)}${o.me?' (나)':''}</span><em>${o.lb}</em></div>`).join('')}
+const mpRes=()=>`<div class="mpr" id="mpr">${mpRank()}</div><div class="gbt"><button class="p" onclick="mpOut();showLobby()">로비로</button></div>`;
 window.CLP=clSoon;window.CLL=clLobby;clInit();
 /* 정수: 디지몬 한 종류마다 따로 모음 (예: 브이몬의 정수). 개당 등급 확률 50/35/10/5 → 그 등급 디지몬 1종 무작위 */
 const ENHK=.02,ENHR=[.02,.02,.03,.06,.08]; /* 강화 1강당 공격력 증가율 */
@@ -2169,10 +2308,10 @@ function pickTamer(sel){TPSEL=sel;
  o.innerHTML=`<div class="tp"><h2>테이머 선택</h2><button class="tx" aria-label="닫기" onclick="$('tpick').hidden=true">✕</button><div class="tg">${MIS.filter(m=>tamerList().includes(m[0])).map(([t,k,a,b])=>`<button class="tc${t==A.tamer?' on':''}" onclick="tpGo('${t}',${sel?1:0})"><i class="tim"${picT(t)}></i><em class="tb">+${tEnh(t)}</em><span><b>${t} <small>${k}</small></b><small>${a}</small><small>${b}</small></span></button>`).join('')}</div>${tpUp()}<p class="tn">미션 1기: 재료 완전체 · 2기: 각성 +50%</p></div>`;
  o.hidden=false}
 function tpGo(t,sel){A.tamer=t;save();$('tpick').hidden=true;sel?renderLobby():startGame()} /* sel=1: 로비 카드에서 테이머만 바꾸기 */
-function startGame(){bgmMode('battle');document.documentElement.classList.remove('lsub');lob.hidden=true;$('game').hidden=false;fitStage();inGame=true;newGame();last=performance.now();if(!A.tut&&!A.games)tutStart()}
-function finish(win){sfx(win?'win':'lose');msEnd(win);const c=Math.floor((S.earned*.1+(win?(S.hard?900:500):0))*(win&&S.hard&&S.clean?1.5:1));A.coin+=c;A.games++;if(win){A.clr=A.clr||[0,0];A.clr[S.hard?1:0]++}A.best[S.hard]=Math.max(A.best[S.hard],win?30:S.r-1);S.msg+=' · 디지코인 +'+c;save();
+function startGame(){if(MP.on&&!MP.go)mpLeave(1);bgmMode('battle');document.documentElement.classList.remove('lsub');lob.hidden=true;$('game').hidden=false;fitStage();inGame=true;newGame();last=performance.now();if(!A.tut&&!A.games&&!MP.go)tutStart()}
+function finish(win){if(S.mp)mpFin(win);sfx(win?'win':'lose');msEnd(win);const c=Math.floor((S.earned*.1+(win?(S.hard?900:500):0))*(win&&S.hard&&S.clean?1.5:1));A.coin+=c;A.games++;if(win){A.clr=A.clr||[0,0];A.clr[S.hard?1:0]++}A.best[S.hard]=Math.max(A.best[S.hard],win?30:S.r-1);S.msg+=' · 디지코인 +'+c;save();
  const why=win?'30라운드를 모두 막아내고 스토리 마왕 '+SZ.length+'체도 모두 파괴했습니다!':S.msg.replace(/^패배: /,'').replace(/ · 디지코인.*$/,''),g=$('gov');
- g.innerHTML=`<div class="gb2" style="--gc:${win?'#ffd54a':'#ff4d5e'}"><div class="gt">${win?'🏆 클리어!':'💀 사망'}</div><div class="gs">${why}</div><div class="gst"><span>도달 라운드 <b>${win?30:S.r}R</b></span><span>획득 디지코인 <b>+${c}</b></span><span>${S.hard?'하드':'노말'} 최고 <b>${A.best[S.hard]}R</b></span></div><div class="gbt"><button class="p" onclick="newGame()">다시 하기</button><button onclick="showLobby()">로비로</button></div></div>`}
+ g.innerHTML=`<div class="gb2" style="--gc:${win?'#ffd54a':'#ff4d5e'}"><div class="gt">${win?'🏆 클리어!':S.mp?'💀 탈락':'💀 사망'}</div><div class="gs">${why}</div><div class="gst"><span>도달 라운드 <b>${win?30:S.r}R</b></span><span>획득 디지코인 <b>+${c}</b></span><span>${S.hard?'하드':'노말'} 최고 <b>${A.best[S.hard]}R</b></span></div>${S.mp?mpRes():'<div class="gbt"><button class="p" onclick="newGame()">다시 하기</button><button onclick="showLobby()">로비로</button></div>'}</div>`}
 function buy(k,x){const P={ess:5000,ess1:600,ts:5000,ts1:1200,egg:8000,t:4000,m:6000,nt:10000}[k];
  if(A.coin<P){LM='디지코인이 부족합니다.';return renderLobby()}
  if(k=='ts'||k=='ts1'){A.tes=A.tes||{};if(!MIS.some(m=>tEnh(m[0])<5)){LM='모든 테이머가 5강이에요.';return renderLobby()}}
@@ -2285,7 +2424,7 @@ function homeH(){return `<div id="home" style="--t:-${(performance.now()/1000).t
 <button class="hb hms${msNew()?' nt':''}" onclick="showLobby('ms')">📋 미션</button><button class="hb hegg" onclick="showLobby('egg')">🥚 디지타마</button><button class="hb hfr" onclick="showLobby('fr')">👥 친구</button><div class="hcoin" title="디지코인">💰 ${A.coin.toLocaleString()}</div><button class="hb hset" title="설정" onclick="showLobby('set')">⚙</button>
 <button class="hb hcard" title="테이머 바꾸기" onclick="pickTamer(1)"><i${picT(A.tamer)}></i><span class="hcl"><span class="e">+${tEnh(A.tamer)}강</span>${(L=>dzHtml({m:L[0],a:L[1]},L))(DZT[Math.min(5,tEnh(A.tamer))])}</span><em>⇄</em><b>${A.tamer}</b></button>
 <canvas id="hcv"></canvas>
-<button class="hb hshop" onclick="showLobby('shop')">🛒 상점</button><button class="hb hdex" onclick="showLobby('dg')">📖 디지몬 도감</button><div class="hdf"><button class="${CFG.hard?'':'on'}" onclick="homeDf(0,this)">노말</button><button class="hard${CFG.hard?' on':''}" onclick="homeDf(1,this)">하드</button><button disabled>랭크 🔒</button></div><button class="hb hgo" onclick="homeGo()">▶ 게임 시작</button>
+<button class="hb hshop" onclick="showLobby('shop')">🛒 상점</button><button class="hb hdex" onclick="showLobby('dg')">📖 디지몬 도감</button><button class="hb hmp" onclick="mpOpen()">🌐 멀티플레이</button><div class="hdf"><button class="${CFG.hard?'':'on'}" onclick="homeDf(0,this)">노말</button><button class="hard${CFG.hard?' on':''}" onclick="homeDf(1,this)">하드</button><button disabled>랭크 🔒</button></div><button class="hb hgo" onclick="homeGo()">▶ 게임 시작</button>
 <p class="hmsg">${PANEL?'':LM}</p></div></div>`}
 function homeDf(h,b){CFG.hard=h;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
 function homeGo(){if(HGO)return;const T=HTM[A.tamer]||HTM['신태일'],ms=Math.max(1150,T.go?T.go[1].reduce((a,b)=>a+b)+120:0),t=HGO=performance.now();setTimeout(()=>{if(HGO===t&&!PANEL&&!lob.hidden)startGame()},ms)} /* 시작 모션이 끝나면 바로 게임 */
@@ -2361,9 +2500,9 @@ function msH(){const ms=msInit(),now=new Date(),left=new Date(now.getFullYear(),
  :`<div class="msh"><b>일일 미션</b><small>초기화까지 ${Math.floor(left/36e5)}시간 ${Math.floor(left%36e5/6e4)}분</small></div>${ms.d.map((m,i)=>row('d',m,i)).join('')}${all('d','da',MSR.da,'일일 미션 모두 완료 보너스')}`)
  +`<p class="msm">보유 디지코인 💰 <b>${f(A.coin)}</b></p></div>`}
 /* 상점·도감만 전체화면. 나머지는 로비 위에 뜨는 창 (디지타마·친구는 개발 중 안내만) */
-const POPS={set:'설정',ms:'미션',egg:'디지타마',fr:'친구'};
-function popH(k){return `<div id="pop"><div class="pb${k==='set'||k==='ms'||k==='fr'?'':' dev'}"><h2>${POPS[k]}</h2><button class="tx" aria-label="닫기" onclick="showLobby()">✕</button>
- <div class="pbody" id="pbody">${k==='set'?PANELS.set()+`<p class="small">${LM}</p>`:k==='ms'?msH():k==='fr'?frH():'<p>🚧 아직 개발 중이에요.</p>'}</div></div></div>`}
+const POPS={set:'설정',ms:'미션',egg:'디지타마',fr:'친구',mp:'멀티플레이'};
+function popH(k){return `<div id="pop"><div class="pb${k==='set'||k==='ms'||k==='fr'||k==='mp'?'':' dev'}"><h2>${POPS[k]}</h2><button class="tx" aria-label="닫기" onclick="showLobby()">✕</button>
+ <div class="pbody" id="pbody">${k==='set'?PANELS.set()+`<p class="small">${LM}</p>`:k==='ms'?msH():k==='fr'?frH():k==='mp'?'<div id="mpb">'+mpBody()+'</div>':'<p>🚧 아직 개발 중이에요.</p>'}</div></div></div>`}
 function renderLobby(){
  if(!PANEL||PANEL==='pf'||POPS[PANEL]){const y=$('pbody')?$('pbody').scrollTop:0;document.documentElement.classList.remove('lsub');lob.innerHTML=homeH()+(PANEL==='pf'?pfH():PANEL?popH(PANEL):'');if($('pbody'))$('pbody').scrollTop=y;if(!HRAF)HRAF=requestAnimationFrame(homeAnim);return}
  document.documentElement.classList.add('lsub');
