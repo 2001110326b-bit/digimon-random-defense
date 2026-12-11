@@ -498,6 +498,7 @@ html.lsub #lobby button.shc.soon{filter:grayscale(.6) brightness(.8);border-styl
 #frpop{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;display:flex;gap:12px;align-items:center;max-width:min(92vw,520px);padding:12px 16px;background:#0b1f5ef5;border:3px solid #ffd54a;border-radius:16px;color:#fff;box-shadow:0 8px 30px #000b;font-size:15px}#frpop[hidden]{display:none}#frpop>i{width:46px;height:46px;flex:none;border-radius:10px;background-color:#0c2c7a}#frpop .row{margin:8px 0 0;gap:8px}#frpop b{color:#ffe066}
 #frtip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:61;padding:10px 18px;background:#0b1f5ef5;border:2px solid #8fe3ff;border-radius:14px;color:#fff;font-weight:700;box-shadow:0 6px 20px #000a}#frtip[hidden]{display:none}
 .fri .fst{display:block;font-size:12px}.fri .fst em{font-style:normal}.fri .fst em.on{color:#7dff9a}.fri .fst em.off{color:#9aa7c4}.fri.fon>i{box-shadow:0 0 0 2px #4be07a}.frbd{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#ff3b4e;color:#fff;font-size:13px;text-align:center}
+#stg .x{}.shc .skp{display:block;width:72px;height:95px;margin:0 auto 4px;background:no-repeat 0 0/400% 100%;image-rendering:pixelated}
 </style></head><body>
 <div id="intro"><canvas id="ic"></canvas><div class="pak"><i>&lt;&lt;</i> PRESS ANY KEY <i class="r">&gt;&gt;</i></div></div><div id="lobby"></div><div id="game" hidden><div id="stg">
 <canvas id="c" width="1920" height="1080"></canvas>
@@ -574,6 +575,7 @@ Object.assign(DGD,{"u_malo":{"n":{"idle":4,"walking":4,"attack":8},"d":{"idle":"
 Object.assign(DGD,{"u_apoc":{"n":{"idle":4,"walking":4,"attack":8},"d":{"idle":"sp/u_apoc_idle.webp","walking":"sp/u_apoc_idle.webp","attack":"sp/u_apoc_attack.webp"},"c":{"idle":4,"walking":4,"attack":8},"W":{"idle":263,"walking":263,"attack":334},"H":{"idle":238,"walking":238,"attack":298},"X":{"idle":131,"walking":131,"attack":167},"Y":{"idle":237,"walking":237,"attack":281},"w":334,"h":298,"bw":261,"bh":230,"bx":131,"by":237}});Object.assign(DGK,{"아포카리몬":"u_apoc"});
 Object.assign(DGD.u_arma,{});for(const q of['n','c','W','H','X','Y'])DGD.u_arma[q].attacky=DGD.u_arma[q].attack;DGD.u_arma.d.attacky='sp/u_arma_atky.webp';
 Object.assign(DGD,{"케르베로스몬":{"n":{"idle":8,"walking":8,"attack":16},"d":{"idle":"sp/cb_idle.webp","walking":"sp/cb_walking.webp","attack":"sp/cb_attack.webp"},"c":{"idle":8,"walking":8,"attack":8},"W":{"idle":64,"walking":64,"attack":133},"H":{"idle":50,"walking":50,"attack":64},"X":{"idle":32,"walking":32,"attack":32},"Y":{"idle":48,"walking":48,"attack":58},"w":133,"h":64,"bw":58,"bh":46,"bx":32,"by":58}});Object.assign(DGK,{"케르베로스몬":"케르베로스몬"});
+DGD.u_omnim=JSON.parse(JSON.stringify(DGD.u_omni));DGD.u_omnim.d={idle:'sp/u_omnim_idle.webp',walking:'sp/u_omnim_idle.webp',attack:'sp/u_omnim_attack.webp'}; /* 오메가몬 스킨: 머시풀 컬러 (날개·일본도) */
 const DGI={};for(const k in DGD){const o=DGD[k];DGI[k]={...o,im:{}};for(const t in o.d){const im=new Image();im.src=o.d[t];DGI[k].im[t]=im}}
 let dgT=0;
 const dgOk=k=>{const o=k&&DGI[k];return !!(o&&o.im.idle.complete&&o.im.idle.naturalWidth)};
@@ -1870,7 +1872,14 @@ MIS.forEach(([t,k,a,b])=>TAM[t]=`${k}의 문장 · ${a}+${b} (1기: 재료 완�
 const FR=[['푸른갈기','그레이몬',3],['모래시계','가루몬',1],['별빛','엑스브이몬',5]];
 const DEF={coin:10000,dtm:0,ep:0,ess:[0,0,0,0],es:{},eggs:1,gauge:0,pity:0,enh:{},tamers:['신태일'],tamer:'신태일',maps:['숲 맵'],tenh:{},tes:{},nick:'테이머',rep:'아구몬',best:[0,0],games:0,clr:[0,0],set:{bgm:1,sfx:1},code:'',fl:[],nset:0,nt:0,eip:[0,0,0],eif:[0,0,0],eg:null,hc:0,egl:0,mclr:[0,0],mg:0,cash:0,sp:0,sps:{}}; /* 디지타마: eg 키우는 알 · eip 놀아주기 아이템 · eif 먹이 · hc 부화 횟수 | nset: 닉네임 확정(변경 불가) · nt: 닉네임 변경권 */
 let A;
-function load(){try{A=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){A=JSON.parse(JSON.stringify(DEF))}const TR={'소라':'한소라','미나':'이미나','기본 테이머':'신태일'};A.tamers=(A.tamers||[]).map(t=>TR[t]||t).filter((t,i,a)=>a.indexOf(t)===i);if(TR[A.tamer])A.tamer=TR[A.tamer];A.tamers=A.tamers.filter(t=>MISMAP[t]);if(!A.tamers.length)A.tamers=['신태일'];if(!MISMAP[A.tamer])A.tamer='신태일';if(!repOk(A.rep))A.rep='아구몬';A.clr=A.clr||[0,0];A.best.forEach((b,i)=>{if(b>=30&&!A.clr[i])A.clr[i]=1})}
+const SKINS=[{id:'omm',n:'오메가몬',t:'머시풀 컬러',ds:'하얀 날개와 일본도 · 게임과 도감에서 모습이 바뀌어요',k:'u_omnim',o:'u_omni',p:3000}];
+function skApply(){for(const x of SKINS)DGK[x.n]=A.skin&&A.skin[x.n]===x.id?x.k:x.o} /* 고른 스킨으로 그림 바꾸기 */
+function skBuy(id){const x=SKINS.find(y=>y.id===id);if(!x)return;A.sko=A.sko||{};A.skin=A.skin||{};
+  if(A.sko[id]){A.skin[x.n]=A.skin[x.n]===id?'':id;LM=x.n+(A.skin[x.n]?' 스킨을 적용했어요.':' 기본 모습으로 돌렸어요.')}
+  else if((A.cash|0)<x.p){LM='캐쉬가 부족해요. (필요 💎'+x.p.toLocaleString()+')';return renderLobby()}
+  else{A.cash-=x.p;A.sko[id]=1;A.skin[x.n]=id;LM=x.n+' '+x.t+' 스킨을 샀어요! 바로 적용됐어요.'}
+  save();skApply();renderLobby()}
+function load(){try{A=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){A=JSON.parse(JSON.stringify(DEF))}const TR={'소라':'한소라','미나':'이미나','기본 테이머':'신태일'};A.tamers=(A.tamers||[]).map(t=>TR[t]||t).filter((t,i,a)=>a.indexOf(t)===i);if(TR[A.tamer])A.tamer=TR[A.tamer];A.tamers=A.tamers.filter(t=>MISMAP[t]);if(!A.tamers.length)A.tamers=['신태일'];if(!MISMAP[A.tamer])A.tamer='신태일';if(!repOk(A.rep))A.rep='아구몬';A.clr=A.clr||[0,0];A.best.forEach((b,i)=>{if(b>=30&&!A.clr[i])A.clr[i]=1});skApply()}
 function save(){try{A.ut=Date.now();localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}if(window.CLP)CLP()}
 /* ===== 구글 로그인 + 클라우드 저장 — firebase-config.js 에 설정값이 있을 때만 켜집니다(없으면 기존과 똑같이 동작) ===== */
 const CL={cfg:window.FIREBASE_CONFIG&&FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.projectId?FIREBASE_CONFIG:null,F:null,u:null,rd:0,fail:0,ok:0,cf:null,pc:null,st:'',tm:0,busy:0,bad:0,bak:0,dl:8000,inapp:/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(navigator.userAgent)};
@@ -2730,7 +2739,7 @@ const PANELS={
    `<h3>디지타마</h3><div class="shg">${c("buy('egg')",em('🥚'),'디지몬 알','부화하면 캐쉬 💎500~3,000! (보유 '+A.eggs+'개)',10000)}</div>
    <h3>놀아주기 <small>하루 1번 · 비쌀수록 게이지 ↑</small></h3><div class="shg">${EPL.map((x,i)=>c(`egBuy(0,${i})`,em(x[0]),x[1],`놀아주기 +${x[2]} (보유 ${A.eip[i]})`,x[3])).join('')}</div>
    <h3>먹이 <small>하루 3번 · 포만감 30 미만일 때만</small></h3><div class="shg">${EFD.map((x,i)=>c(`egBuy(1,${i})`,em(x[0]),x[1],`포만감 +${x[2]} (보유 ${A.eif[i]})`,x[3])).join('')}</div><p class="small">알 키우기는 로비의 🥚 디지타마에서 해요. 먹이는 포만감 ${EGMAX} 미만일 때만 줄 수 있어서 싼 먹이는 나눠서 줘야 해요. 포만감이 0인 채로 1시간이 지나면 알이 사라져요!</p>`,
-   `<h3>맵 디자인 <small>개당 6,000</small></h3><div class="shg">${['사막 맵','바다 맵'].map(m=>c(`buy('m','${m}')`,em(m[0]==='사'?'🏜️':'🌊'),m,'새로운 전장 배경',6000,A.maps.includes(m))).join('')}</div>`,
+   `<h3>디지몬 스킨 <small>캐쉬 💎</small></h3><div class="shg">${SKINS.map(x=>{const own=A.sko&&A.sko[x.id],on=A.skin&&A.skin[x.n]===x.id;return `<button class="shc${own?(on?' own':''):((A.cash|0)<x.p?' no':'')}" onclick="skBuy('${x.id}')"><i class="skp" style="background-image:url(sp/${x.k}_idle.webp)"></i><b>${x.n} · ${x.t}</b><small>${x.ds}</small><u>${own?(on?'✔ 적용 중 (누르면 해제)':'적용하기'):'💎 '+x.p.toLocaleString()}</u></button>`}).join('')}</div><h3>맵 디자인 <small>개당 6,000</small></h3><div class="shg">${['사막 맵','바다 맵'].map(m=>c(`buy('m','${m}')`,em(m[0]==='사'?'🏜️':'🌊'),m,'새로운 전장 배경',6000,A.maps.includes(m))).join('')}</div>`,
    `<h3>아이템</h3><div class="shg">${c("buy('nt')",em('🎫'),'닉네임 변경권','닉네임을 한 번 바꿀 수 있어요 (보유 '+(A.nt|0)+'장)',10000)}</div><p class="small">닉네임은 한 번 정하면 바꿀 수 없어요. 변경권은 프로필에서 써요.</p>`,
    packH()][SHT]},
  egg:()=>eggH(),
