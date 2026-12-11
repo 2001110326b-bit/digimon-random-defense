@@ -2632,7 +2632,7 @@ const PANELS={
  dg:()=>dvH(),
  fr:()=>`<h2>친구</h2><p class="small">샘플 친구입니다. 온라인 연동 후 친구 대표 디지몬을 1분간 대여할 수 있습니다.</p>${FR.map(f=>`<div class="it">${f[0]} · 대표 ${f[1]} +${f[2]}강 <button class="sm" disabled>대여(준비중)</button></div>`).join('')}`,
  pf:()=>pfH(),
- set:()=>`<div class="row"><button onclick="tutPlay()">📘 튜토리얼 다시 보기</button></div><h3>소리</h3>${sndH()}<h3>화면</h3><div class="row"><button onclick="fsToggle()">⛶ 전체화면</button>${isApp()?'':'<button onclick="pwaInstall()">📲 앱으로 설치</button>'}</div><h3>화면 품질</h3><div class="row">${resHtml()}</div><p class="small">낮을수록 폰이 덜 버벅여요. (터치 기기 기본: 중간)</p><p class="small">도트 출처 · 메탈에테몬: Ripped by A.J. Nitro &amp; redblueyellow</p><button onclick="if(window.RS){A=JSON.parse(JSON.stringify(DEF));save();RS=0;showLobby()}else{RS=1;LM='한 번 더 누르면 초기화됩니다.'+(CL.u?' 로그인 중이라 클라우드 저장도 함께 초기화돼요.':'');renderLobby()}">데이터 초기화</button>`};
+ set:()=>`<div class="row"><button onclick="tutPlay()">📘 튜토리얼 다시 보기</button></div><h3>소리</h3>${sndH()}<h3>화면</h3><div class="row"><button onclick="fsToggle()">⛶ 전체화면</button>${isApp()?'':'<button onclick="pwaInstall()">📲 앱으로 설치</button>'}</div><h3>화면 품질</h3><div class="row">${resHtml()}</div><p class="small">낮을수록 폰이 덜 버벅여요. (터치 기기 기본: 중간)</p><p class="small">도트 출처 · 메탈에테몬: Ripped by A.J. Nitro &amp; redblueyellow</p>`};
 /* ===== 로비 첫 화면: 가운데 = 선택한 테이머 + 대표 디지몬. 평소 대기, 게임 시작을 누르면 점프 + 공격 후 바로 시작 ===== */
 /* w,h: 도트 프레임 · x,y: 발 위치 · d,dh: 그 디지몬이 대표일 때의 키 · at: 파트너 공격 시작(ms) · idle: 대기 / go: 게임 시작 모션 [파일, 프레임별 ms, (태일 점프) 뜬 높이] · 도트 없는 테이머는 파트너만 */
 var HGO=0,HRAF=0,HIM={},HTM={
