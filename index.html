@@ -1802,11 +1802,15 @@ function uApo(f,a){const q=uQ(),sc=f.sc,ox=f.ox,oy=f.oy,tx=f.tx,ty=f.ty,dx=tx-ox
 }
 
 /* 오메가몬 머시풀 스킨: 스킬에 크고 많은 반짝이를 더함 */
-function uOmnM(f,a){if(!f.big)return;const sc=f.sc,ox=f.ox,oy=f.oy,dx=f.tx-ox,dy=f.ty-oy,px=t=>ox+dx*t,py=t=>oy+dy*t-Math.sin(Math.PI*t)*70*sc,cp=uP(a,0,.38),lp=uP(a,.38,.74),ls=lp*lp*(3-2*lp),tw=i=>.55+.45*Math.sin(a*38+i*2.3);
+function uOmnM(f,a){if(!f.big)return uOmnMA(f,a);const sc=f.sc,ox=f.ox,oy=f.oy,dx=f.tx-ox,dy=f.ty-oy,px=t=>ox+dx*t,py=t=>oy+dy*t-Math.sin(Math.PI*t)*70*sc,cp=uP(a,0,.38),lp=uP(a,.38,.74),ls=lp*lp*(3-2*lp),tw=i=>.55+.45*Math.sin(a*38+i*2.3);
   if(a<.46){const cf=1-uP(a,.38,.46);for(let i=0;i<36;i++){const t=uR(i,41)*6.2832+a*(2+uR(i,42)*3),R=(40+uR(i,43)*170)*sc*(1-.55*uO(cp));uT(ox+Math.cos(t)*R,oy+Math.sin(t)*R*.8,(24+34*uR(i,44))*sc,i%3?CW:CIC,tw(i)*cf*(.4+.6*cp),t)}} /* 모일 때 큰 반짝이 */
   if(lp>0&&lp<1){for(let i=0;i<52;i++){const age=uR(i,45)*.5,t=Math.max(0,ls-age),o=(uR(i,46)-.5)*170*sc*(.4+age*2);uT(px(t),py(t)+o,(26+46*uR(i,47))*sc*(1-age),i%2?CW:CIC,tw(i)*(1-age*1.5),i)}} /* 날아가는 길의 반짝이 */
   if(a>=.74){const h=uP(a,.74,1.62),fo=1-uP(a,1.05,1.62);for(let i=0;i<72;i++){const an=uR(i,48)*6.2832,d=(f.rx||100)*(.2+1.8*uR(i,49))*uO(uP(a,.74,1.1+uR(i,50)*.3)),x=f.gx+Math.cos(an)*d,y=f.gy-12*sc+Math.sin(an)*d*.6-h*60*sc*uR(i,51);uT(x,y,(32+62*uR(i,52))*sc,i%3?CW:CIC,tw(i)*fo,an+a*3)}
    uT(f.gx,f.gy-30*sc,230*sc*fo,CW,.9*fo,a*2);uT(f.gx,f.gy-30*sc,170*sc*fo,CIC,.8*fo,.78-a*2)}} /* 맞은 자리에서 크게 터지는 반짝이 */
+function uOmnMA(f,a){const sc=f.sc,ox=f.ox,oy=f.oy,tx=f.tx,ty=f.ty,dx=tx-ox,dy=ty-oy,tw=i=>.55+.45*Math.sin(a*40+i*2.1);
+  const m=uP(a,.05,.14)*(1-uP(a,.18,.34));if(m>0)for(let i=0;i<12;i++){const an=uR(i,61)*6.2832,d=(20+60*uR(i,62))*sc*uO(uP(a,.05,.3));uT(ox+Math.cos(an)*d,oy+Math.sin(an)*d*.8,(14+18*uR(i,63))*sc,i%2?CW:CIC,tw(i)*m,an)} /* 칼을 뽑을 때 */
+  const wp=uP(a,.13,.29),wf=1-uP(a,.26,.33);if(wp>0&&wf>0){const e=Math.pow(wp,1.3);for(let i=0;i<14;i++){const k=Math.max(0,e-uR(i,64)*.25),o=(uR(i,65)-.5)*80*sc;uT(ox+dx*k,oy+dy*k+o,(12+18*uR(i,66))*sc,i%2?CW:CIC,tw(i)*wf,i)}} /* 검기를 따라 */
+  const h=uP(a,.28,.62);if(h>0&&h<1)for(let i=0;i<22;i++){const an=uR(i,67)*6.2832,d=(30+130*uR(i,68))*sc*uO(h),x=tx+Math.cos(an)*d,y=ty+Math.sin(an)*d*.65-h*40*sc*uR(i,69);uT(x,y,(16+30*uR(i,70))*sc,i%3?CW:CIC,tw(i)*(1-h),an+a*4)}} /* 벤 자리에서 터짐 */
 const UFN={imp:uImp,omn:(f,a)=>{uOmn(f,a);if(DGK['오메가몬']==='u_omnim')uOmnM(f,a)},mal:uMal,apo:uApo};
 const prune=L=>{for(let i=L.length;i--;)if(dgT-L[i].t0>=L[i].dur)L.splice(i,1)};
 const pass=(L,geo)=>{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.lineCap='round';ctx.lineJoin='round';
@@ -1888,7 +1892,7 @@ let A;
 const SKINS=[{id:'omm',n:'오메가몬',t:'머시풀 컬러',ds:'하얀 날개와 일본도 · 게임과 도감에서 모습이 바뀌어요',k:'u_omnim',o:'u_omni',p:10000}];
 function skApply(){for(const x of SKINS)DGK[x.n]=A.skin&&A.skin[x.n]===x.id?x.k:x.o} /* 고른 스킨으로 그림 바꾸기 */
 function skBuy(id){const x=SKINS.find(y=>y.id===id);if(!x)return;A.sko=A.sko||{};A.skin=A.skin||{};
-  if(A.sko[id]){A.skin[x.n]=A.skin[x.n]===id?'':id;LM=x.n+(A.skin[x.n]?' 스킨을 적용했어요.':' 기본 모습으로 돌렸어요.')}
+  if(A.sko[id]){A.skin[x.n]=A.skin[x.n]===id?'':id;LM=A.skin[x.n]?x.n+' '+x.t+' 스킨을 적용했어요.':'일반 '+x.n+'(으)로 돌렸어요.'}
   else if((A.cash|0)<x.p){LM='캐쉬가 부족해요. (필요 💎'+x.p.toLocaleString()+')';return renderLobby()}
   else{A.cash-=x.p;A.sko[id]=1;A.skin[x.n]=id;LM=x.n+' '+x.t+' 스킨을 샀어요! 바로 적용됐어요.'}
   save();skApply();renderLobby()}
@@ -2700,7 +2704,7 @@ function dvDet(){const n=DVS,r=DVR[n];
  return `<div class="row"><b style="font-size:20px">${n}</b>${dvBd(g)}${atIc(at)}<span>${AN3[at]||'속성 없음'}</span></div><div class="small">${dt} 공격 · ${ro}${cc&&cc!=='없음'&&!ro.includes(cc)?' · '+cc:''}${tm.length?' · '+tm.map(m=>m[0]+'의 파트너').join(', '):''}</div>
 <h3>로비 강화 (1강당 공격력 +${ENHR[g]*100}%)</h3><div class="row"><b>+${e}강 (공격력 +${Math.round(e*ENHR[g]*100)}%)</b>${e<ENHMAX[g]?`<button class="sm" onclick="up('${n}',${g})">강화 (${n}의 정수 ${COST[g][e]})</button>`:'MAX'}<span class="small">보유 ${A.es[n]||0}${A.ess[g]?` (+기존 ${DVTN[g]} 정수 ${A.ess[g]})`:''} ${LM}</span></div>
 <canvas id="dvcv" width="560" height="320"></canvas><div class="row">${DGI[DGK[n]]?(UFK[n]||n==='아마게몬'?[['idle','대기'],['walking','걷기'],['attack','기본 공격'],['skill','스킬']]:[['idle','대기'],['walking','걷기'],['attack','공격']]).map(([k,t])=>`<button class="sm${DVM===k?' on':''}" onclick="dvMo(this,'${k}')">${t}</button>`).join(''):'<span class="small">도트 이미지가 아직 없어 초상화를 보여줍니다.</span>'}</div>
-<h3>스탯</h3><div class="dvs">${S2.map(([k,v])=>`<div><small>${k}</small>${v}</div>`).join('')}</div>
+${SKINS.filter(x=>x.n===n&&A.sko&&A.sko[x.id]).map(x=>{const on=A.skin&&A.skin[x.n]===x.id;return `<div class="row"><button class="sm${on?' on':''}" onclick="skBuy('${x.id}')">${on?'✔ '+x.t+' 적용 중 · 누르면 일반 '+x.n:'🎨 '+x.t+' 스킨 초궁극체에 적용'}</button></div>`}).join('')}<h3>스탯</h3><div class="dvs">${S2.map(([k,v])=>`<div><small>${k}</small>${v}</div>`).join('')}</div>
 <h3>기술</h3><div class="it"><b>패시브</b> ${pa}</div><div class="it"><b>액티브</b> ${ac}</div>
 <h3>조합법</h3><p class="small">${dvGot(n)}</p>${p?`<div class="row">${p.map(x=>dvChip(x)).join('<b>+</b>')}</div>`:''}
 ${p&&p.some(x=>E.PRE[x])?`<h3>전체 조합 트리</h3><div class="dvtr">${p.map(dvTree).join('')}</div><p class="small">처음부터 모을 때: ${lf.map(([k,v])=>k+' ×'+v).join(', ')} (총 ${lf.reduce((a,x)=>a+x[1],0)}마리)</p>`:''}
@@ -2752,7 +2756,7 @@ const PANELS={
    `<h3>디지타마</h3><div class="shg">${c("buy('egg')",em('🥚'),'디지몬 알','부화하면 캐쉬 💎500~3,000! (보유 '+A.eggs+'개)',10000)}</div>
    <h3>놀아주기 <small>하루 1번 · 비쌀수록 게이지 ↑</small></h3><div class="shg">${EPL.map((x,i)=>c(`egBuy(0,${i})`,em(x[0]),x[1],`놀아주기 +${x[2]} (보유 ${A.eip[i]})`,x[3])).join('')}</div>
    <h3>먹이 <small>하루 3번 · 포만감 30 미만일 때만</small></h3><div class="shg">${EFD.map((x,i)=>c(`egBuy(1,${i})`,em(x[0]),x[1],`포만감 +${x[2]} (보유 ${A.eif[i]})`,x[3])).join('')}</div><p class="small">알 키우기는 로비의 🥚 디지타마에서 해요. 먹이는 포만감 ${EGMAX} 미만일 때만 줄 수 있어서 싼 먹이는 나눠서 줘야 해요. 포만감이 0인 채로 1시간이 지나면 알이 사라져요!</p>`,
-   `<h3>디지몬 스킨 <small>캐쉬 💎</small></h3><div class="shg">${SKINS.map(x=>{const own=A.sko&&A.sko[x.id],on=A.skin&&A.skin[x.n]===x.id;return `<button class="shc${own?(on?' own':''):((A.cash|0)<x.p?' no':'')}" onclick="skBuy('${x.id}')"><i class="skp" style="background-image:url(sp/${x.k}_idle.webp)"></i><b>${x.n} · ${x.t}</b><small>${x.ds}</small><u>${own?(on?'✔ 적용 중 (누르면 해제)':'적용하기'):'💎 '+x.p.toLocaleString()}</u></button>`}).join('')}</div><h3>맵 디자인 <small>개당 6,000</small></h3><div class="shg">${['사막 맵','바다 맵'].map(m=>c(`buy('m','${m}')`,em(m[0]==='사'?'🏜️':'🌊'),m,'새로운 전장 배경',6000,A.maps.includes(m))).join('')}</div>`,
+   `<h3>디지몬 스킨 <small>캐쉬 💎</small></h3><div class="shg">${SKINS.map(x=>{const own=A.sko&&A.sko[x.id],on=A.skin&&A.skin[x.n]===x.id;return `<button class="shc${own?(on?' own':''):((A.cash|0)<x.p?' no':'')}" onclick="skBuy('${x.id}')"><i class="skp" style="background-image:url(sp/${x.k}_idle.webp)"></i><b>${x.n} · ${x.t}</b><small>${x.ds}</small><u>${own?(on?'✔ 적용 중 · 누르면 일반 '+x.n:'초궁극체에 적용'):'💎 '+x.p.toLocaleString()}</u></button>`}).join('')}</div><h3>맵 디자인 <small>개당 6,000</small></h3><div class="shg">${['사막 맵','바다 맵'].map(m=>c(`buy('m','${m}')`,em(m[0]==='사'?'🏜️':'🌊'),m,'새로운 전장 배경',6000,A.maps.includes(m))).join('')}</div>`,
    `<h3>아이템</h3><div class="shg">${c("buy('nt')",em('🎫'),'닉네임 변경권','닉네임을 한 번 바꿀 수 있어요 (보유 '+(A.nt|0)+'장)',10000)}</div><p class="small">닉네임은 한 번 정하면 바꿀 수 없어요. 변경권은 프로필에서 써요.</p>`,
    packH()][SHT]},
  egg:()=>eggH(),
