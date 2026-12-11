@@ -339,7 +339,7 @@ html.touch #stg .top .ro{min-width:120px;height:68px;font-size:48px}html.touch #
 #pfw .tx{position:absolute;right:9px;top:9px;width:30px;height:30px;padding:0;border-radius:50%;background:#000a;border:1px solid #fff8;color:#fff;font-size:15px;line-height:1}
 #pfw .pfl{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:0;overflow:auto;text-align:center;font-size:12px}
 #pfw .pfi{flex:none;display:block;width:104px;height:104px;border-radius:14px;border:3px solid #ffd54a}#pfw .pfl b{font-size:15px}#pfw .pfl small{color:#ffe066}
-#pfw .pfl .row{justify-content:center;margin:0}#pfw .pfl .nkr{flex-wrap:nowrap}#pfw .pfl .it{flex:none;width:100%;box-sizing:border-box}#pfw .pfl input{width:104px;font-size:13px;padding:4px 6px;user-select:text}#pfw .pfl p{margin:0;line-height:1.5;color:#c9d6ee}
+#pfw .pfl .row{justify-content:center;margin:0}#pfw .pfl .nkr{flex-wrap:nowrap}#pfw .pfl .it{flex:none;width:100%;box-sizing:border-box}#pfw .pfl input{width:104px;font-size:13px;padding:4px 6px;user-select:text}#pfw .pfl p{margin:0;line-height:1.5;color:#c9d6ee}#pfw .pfl .nkn{font-size:15px;font-weight:800;color:#ffe066}#pfw .pfl .nkm{font-size:11.5px;color:#9fe3ff;word-break:keep-all}
 #pfw .pfr{display:flex;flex-direction:column;gap:6px;min-height:0}
 #pfw .pft{display:flex;flex-wrap:wrap;align-items:center;gap:5px}#pfw .pft b{margin-right:3px;font-size:13px}
 #pfw .pft button{padding:3px 10px;font-size:12.5px;background:#ffffff1f;color:#fff}#pfw .pft button.on{background:linear-gradient(#3fb4ff,#1459c9)}
@@ -1781,7 +1781,7 @@ const COST=ENHMAX.map(m=>Array.from({length:m},(_,i)=>i+1)); /* 강화 필요 �
 const TAM={'공격형 테이머':'아군 공격력 +3%','소환형 테이머':'시작 데이터 +100','보스형 테이머':'보스 피해 +5%','지원형 테이머':'공격속도 +3%','제어형 테이머':'CC +5%'};
 MIS.forEach(([t,k,a,b])=>TAM[t]=`${k}의 문장 · ${a}+${b} (1기: 재료 완전체, 2기: 공격력 +50% 각성)`);
 const FR=[['푸른갈기','그레이몬',3],['모래시계','가루몬',1],['별빛','엑스브이몬',5]];
-const DEF={coin:10000,dtm:0,ep:0,ess:[0,0,0,0],es:{},eggs:1,gauge:0,pity:0,enh:{},tamers:['신태일'],tamer:'신태일',maps:['숲 맵'],tenh:{},tes:{},nick:'테이머',rep:'아구몬',best:[0,0],games:0,clr:[0,0],set:{bgm:1,sfx:1},code:'',fl:[]};
+const DEF={coin:10000,dtm:0,ep:0,ess:[0,0,0,0],es:{},eggs:1,gauge:0,pity:0,enh:{},tamers:['신태일'],tamer:'신태일',maps:['숲 맵'],tenh:{},tes:{},nick:'테이머',rep:'아구몬',best:[0,0],games:0,clr:[0,0],set:{bgm:1,sfx:1},code:'',fl:[],nset:0,nt:0}; /* nset: 닉네임 확정(변경 불가) · nt: 닉네임 변경권 */
 let A;
 function load(){try{A=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){A=JSON.parse(JSON.stringify(DEF))}const TR={'소라':'한소라','미나':'이미나','기본 테이머':'신태일'};A.tamers=(A.tamers||[]).map(t=>TR[t]||t).filter((t,i,a)=>a.indexOf(t)===i);if(TR[A.tamer])A.tamer=TR[A.tamer];if(!repOk(A.rep))A.rep='아구몬';A.clr=A.clr||[0,0];A.best.forEach((b,i)=>{if(b>=30&&!A.clr[i])A.clr[i]=1})}
 function save(){try{A.ut=Date.now();localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}if(window.CLP)CLP()}
@@ -1933,10 +1933,12 @@ const frCode=()=>String(1000+Math.floor(Math.random()*9000));
 async function frFind(n,c){const F=CL.F,fs=F.fs;const r=await clTO(fs.getDocs(fs.query(fs.collection(F.db,'profiles'),fs.where('nl','==',n.toLowerCase()),fs.where('code','==',c),fs.limit(2))));return r.docs.map(d=>({id:d.id,...d.data()}))}
 async function clProf(){ /* 내 닉네임·코드·대표 디지몬을 공개 프로필로 올림 (바뀐 게 있을 때만) */
  if(!frOk()||!CL.ok||CL.pf)return;
- const u=CL.u,nick=A.nick||'테이머',sig=()=>[nick,A.code,A.rep,A.enh[A.rep]||0].join('|');
+ if(!A.nset)return nkAsk(); /* 닉네임을 정해야 공개 프로필·친구 코드가 생김 */
+ const u=CL.u,nick=A.nick,sig=()=>[nick,A.code,A.rep,A.enh[A.rep]||0].join('|');
  if(A.code&&sig()===CL.psig)return;
  CL.pf=1;
  try{let ch=0;
+  if(CL.nz!==u.uid){if(!(await nkEnsure())){CL.pf=0;return nkLost()}CL.nz=u.uid}
   for(let i=0;i<8;i++){
    if(!A.code){A.code=frCode();ch=1}
    const hit=(await frFind(nick,A.code)).filter(x=>x.id!==u.uid);
@@ -1976,10 +1978,48 @@ function frH(){
  if(!frOk())return'<p class="small">이 화면에서는 친구 기능을 쓸 수 없어요. 게임의 웹 주소로 열어 주세요.</p>';
  if(Date.now()-FRS.t>60000)setTimeout(frLoad,0);
  const L=A.fl||[];
- return `<div class="frw"><p class="frme">${A.code?'내 코드 <b>'+clE(A.nick)+' #'+A.code+'</b>':'코드 만드는 중…'}</p>
+ return `<div class="frw"><p class="frme">${!A.nset?'친구 기능은 닉네임을 정해야 써요. <button class="sm" onclick="NKM=\'\';showLobby(\'pf\')">닉네임 정하기</button>':A.code?'내 코드 <b>'+clE(A.nick)+' #'+A.code+'</b>':'코드 만드는 중…'}</p>
  <h3>친구 추가</h3><div class="frm"><input class="frn" id="frn" placeholder="닉네임" maxlength="10" aria-label="친구 닉네임" autocomplete="off"><span>#</span><input class="frc" id="frc" placeholder="코드" inputmode="numeric" maxlength="5" aria-label="친구 코드" autocomplete="off"><button class="sm" onclick="frAdd()">추가</button></div>
  <p class="frmsg" id="frmsg">${clE(FRS.msg||'친구의 닉네임과 코드(4자리)를 둘 다 입력해 주세요.')}</p>
  <h3>친구 ${L.length}명</h3>${L.length?L.map(f=>`<div class="fri"><i${pic(f.r)}></i><div><b>${clE(f.n)} <small>#${clE(f.c)}</small></b>대표 ${clE(f.r||'-')} +${f.e|0}강</div><button class="sm" onclick="frDel('${clE(f.u)}')">삭제</button></div>`).join(''):'<p class="small">아직 친구가 없어요.</p>'}</div>`}
+/* ===== 닉네임: 로그인한 계정만 정함 · 한 번 정하면 변경 불가(닉네임 변경권으로만 변경) · 서버 'nicks' 문서(닉네임=문서 이름)로 중복 차단 ===== */
+let NKE=0,NKM='',NKB=0,NKA=0; /* 변경권 입력 중 · 안내 문구 · 처리 중 · 자동 안내(한 번만) */
+const NKX=/^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9][가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9_]{1,9}$/,NKBAD=['테이머','운영자','관리자','admin','system','claude','클로드'];
+const nkMsg=t=>{NKM=t;const e=$('nkm');if(e)e.textContent=t};
+function nkAsk(){if(NKA||inGame||lob.hidden||PANEL||!frOk()||!CL.ok)return;NKA=1;NKM=NKM||'닉네임을 정해 주세요! 한 번 정하면 바꿀 수 없어요.';PANEL='pf';renderLobby()}
+async function nkEnsure(){ /* 내 닉네임 예약이 서버에 있는지 확인 (없으면 만들고, 남이 쓰고 있으면 false) */
+ const F=CL.F,fs=F.fs,u=CL.u,ref=fs.doc(F.db,'nicks',A.nick.toLowerCase()),s=await clTO(fs.getDoc(ref));
+ if(s.exists())return s.data().u===u.uid;
+ await clTO(fs.setDoc(ref,{u:u.uid,n:A.nick,ut:Date.now()}));return true}
+function nkLost(){A.nset=0;A.nick='테이머';NKA=0;NKM='이 닉네임은 이미 다른 사람이 쓰고 있어요. 새 닉네임을 정해 주세요.';save();nkAsk()}
+function nkH(){const nm=clE(A.nick);
+ if(!CL.u)return `<div class="row nkr"><b class="nkn">${nm}</b></div><p class="small nkm">닉네임은 로그인하면 정할 수 있어요. (한 번 정하면 바꿀 수 없고, 같은 이름은 쓸 수 없어요)</p>`;
+ if(!frOk())return `<div class="row nkr"><b class="nkn">${nm}</b></div><p class="small nkm">이 화면에서는 닉네임을 정할 수 없어요. 게임의 웹 주소로 열어 주세요.</p>`;
+ if(A.nset&&!NKE)return `<div class="row nkr"><b class="nkn">${nm}</b>${(A.nt|0)>0?`<button class="sm" onclick="NKE=1;NKM='';pfRe()">변경권 사용 (${A.nt|0}장)</button>`:''}</div><p class="small nkm" id="nkm">${clE(NKM)||'닉네임은 바꿀 수 없어요. 상점의 닉네임 변경권을 쓰면 바꿀 수 있어요.'}</p>`;
+ return `<div class="row nkr"><input id="nk" value="${A.nset||A.nick==='테이머'?'':nm}" maxlength="10" placeholder="${A.nset?'새 닉네임':'닉네임'}" aria-label="닉네임" autocomplete="off"><button class="sm" onclick="nkSet()">${A.nset?'변경':'정하기'}</button>${A.nset?`<button class="sm" onclick="NKE=0;NKM='';pfRe()">취소</button>`:''}</div><p class="small nkm" id="nkm">${clE(NKM)||'한글·영문·숫자·_ 2~10자 (공백 불가). 한 번 정하면 바꿀 수 없고, 같은 이름은 쓸 수 없어요.'}</p>`}
+async function nkSet(){
+ if(NKB)return;if(!frOk())return nkMsg('로그인해야 정할 수 있어요.');
+ const n=($('nk').value||'').trim(),nl=n.toLowerCase(),re=!!A.nset;
+ if(!NKX.test(n))return nkMsg('한글·영문·숫자·_ 만 쓸 수 있어요. (2~10자, 공백 불가)');
+ if(NKBAD.includes(nl))return nkMsg('쓸 수 없는 닉네임이에요.');
+ if(re&&(A.nt|0)<1)return nkMsg('닉네임 변경권이 필요해요.');
+ if(re&&nl===A.nick.toLowerCase())return nkMsg('지금 닉네임과 같아요.');
+ NKB=1;nkMsg('확인 중…');
+ const F=CL.F,fs=F.fs,u=CL.u,ref=fs.doc(F.db,'nicks',nl);
+ try{
+  const s=await clTO(fs.getDoc(ref));
+  if(s.exists()&&s.data().u!==u.uid){NKB=0;return nkMsg('이미 사용 중인 닉네임이에요.')}
+  const ps=await clTO(fs.getDoc(fs.doc(F.db,'profiles',u.uid))),old=ps.exists()?String(ps.data().nl||''):'';
+  let od=null;if(old&&old!==nl){const o=await clTO(fs.getDoc(fs.doc(F.db,'nicks',old)));if(o.exists()&&o.data().u===u.uid)od=fs.doc(F.db,'nicks',old)}
+  const b=fs.writeBatch(F.db);
+  if(!s.exists())b.set(ref,{u:u.uid,n,ut:Date.now()});
+  if(od)b.delete(od);
+  await clTO(b.commit());
+  NKB=0;if(CL.u!==u)return;
+  A.nick=n;A.nset=1;if(re)A.nt=Math.max(0,(A.nt|0)-1);NKE=0;NKM='닉네임을 "'+n+'"(으)로 정했어요!';CL.nz=u.uid;CL.psig='';save();clProf();pfRe()
+ }catch(e){NKB=0;
+  try{const s=await clTO(fs.getDoc(ref));if(s.exists()&&s.data().u!==u.uid)return nkMsg('이미 사용 중인 닉네임이에요.')}catch(x){}
+  nkMsg('저장하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.')}}
 window.CLP=clSoon;window.CLL=clLobby;clInit();
 /* 정수: 디지몬 한 종류마다 따로 모음 (예: 브이몬의 정수). 개당 등급 확률 50/35/10/5 → 그 등급 디지몬 1종 무작위 */
 const ENHK=.02,ENHR=[.02,.02,.03,.06,.08]; /* 강화 1강당 공격력 증가율 */
@@ -1999,7 +2039,7 @@ let ESSLAST=null;
 const essChip=(n,k)=>`<div class="ecd" style="--gc:${COL[GOF[n]]}"><i${pic(n)}></i><b>${n}의 정수</b><span>${DVTN[GOF[n]]} · ×${k}</span></div>`;
 const tsChip=(t,k)=>`<div class="ecd" style="--gc:#ffd54a"><i${picT(t)}></i><b>${t}의 정수</b><span>테이머 · ×${k}</span></div>`;
 let TSLAST=null;const tsNew=()=>TSLAST?`<h3>이번에 얻은 테이머 정수 (${Object.values(TSLAST).reduce((a,b)=>a+b,0)}개)</h3><div class="ecw">${Object.entries(TSLAST).map(([t,k])=>tsChip(t,k)).join('')}</div>`:'';
-let SHT=0; /* 상점 탭: 0 뽑기 · 1 디지타마 · 2 스킨 */
+let SHT=0; /* 상점 탭: 0 뽑기 · 1 디지타마 · 2 스킨 · 3 아이템 */
 const essNew=()=>ESSLAST?`<h3>이번에 얻은 정수 (${Object.values(ESSLAST).reduce((a,b)=>a+b,0)}개)</h3><div class="ecw">${Object.entries(ESSLAST).sort((a,b)=>GOF[b[0]]-GOF[a[0]]).map(([n,k])=>essChip(n,k)).join('')}</div>`:'';
 const roster=()=>TIER.slice(0,4).flatMap((L,g)=>L.map(n=>({n,g})));
 /* ===== 배경음(BGM) =====
@@ -2109,8 +2149,8 @@ function pfH(){PFG=0;
  const list=TIER[PFG].filter(n=>n!=='레어몬').sort((a,b)=>repOk(b)-repOk(a));
  return `<div id="pfw"><div class="pfb"><h2>프로필</h2><button class="tx" aria-label="닫기" onclick="PFG=-1;showLobby()">✕</button>
  <div class="pfl"><i class="pfi"${pic(A.rep)}></i><b>${A.rep} <small>+${A.enh[A.rep]||0}강</small></b>
-  <div class="row nkr"><input id="nk" value="${A.nick}" maxlength="10" aria-label="닉네임"><button class="sm" onclick="A.nick=$('nk').value.replace(/[<>&&quot;]/g,'')||A.nick;save();pfRe()">변경</button></div>
-  <p class="small">${A.code?'내 코드 <b>'+clE(A.nick)+' #'+A.code+'</b>':'로그인하면 닉네임 뒤에 붙는 코드가 생겨요'}</p>
+  ${nkH()}
+  <p class="small">${A.code&&A.nset?'내 코드 <b>'+clE(A.nick)+' #'+A.code+'</b>':(CL.u?'':'로그인하고 ')+'닉네임을 정하면 닉네임 뒤에 붙는 코드가 생겨요'}</p>
   <p>클리어 횟수<br>노말 <b>${A.clr[0]}</b>회 · 하드 <b>${A.clr[1]}</b>회<br>플레이 ${A.games}회</p>${clBox()}</div>
  <div class="pfr"><div class="pft"><b>대표 디지몬</b>${GR.slice(0,1).map((g,i)=>`<button class="${i===PFG?'on':''}" onclick="PFG=${i};LM='';renderLobby()">${g}</button>`).join('')}</div>
   <div class="pfg" id="pfg">${list.map(n=>`<button class="pfc${n===A.rep?' on':''}${repOk(n)?'':' lk'}" onclick="pfPick('${n}')"><i${pic(n)}></i><span>${n}</span>${repOk(n)?'':'<em>🔒 +3강</em>'}</button>`).join('')}</div>
@@ -2133,13 +2173,14 @@ function startGame(){bgmMode('battle');document.documentElement.classList.remove
 function finish(win){sfx(win?'win':'lose');msEnd(win);const c=Math.floor((S.earned*.1+(win?(S.hard?900:500):0))*(win&&S.hard&&S.clean?1.5:1));A.coin+=c;A.games++;if(win){A.clr=A.clr||[0,0];A.clr[S.hard?1:0]++}A.best[S.hard]=Math.max(A.best[S.hard],win?30:S.r-1);S.msg+=' · 디지코인 +'+c;save();
  const why=win?'30라운드를 모두 막아내고 스토리 마왕 '+SZ.length+'체도 모두 파괴했습니다!':S.msg.replace(/^패배: /,'').replace(/ · 디지코인.*$/,''),g=$('gov');
  g.innerHTML=`<div class="gb2" style="--gc:${win?'#ffd54a':'#ff4d5e'}"><div class="gt">${win?'🏆 클리어!':'💀 사망'}</div><div class="gs">${why}</div><div class="gst"><span>도달 라운드 <b>${win?30:S.r}R</b></span><span>획득 디지코인 <b>+${c}</b></span><span>${S.hard?'하드':'노말'} 최고 <b>${A.best[S.hard]}R</b></span></div><div class="gbt"><button class="p" onclick="newGame()">다시 하기</button><button onclick="showLobby()">로비로</button></div></div>`}
-function buy(k,x){const P={ess:5000,ess1:600,ts:5000,ts1:1200,egg:8000,t:4000,m:6000}[k];
+function buy(k,x){const P={ess:5000,ess1:600,ts:5000,ts1:1200,egg:8000,t:4000,m:6000,nt:10000}[k];
  if(A.coin<P){LM='디지코인이 부족합니다.';return renderLobby()}
  if(k=='ts'||k=='ts1'){A.tes=A.tes||{};if(!MIS.some(m=>tEnh(m[0])<5)){LM='모든 테이머가 5강이에요.';return renderLobby()}}
  A.coin-=P;
  if(k=='ess'||k=='ess1'){const N=k=='ess'?10:1,got={};for(let i=0;i<N;i++){const n=essPull();A.es[n]=(A.es[n]||0)+1;got[n]=(got[n]||0)+1}ESSLAST=got;LM='디지몬 정수 '+N+'개 획득!'}
  else if(k=='ts'||k=='ts1'){const N=k=='ts'?5:1,got={};A.tes=A.tes||{};for(let i=0;i<N;i++){const L=MIS.map(m=>m[0]).filter(t=>tEnh(t)<5);if(!L.length)break;const t=L[Math.floor(Math.random()*L.length)];A.tes[t]=(A.tes[t]||0)+1;got[t]=(got[t]||0)+1}TSLAST=got;LM='테이머 정수 '+N+'개 획득!'}
  else if(k=='egg'){A.eggs++;LM='알 구매! 디지몬 알 메뉴에서 키우세요.'}
+ else if(k=='nt'){A.nt=(A.nt|0)+1;LM='닉네임 변경권 구매! (보유 '+A.nt+'장) 프로필에서 쓸 수 있어요.'}
  else if(k=='t'){A.tamers.push(x);LM=x+' 구매'}
  else{A.maps.push(x);LM=x+' 구매'}
  save();renderLobby()}
@@ -2216,11 +2257,12 @@ const PANELS={
  start:()=>`<h2>게임 시작</h2><div class="row"><button class="on">솔로</button><button disabled>2인(준비중)</button><button disabled>4인(준비중)</button></div><div class="row"><button class="${CFG.hard?'':'on'}" onclick="CFG.hard=0;renderLobby()">노말</button><button class="${CFG.hard?'on':''}" onclick="CFG.hard=1;renderLobby()">하드</button><button disabled>랭크(하드 고정·준비중)</button></div><div class="row">테이머 <select onchange="A.tamer=this.value;save()">${tamerList().map(t=>`<option ${t==A.tamer?'selected':''}>${t}</option>`).join('')}</select> 맵 ${A.maps[0]}</div><div class="row"><button onclick="pickTamer()">▶ 게임 시작</button></div><p class="small">로비 강화는 게임 안에서 그 디지몬의 공격력에 강화 1강당 성장기·성숙기 +2% · 완전체 +3% · 궁극체 +6% · 초궁극체 +8%로 적용됩니다. 어드벤처 테이머 8인의 미션·시너지는 게임 안에서 적용되고, 기존 5종 테이머 효과는 이후 단계에서 연결됩니다.</p>`,
  shop:()=>{const c=(fn,ic,nm,ds,pr,own)=>own?`<button class="shc own" disabled>${ic}<b>${nm}</b><small>${ds}</small><u>보유 ✔</u></button>`:`<button class="shc${A.coin<pr?' no':''}" onclick="${fn}">${ic}<b>${nm}</b><small>${ds}</small><u>💰 ${pr.toLocaleString()}</u></button>`,
   em=x=>`<i>${x}</i>`,pt=t=>PORT[t]?`<i class="ph" style="background-image:url(${PORT[t]})"></i>`:em('🧑‍🎓');
-  const tb=['🎲 뽑기','🥚 디지타마','🎨 스킨'].map((t,i)=>`<button class="${SHT===i?'on':''}" onclick="SHT=${i};LM='';renderLobby()">${t}</button>`).join('');
+  const tb=['🎲 뽑기','🥚 디지타마','🎨 스킨','🎫 아이템'].map((t,i)=>`<button class="${SHT===i?'on':''}" onclick="SHT=${i};LM='';renderLobby()">${t}</button>`).join('');
   return `<h2>🛒 상점</h2><div class="sht">${tb}</div>`+[
    gachaH(),
    `<h3>디지타마</h3><div class="shg">${c("buy('egg')",em('🥚'),'디지몬 알','키워서 부화시키면 보상을 받아요',8000)}</div><p class="small">보유 알 ${A.eggs}개 · 알 키우기는 로비의 디지타마 메뉴에서 해요.</p>`,
-   `<h3>맵 디자인 <small>개당 6,000</small></h3><div class="shg">${['사막 맵','바다 맵'].map(m=>c(`buy('m','${m}')`,em(m[0]==='사'?'🏜️':'🌊'),m,'새로운 전장 배경',6000,A.maps.includes(m))).join('')}</div>`][SHT]},
+   `<h3>맵 디자인 <small>개당 6,000</small></h3><div class="shg">${['사막 맵','바다 맵'].map(m=>c(`buy('m','${m}')`,em(m[0]==='사'?'🏜️':'🌊'),m,'새로운 전장 배경',6000,A.maps.includes(m))).join('')}</div>`,
+   `<h3>아이템</h3><div class="shg">${c("buy('nt')",em('🎫'),'닉네임 변경권','닉네임을 한 번 바꿀 수 있어요 (보유 '+(A.nt|0)+'장)',10000)}</div><p class="small">닉네임은 한 번 정하면 바꿀 수 없어요. 변경권은 프로필에서 써요.</p>`][SHT]},
  egg:()=>`<h2>디지몬 알</h2><p>보유 알 ${A.eggs}개 · 부화 게이지 ${A.gauge}% · 천장 ${A.pity}/100</p><button onclick="feed()">먹이 주기</button><p class="small">알을 키워 부화시키면 보상을 받습니다. 일반 정수·디지코인 보상. (수치는 초안)</p>`,
  dg:()=>dvH(),
  fr:()=>`<h2>친구</h2><p class="small">샘플 친구입니다. 온라인 연동 후 친구 대표 디지몬을 1분간 대여할 수 있습니다.</p>${FR.map(f=>`<div class="it">${f[0]} · 대표 ${f[1]} +${f[2]}강 <button class="sm" disabled>대여(준비중)</button></div>`).join('')}`,
