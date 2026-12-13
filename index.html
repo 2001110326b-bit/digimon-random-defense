@@ -1990,7 +1990,7 @@ cv.addEventListener('click',e=>{
   }else if(S.sel>=0){S.slots[i]=S.slots[S.sel];S.slots[S.sel]=null;S.sel=-1}
 });
 $('bs').onclick=summon;
-$('bsell').onclick=()=>{if(S.sel>=0){const u=S.slots[S.sel];S.gold+=100*(u.g+1);if(cOf(u)>1)u.c=cOf(u)-1;else{S.slots[S.sel]=null;S.sel=-1}}};
+$('bsell').onclick=()=>{if(S.sel>=0){const u=S.slots[S.sel];if(u.g>=3){S.msg='궁극체 이상은 팔 수 없어요.';return} /* 궁극체·초궁극체 팔기 불가 */S.gold+=100*(u.g+1);if(cOf(u)>1)u.c=cOf(u)-1;else{S.slots[S.sel]=null;S.sel=-1}}};
 $('blob').onclick=()=>{mpOut();showLobby()};
 
 /* ===== 로비 ===== */
@@ -3105,7 +3105,7 @@ const TUS=[ /* t: 설명 · g: 강조할 곳(선택자 또는 칸 번호) · ok:
  {small:1,enter:()=>{S.sel=-1;SKP=null},t:'<b>속성 상성</b>: 화살표 방향은 <b>1.25배</b>, 반대는 0.8배<span class="tat"><em>백신</em>▶<em class="vi">바이러스</em>▶<em class="da">데이터</em>▶<em>백신</em></span><b>프리</b>는 항상 1배. 몬스터의 <b>약점</b>은 왼쪽 아래에서 확인!',g:()=>'.pw.L'},
  {t:()=>{const i=tuAt('아구몬');return i<0?'이번엔 <b>판매</b>!<br>먼저 한 번 더 소환해 보세요.':S.sel===i?'<b>판매</b>를 누르면 데이터를 돌려받아요.<br>(성장기 100 · 성숙기 200)':'안 쓸 <b>아구몬</b>을 눌러 선택하세요.'},
   g:()=>{const i=tuAt('아구몬');return i<0?'#bs':S.sel===i?'#bsell':i},ok:()=>{const has=tuAt('아구몬')>=0;if(has)TU.had=1;return!!TU.had&&!has}},
- {small:1,t:'<b>서로 다른 디지몬</b>도 조합식이 맞으면 진화해요!<br>진화할 수 있는 디지몬은 <b>"진화" 글자와 함께 뒤에서 빛이 나요</b> ✨<br>진화하는 방법은 두 가지: <b>① 📖 진화표</b> · <b>② 왼쪽 아래 패널</b>'},
+ {small:1,t:'<b>서로 다른 디지몬</b>도 조합식이 맞으면 진화해요!<br>디지몬을 고르면 <b>함께 진화할 수 있는 디지몬이 "진화" 글자와 함께 빛나요</b> ✨<br>진화하는 방법은 두 가지: <b>① 📖 진화표</b> · <b>② 왼쪽 아래 패널</b>'},
  {small:1,enter:()=>{const i=tuAt('그레이몬');if(i>=0)S.sel=i},t:'<b>방법 ① 📖 진화표</b>를 눌러 보세요.<br>디지몬을 <b>선택한 채</b> 열면 그 디지몬이 <b>자동으로 맨 위</b>에 떠요! (지금은 그레이몬을 선택해 뒀어요)',g:()=>'#bdex',dex:1,ok:()=>{if(!$('mdl').hidden)TU.dex=1;return!!TU.dex&&$('mdl').hidden}},
  {small:1,enter:()=>{const i=tuAt('그레이몬');if(i>=0)S.sel=i},t:'<b>방법 ② 왼쪽 아래</b>: 디지몬을 선택하면 <b>다음 진화</b> 그림이 떠요.<br>재료가 있는 <b>밝은 그림</b>을 누르면 바로 진화 확인이 뜨고, 두 번 누르면 진화표로 이동해요.',g:()=>$('stg').querySelector('#hu .nxs')?'#hu .nxs':'.pw.L'},
  {small:1,t:()=>{const M=MISMAP[A.tamer];return M?`<b>${A.tamer} 테이머 미션</b>: ${M[0]} · ${M[1]}<br>① 하나를 얻으면 → 다른 쪽의 <b>재료 완전체</b> 지급<br>② 둘 다 모으면 <b>문장 각성</b>: 공격력 +50%, 처치 데이터 1.25배`:'<b>테이머 미션</b>을 달성하면 보상을 받아요.'},g:()=>'.pw.R'},
