@@ -327,8 +327,11 @@ html.touch #stg .top .ro{min-width:120px;height:68px;font-size:48px}html.touch #
 #hs .hdf{position:absolute;right:2.5%;bottom:24.2%;width:23.5%;height:8.8%;display:flex;gap:.5cqw;padding:.4cqw;background:#0007;border:max(1px,.14cqw) solid #000a;border-radius:99px}
 #hs .hdf button{flex:1;margin:0;padding:0;border:0;border-radius:99px;background:none;color:#fff;font-size:1.8cqw;font-weight:800;text-shadow:0 .15cqw 0 #000c}
 #hs .hdf button.on{outline:0;background:linear-gradient(#3fb4ff,#1459c9);box-shadow:inset 0 0 0 max(1px,.16cqw) #fff9}#hs .hdf button.hard.on{background:linear-gradient(#ff6b5a,#b81420)}
-#hs .hmp{right:27.5%;bottom:3.5%;width:23.5%;height:19%;font-size:3cqw;background:linear-gradient(#b98bff,#5a28c8);border-color:#e6d2ff}#hs .hshop{left:2.5%;bottom:3.5%;width:21.5%;height:13%}#hs .hdex{left:25.5%;bottom:3.5%;width:21.5%;height:13%}
-#hs .hgo{right:2.5%;bottom:3.5%;width:23.5%;height:19%;font-size:3cqw;background:linear-gradient(#ffb52b,#e2560d);border-color:#fff27a}
+#hs .hgf{right:27.5%;bottom:3.5%;width:10%;height:13%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2cqw;padding:0;font-size:1.6cqw;line-height:1.1;background:linear-gradient(#ff8fb1,#d6336c);border-color:#ffd0df}#hs .hgf i{font-style:normal;font-size:3cqw;line-height:1}#hs .hgf u{position:absolute;top:-.9cqw;right:-.9cqw;min-width:2.4cqw;height:2.4cqw;padding:0 .5cqw;box-sizing:border-box;border-radius:99px;background:#ff2d2d;color:#fff;font-size:1.5cqw;line-height:2.4cqw;text-decoration:none;box-shadow:0 0 0 .2cqw #fff}
+#hs .hmd{position:absolute;right:2.5%;bottom:18.3%;width:23.5%;height:5.4%;display:flex;gap:.4cqw;padding:.3cqw;box-sizing:border-box;background:#0008;border:max(1px,.14cqw) solid #000a;border-radius:99px}#hs .hmd button{flex:1;margin:0;padding:0;border:0;border-radius:99px;background:none;color:#fff;font-size:1.6cqw;font-weight:800;text-shadow:0 .15cqw 0 #000c}#hs .hmd button.on{background:linear-gradient(#ffb52b,#e2560d)}#hs .hmd button.m2.on{background:linear-gradient(#b98bff,#5a28c8)}
+#hs .hgo.m2{background:linear-gradient(#b98bff,#5a28c8);border-color:#e6d2ff}
+.gfi{display:flex;align-items:center;gap:10px;margin:6px 0;padding:10px 12px;border-radius:12px;border:2px solid #ffd54a;background:linear-gradient(#17409a,#0b2466);box-shadow:0 0 12px #ffd54a55}.gfi>i{font-style:normal;font-size:30px}.gfi>div{flex:1;display:flex;flex-direction:column;gap:2px;text-align:left}.gfi b{color:#fff;font-size:16px}.gfi small{color:#cfe3ff;font-size:12px}.gfi.got{filter:grayscale(.6) brightness(.85)}#hs .hshop{left:2.5%;bottom:3.5%;width:21.5%;height:13%}#hs .hdex{left:25.5%;bottom:3.5%;width:21.5%;height:13%}
+#hs .hgo{right:2.5%;bottom:3.5%;width:23.5%;height:14.2%;font-size:3cqw;background:linear-gradient(#ffb52b,#e2560d);border-color:#fff27a}
 #hcv{position:absolute;left:26%;top:14%;width:73.44%;height:auto;aspect-ratio:940/520;pointer-events:none;background:none;border:0;border-radius:0;box-shadow:none}
 #hs .hmsg{position:absolute;left:30%;right:30%;top:15%;margin:0;text-align:center;font-size:1.6cqw;text-shadow:0 0 4px #000,0 0 2px #000;pointer-events:none}
 /* 튜토리얼 · 상황 팁 */
@@ -2894,8 +2897,16 @@ function homeH(){return `<div id="home" style="--t:-${(performance.now()/1000).t
 <button class="hb hms${msNew()?' nt':''}" onclick="showLobby('ms')">📋 미션</button><button class="hb hegg${egWarn()?' nt':''}" onclick="showLobby('egg')">🥚 디지타마</button><button class="hb hfr" onclick="showLobby('fr')">👥 친구</button><div class="hcoin" title="디지코인">💰 ${A.coin.toLocaleString()}</div><div class="hcoin hcash" title="캐쉬 — 디지코인으로 살 수 없는 것을 사요">💎 ${(A.cash|0).toLocaleString()}</div><button class="hb hset" title="설정" onclick="showLobby('set')">⚙</button>
 <button class="hb hcard" title="테이머 바꾸기" onclick="pickTamer(1)"><i${picT(A.tamer)}></i><span class="hcl"><span class="e">+${tEnh(A.tamer)}강</span>${(L=>dzHtml({m:L[0],a:L[1]},L))(DZT[Math.min(5,tEnh(A.tamer))])}</span><em>⇄</em><b>${A.tamer}</b></button>
 <canvas id="hcv"></canvas>
-<button class="hb hshop" onclick="showLobby('shop')">🛒 상점</button><button class="hb hdex" onclick="showLobby('dg')">📖 디지몬 도감</button><button class="hb hmp" onclick="mpOpen()">🌐 멀티 플레이</button><div class="hdf"><button class="${CFG.hard?'':'on'}" onclick="homeDf(0,this)">노말</button><button class="hard${CFG.hard?' on':''}" onclick="homeDf(1,this)">하드</button><button disabled>랭크 🔒</button></div><button class="hb hgo" onclick="homeGo()">▶ 솔로 플레이</button>
+<button class="hb hshop" onclick="showLobby('shop')">🛒 상점</button><button class="hb hdex" onclick="showLobby('dg')">📖 디지몬 도감</button><button class="hb hgf" onclick="GFM='';showLobby('gf')"><i>🎁</i>선물함${gfN()?`<u>${gfN()}</u>`:''}</button><div class="hdf"><button class="${CFG.hard?'':'on'}" onclick="homeDf(0,this)">노말</button><button class="hard${CFG.hard?' on':''}" onclick="homeDf(1,this)">하드</button><button disabled>랭크 🔒</button></div><div class="hmd"><button class="${A.pm?'':'on'}" onclick="homeMode(0,this)">솔로</button><button class="m2${A.pm?' on':''}" onclick="homeMode(1,this)">멀티</button></div><button class="hb hgo${A.pm?' m2':''}" onclick="homePlay()">▶ ${A.pm?'멀티 플레이':'솔로 플레이'}</button>
 <p class="hmsg">${PANEL?'':LM}</p></div></div>`}
+function homeMode(m,b){A.pm=m?1:0;save();b.parentNode.querySelectorAll('button').forEach((x,i)=>x.classList.toggle('on',i===A.pm));const g=document.querySelector('#hs .hgo');if(g){g.classList.toggle('m2',!!A.pm);g.textContent='▶ '+(A.pm?'멀티 플레이':'솔로 플레이')}} /* 플레이 버튼 하나로: 솔로 ⇄ 멀티 */
+function homePlay(){if(A.pm){MPH=CFG.hard?1:0;mpOpen()}else homeGo()}
+/* ===== 선물함: 기간 안에 계정마다 한 번씩 받는 선물 (받은 기록 A.gf) ===== */
+const GIFTS=[{id:'g1214',ic:'💎',t:'오픈 기념 선물',d:'캐쉬 💎5,000',cash:5000,end:new Date('2026-12-14T23:59:59+09:00').getTime(),ds:'12월 14일(월) 23:59까지'}];
+let GFM='';
+const gfList=()=>GIFTS.filter(g=>Date.now()<=g.end),gfN=()=>gfList().filter(g=>!(A.gf&&A.gf[g.id])).length;
+function gfGet(id){const g=gfList().find(x=>x.id===id);if(!g||(A.gf&&A.gf[id]))return;A.gf=A.gf||{};A.gf[id]=Date.now();A.cash=(A.cash|0)+(g.cash|0);GFM='💎 '+(g.cash|0).toLocaleString()+'을 받았어요!';try{sfx('win')}catch(e){}save();renderLobby()}
+function gfH(){const L=gfList();return (L.length?L.map(g=>{const got=A.gf&&A.gf[g.id];return `<div class="gfi${got?' got':''}"><i>${g.ic}</i><div><b>${g.t}</b><small>${g.d} · ${g.ds}</small></div><button ${got?'disabled':''} onclick="gfGet('${g.id}')">${got?'받음 ✔':'받기'}</button></div>`}).join(''):'<p>지금 받을 수 있는 선물이 없어요.</p>')+`<p class="small">${GFM}</p><p class="small">보유 💎 ${(A.cash|0).toLocaleString()} · 선물은 기간이 지나면 사라져요.</p>`}
 function homeDf(h,b){CFG.hard=h;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
 function homeGo(){if(HGO)return;const T=HTM[A.tamer]||HTM['신태일'],ms=Math.max(1150,T.go?T.go[1].reduce((a,b)=>a+b)+120:0),t=HGO=performance.now();setTimeout(()=>{if(HGO===t&&!PANEL&&!lob.hidden)startGame()},ms)} /* 시작 모션이 끝나면 바로 게임 */
 /* 로비에 세울 대표 디지몬과 크기: 등급이 높을수록 크게, 너무 넓으면 줄임 */
@@ -2970,9 +2981,9 @@ function msH(){const ms=msInit(),now=new Date(),left=new Date(now.getFullYear(),
  :`<div class="msh"><b>일일 미션</b><small>초기화까지 ${Math.floor(left/36e5)}시간 ${Math.floor(left%36e5/6e4)}분</small></div>${ms.d.map((m,i)=>row('d',m,i)).join('')}${all('d','da',MSR.da,'일일 미션 모두 완료 보너스')}`)
  +`<p class="msm">보유 디지코인 💰 <b>${f(A.coin)}</b></p></div>`}
 /* 상점·도감만 전체화면. 나머지는 로비 위에 뜨는 창 (디지타마·친구는 개발 중 안내만) */
-const POPS={set:'설정',ms:'미션',egg:'디지타마',fr:'친구',mp:'멀티플레이'};
-function popH(k){return `<div id="pop"><div class="pb${k==='set'||k==='ms'||k==='fr'||k==='mp'||k==='egg'?'':' dev'}"><h2>${POPS[k]}</h2><button class="tx" aria-label="닫기" onclick="${k==='mp'?'mpClose()':'showLobby()'}">✕</button>
- <div class="pbody" id="pbody">${k==='set'?PANELS.set()+`<p class="small">${LM}</p>`:k==='ms'?msH():k==='fr'?frH():k==='mp'?'<div id="mpb">'+mpBody()+'</div>':k==='egg'?'<div id="eggb">'+eggH()+'</div>':'<p>🚧 아직 개발 중이에요.</p>'}</div></div></div>`}
+const POPS={set:'설정',ms:'미션',egg:'디지타마',fr:'친구',mp:'멀티플레이',gf:'🎁 선물함'};
+function popH(k){return `<div id="pop"><div class="pb${k==='set'||k==='ms'||k==='fr'||k==='mp'||k==='egg'||k==='gf'?'':' dev'}"><h2>${POPS[k]}</h2><button class="tx" aria-label="닫기" onclick="${k==='mp'?'mpClose()':'showLobby()'}">✕</button>
+ <div class="pbody" id="pbody">${k==='set'?PANELS.set()+`<p class="small">${LM}</p>`:k==='ms'?msH():k==='fr'?frH():k==='mp'?'<div id="mpb">'+mpBody()+'</div>':k==='egg'?'<div id="eggb">'+eggH()+'</div>':k==='gf'?gfH():'<p>🚧 아직 개발 중이에요.</p>'}</div></div></div>`}
 function renderLobby(){egCheck();
  if(!PANEL||PANEL==='pf'||POPS[PANEL]){const y=$('pbody')?$('pbody').scrollTop:0;document.documentElement.classList.remove('lsub');lob.innerHTML=homeH()+(PANEL==='pf'?pfH():PANEL?popH(PANEL):'');if($('pbody'))$('pbody').scrollTop=y;if(!HRAF)HRAF=requestAnimationFrame(homeAnim);return}
  document.documentElement.classList.add('lsub');
