@@ -1889,7 +1889,7 @@ function uBzb(f,a){const q=uQ(),sc=f.sc,ox=f.ox,oy=f.oy,tx=f.tx,ty=f.ty,dx=tx-ox
   [[f.tx,f.ty,1]].concat(f.hits.map(h=>[h[0],h[1],.62])).forEach(([hx,hy,m],j)=>{const h=uP(a,.42+j*.03,1.08+j*.03);if(h>0&&h<1){
    uG(hx,hy,(220*(1-h)+46)*sc*m,CPU,.9*(1-h));uG(hx,hy,(130*(1-h)+30)*sc*m,CYE,.7*(1-h));uG(hx,hy,80*sc*m*(1-h),CW,1-h);uT(hx,hy,220*sc*m*(1-h*.5),CBP,1-h,a*2+j);uT(hx,hy,150*sc*m*(1-h*.4),CYE,1-h,-a*3-j);
    uE(hx,hy+10*sc,(30+245*uO(h))*sc*m,(30+245*uO(h))*.55*sc*m,5*(1-h)+1,uK(CPP),1-h);uE(hx,hy+10*sc,(20+170*uO(h))*sc*m,(20+170*uO(h))*.55*sc*m,4*(1-h)+1,uK(CYE),.9*(1-h));
-   uZap(hx,hy,(90+80*uO(h))*sc*m,j?4:8,sd+j*5,a,1-h,sc); /* 맞은 곳에서 터지는 노란 전기 */
+   uWrap(hx,hy,(70*(1-h)+30)*sc*m,j?4:7,sd+j*5,a,1-h,sc); /* 맞은 곳 빛 덩어리를 감싸는 얇은 노란 전기 (대포 끝과 같은 모양) */
    if(j===0){uSpk(hx,hy,26*q|0,sd,300*sc,70*sc,h,CW,CBP,3.8*sc);uSpk(hx,hy,18*q|0,sd+40,260*sc,60*sc,h,CYE,CW,3.6*sc)}}})}
 /* 듀크몬 크림슨: 기본 = 작은 칼로 휘두르는 궤적 + 맞은 몬스터에만 베임 (투사체 없음) · 스킬 = 창끝에서 성스러운 빛 → 대폭발 */
 const CGO=[255,205,90],CCR2=[255,70,60];
