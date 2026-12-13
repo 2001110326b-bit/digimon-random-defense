@@ -1370,7 +1370,7 @@ function szFlush(){const Z=S.z;
 function szKill(){
  const Z=S.z,b=SZ[Z.st];Z.dk=1;Z.dead=.001;Z.done++;
  let top=-1,mx=0;Z.L.forEach((l,i)=>{if(l.dm>mx){mx=l.dm;top=i}});Z.top=top;if(top===ME&&!S.tut)msAdd('mvp',1);
- const fin=Z.done>=SZ.length,names=[];if(fin&&S.r<=20&&!S.tut)msAdd('sz20',1,1);
+ const fin=Z.done>=SZ.length,names=[];if(!S.tut)msAdd('szk',1,1); /* 주간: 스토리 마왕 격파 수 */
  for(let k=0;k<b.rw[0]+(top>=0?b.rw[1]:0);k++){const n=TIER[2][Math.floor(Math.random()*TIER[2].length)];Z.pend.push({n,g:2});names.push(n)}
  if(fin){Z.sel=null;Z.L.forEach((l,li)=>l.u.forEach((u,i)=>{if(u){l.u[i]=null;if(!S.mp||li===ME)szBack(u)}}))}else Z.nt=2.6;
  szFlush();
@@ -2920,7 +2920,7 @@ const MSD={ /* id: [문구, 목표, 세는 일] */
  boss:['라운드 보스 5마리 처치하기',5,'boss'],mvp:['스토리 마왕 MVP 4번 하기',4,'mvp'],dz:['분해 3번 하기',3,'dz'],enh:['로비에서 강화 1번 하기',1,'enh'],
  hplay:['하드 모드 1판 하기',1,'hplay'],tam:['테이머 미션 완료하기 (문장 각성)',1,'tam'],syn:['시너지 2개 이상 켜고 클리어하기',1,'syn'],low:['필드 몬스터 10마리 미만으로 클리어하기',1,'low'],
  dall:['일일 미션 모두 완료하기 5일',5,'dall'],ult:['초궁극체 3번 만들기',3,'ult'],u50:['궁극체 50번 만들기',50,'u'],k3k:['몬스터 3,000마리 처치하기',3000,'kill'],
- clr:['클리어 5번 하기',5,'clr'],hard:['하드 모드 클리어하기',1,'hard'],tam3:['서로 다른 테이머 3명으로 클리어하기',3,'tam3'],sz20:['20라운드가 끝나기 전에 스토리 마왕 모두 격파하기 (노말 4체 · 하드 5체)',1,'sz20'],
+ clr:['클리어 5번 하기',5,'clr'],hard:['하드 모드 클리어하기',1,'hard'],tam3:['서로 다른 테이머 3명으로 클리어하기',3,'tam3'],sz20:['스토리 마왕 3체 격파하기',3,'szk'],
  zero:['필드 몬스터 0마리로 클리어하기',1,'zero']};
 const MSP={d:['get','evo','kill','boss','mvp','enh','hplay','tam','syn','low'],w:['ult','u50','k3k','clr','hard','tam3','sz20','zero','dz']}; /* 랜덤 후보 */
 const msDay=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
