@@ -1859,9 +1859,14 @@ function uZap(x,y,R,n,sd,a,al,sc,bi,sp){if(al<.02)return;const fl=Math.floor(a*2
   uBY(x,y,x2,y2,k,L*.18,6,2.4*sc,al);uT(x2,y2,(12+12*uR(i,sd+fl+3))*sc,CYE,al*.9,fl+i)}}
 /* 노란 번개 한 줄기: 밝은 빔 위에서도 노랗게 보이게 금빛 테두리 + 노란 몸통을 덧칠(source-over) */
 function uBY(x1,y1,x2,y2,sd,amp,n,w,a){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,P=[[x1,y1]];
- for(let i=1;i<n;i++){const t=i/n,o=(uR(i,sd)-.5)*2*amp*Math.min(1,Math.sin(Math.PI*t)*1.6);P.push([x1+dx*t+nx*o,y1+dy*t+ny*o])}P.push([x2,y2]);
- const st=(ww,cc,aa,md)=>{uM(md);ctx.globalAlpha=aa>1?1:aa;ctx.strokeStyle=cc;ctx.lineWidth=ww;ctx.beginPath();ctx.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)ctx.lineTo(P[i][0],P[i][1]);ctx.stroke()};
+ for(let i=1;i<n;i++){const t=i/n,o=(uR(i,sd)-.5)*2*amp*Math.min(1,Math.sin(Math.PI*t)*1.6);P.push([x1+dx*t+nx*o,y1+dy*t+ny*o])}P.push([x2,y2]);uYL(P,w,a)}
+function uYL(P,w,a){const st=(ww,cc,aa,md)=>{uM(md);ctx.globalAlpha=aa>1?1:aa;ctx.strokeStyle=cc;ctx.lineWidth=ww;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)ctx.lineTo(P[i][0],P[i][1]);ctx.stroke()};
  st(w*3.4,'rgba(255,205,40,.9)',a*.45,'lighter');st(w*2,'rgb(150,88,0)',a*.85,'source-over');st(w*1.3,'#ffe23a',a,'source-over');st(w*.5,'#fffbe0',a,'source-over');uM('lighter')}
+/* 얇은 노란 전기가 동그란 빛 구체를 감싸며 지지직 도는 느낌 (0.05초마다 모양이 바뀜) */
+function uWrap(x,y,R,n,sd,a,al,sc){if(al<.02||R<2)return;const fl=Math.floor(a*20);n=Math.max(2,Math.round(n*uQ()));
+ for(let i=0;i<n;i++){const t0=uR(i,sd+fl)*6.2832,da=(.9+.9*uR(i+3,sd+fl))*(uR(i+5,sd+fl)<.5?-1:1),rr=R*(.88+.3*uR(i+9,sd+fl)),m=9,P=[];
+  for(let k=0;k<=m;k++){const t=t0+da*k/m,j=k&&k<m?(uR(k+i*11,sd+fl*7)-.5)*R*.2:0;P.push([x+Math.cos(t)*(rr+j),y+Math.sin(t)*(rr+j)*.9])}
+  uYL(P,1.1*sc,al);if(i%2===0)uT(P[m][0],P[m][1],(6+5*uR(i,sd+fl+3))*sc,CYE,al*.8,fl+i)}}
 function uBzb(f,a){const q=uQ(),sc=f.sc,ox=f.ox,oy=f.oy,tx=f.tx,ty=f.ty,dx=tx-ox,dy=ty-oy,sd=f.sd,an=Math.atan2(dy,dx);
   if(!f.big){const m=1-uP(a,0,.2),p=uO(uP(a,.04,.24)),fo=1-uP(a,.2,.3);
    uG(ox,oy,60*sc*m+10,CPU,.95*m);uG(ox,oy,26*sc*m,CW,m);uT(ox,oy,90*sc*m,CPP,m,an+.4); /* 총구 섬광 */
@@ -1874,13 +1879,13 @@ function uBzb(f,a){const q=uQ(),sc=f.sc,ox=f.ox,oy=f.oy,tx=f.tx,ty=f.ty,dx=tx-ox
   const ex=f.ex,ey=f.ey,bx=ex-ox,by=ey-oy,BL=Math.hypot(bx,by)||1,ba=Math.atan2(by,bx),bux=bx/BL,buy=by/BL,cp=uP(a,0,.36),cf=1-uP(a,.36,.5);
   if(a<.52){const r=(6+26*uO(cp))*sc;uG(ox,oy,r*2.2,CPU,.85*cf);uG(ox,oy,r*1.2,CPP,.9*cf);uG(ox,oy,r*.65,CW,cf);uT(ox,oy,r*2.8,CBP,.9*cf,a*5); /* 대포 끝에 모이는 구체 */
    for(let j=0;j<3;j++)uB(ox,oy,ox+Math.cos(a*9+j*2.1)*r*2.2,oy+Math.sin(a*9+j*2.1)*r*1.8,Math.floor(a*40)+j*13+sd,r*.4,7,1.8*sc,j%2?CW:CPP,.9*cf,0); /* 구체를 감는 번개 */
-   uZap(ox,oy,r*2.4+16*sc,5,sd+3,a,.95*cf*(.4+.6*cp),sc); /* 대포 끝에서 튀는 노란 전기 */
+   uWrap(ox,oy,r*1.2+3*sc,6,sd+3,a,.95*cf*(.4+.6*cp),sc); /* 대포 끝 구체를 감싸는 얇은 노란 전기 */
    for(let i=0;i<(18*q|0);i++){const t=uR(i,1)*6.2832,R=(40+uR(i,2)*60)*sc*(1-uO(cp))+4;uG(ox+Math.cos(t+a*4)*R,oy+Math.sin(t+a*4)*R*.8,5*sc,i%2?CW:CPP,(.2+.8*cp)*cf)}}
   const fa=uP(a,.36,.46),fo=1-uI(uP(a,.66,1.1)),W=uO(fa)*fo*(40+6*Math.sin(a*70))*sc;
   if(W>1){uBm(ox,oy,ba,BL,W*2.3,CPU,.7);uBm(ox,oy,ba,BL,W*1.4,CBP,.75);uBm(ox,oy,ba,BL,W*.75,CPP,.9);uBm(ox,oy,ba,BL,W*.32,CW,1); /* 굵은 보라 빔 */
    for(let i=0;i<4;i++){const s=((a*1.8+i/4)%1)*BL*.55+W*.6;ctx.save();ctx.translate(ox+bux*s,oy+buy*s);ctx.rotate(ba);uE(0,0,W*.35,W*1.5*(1-s/BL*.4),3.4*sc,'#f4c8ff',.8*fo);ctx.restore()} /* 빔을 따라 퍼지는 고리 */
    const sk=Math.floor(a*30)+sd;uB(ox,oy,ex,ey,sk,W*.9,20,2.6*sc,CPP,.9*fo);uB(ox,oy,ex,ey,sk+50,W*1.1,20,2*sc,CW,.7*fo);uB(ox,oy,ex,ey,sk+90,W*1.3,22,1.6*sc,CBP,.6*fo); /* 번개 */
-   uG(ox,oy,W*1.2+14,CPU,.8);uT(ox,oy,W*1.8+24,CW,.9*fo+.05,a*2);uG(ox,oy,W*.9+10,CYE,.55*fo);uZap(ox,oy,W*1.6+40*sc,9,sd+11,a,fo,sc,ba,1.35)} /* 쏘는 대포 끝에서 튀는 노란 전기 */
+   uG(ox,oy,W*1.2+14,CPU,.8);uT(ox,oy,W*1.8+24,CW,.9*fo+.05,a*2);uG(ox,oy,W*.7+8,CYE,.5*fo);uWrap(ox,oy,W*.8+10*sc,7,sd+11,a,fo,sc)} /* 쏘는 대포 끝 빛 구체를 감싸는 얇은 노란 전기 */
   [[f.tx,f.ty,1]].concat(f.hits.map(h=>[h[0],h[1],.62])).forEach(([hx,hy,m],j)=>{const h=uP(a,.42+j*.03,1.08+j*.03);if(h>0&&h<1){
    uG(hx,hy,(220*(1-h)+46)*sc*m,CPU,.9*(1-h));uG(hx,hy,(130*(1-h)+30)*sc*m,CYE,.7*(1-h));uG(hx,hy,80*sc*m*(1-h),CW,1-h);uT(hx,hy,220*sc*m*(1-h*.5),CBP,1-h,a*2+j);uT(hx,hy,150*sc*m*(1-h*.4),CYE,1-h,-a*3-j);
    uE(hx,hy+10*sc,(30+245*uO(h))*sc*m,(30+245*uO(h))*.55*sc*m,5*(1-h)+1,uK(CPP),1-h);uE(hx,hy+10*sc,(20+170*uO(h))*sc*m,(20+170*uO(h))*.55*sc*m,4*(1-h)+1,uK(CYE),.9*(1-h));
