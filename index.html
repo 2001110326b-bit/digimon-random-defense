@@ -2324,10 +2324,10 @@ async function nkSet(){
   try{const s=await clTO(fs.getDoc(ref));if(s.exists()&&s.data().u!==u.uid)return nkMsg('이미 사용 중인 닉네임이에요.')}catch(x){}
   nkMsg('저장하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.')}}
 /* ===== 멀티플레이: 방 코드로 입장 (2~4인) =====
-   각자 자기 필드에서 진행하고, 스토리 마왕은 모두의 피해를 합쳐서 깎아요 (체력: 솔로 1배 · 2인 1.8배 · 3~4인 3.8배). 필드에 몬스터 50마리가 쌓인 사람만 탈락, 나머지는 계속.
+   각자 자기 필드에서 진행하고, 스토리 마왕은 모두의 피해를 합쳐서 깎아요 (체력: 솔로 1배 · 2인 1.8배 · 3인 2.7배 · 4인 3.6배). 필드에 몬스터 50마리가 쌓인 사람만 탈락, 나머지는 계속.
    Firestore rooms/{코드} = {host,n,hard,st:'wait'|'play',t0,ut,p:{uid:{n,r,e,jt,s:{내 상태}}}} — 내 상태(s)만 4~8초마다 올려요 (인원이 많을수록 느리게 — 문서 하나에 초당 1회 쓰기 한도가 있고 무료 사용량도 아끼려고) */
 const MP={on:0,go:0,code:'',ref:null,un:null,d:null,uid:'',msg:'',busy:0,first:'',hard0:-1,seen:{}};
-let MPN=2,MPH=0,MPT=0;const MPHP={2:1.8,3:3.8,4:3.8};
+let MPN=2,MPH=0,MPT=0;const MPHP={2:1.8,3:2.7,4:3.6};
 const MPB=8,MPQW=45000,MPQP=600000,MPQMAX=600000; /* 빠른 대전: 방 칸 수 · 대기 방 유효시간 · 시작한 방이 비었다고 볼 시간 · 최대 대기시간(ms) */
 const MPA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const mpCode=()=>Array.from({length:5},()=>MPA[Math.floor(Math.random()*MPA.length)]).join('');
@@ -2347,7 +2347,7 @@ function mpBody(){
  if(!MP.on){
   const tabs=`<div class="mptabs">${['⚡ 빠른 대전','🏠 방 만들기'].map((t,i)=>`<button class="${MPT===i?'on':''}" onclick="MPT=${i};MP.msg='';mpRe()">${t}</button>`).join('')}</div>`;
   if(MPT===0)return `<div class="mpw">${tabs}${mpCfg()}<div class="row"><button class="p" onclick="mpQuick(1)">⚡ 빠른 대전 시작</button></div>${m}
- <p class="rl">· 같은 인원·난이도로 기다리는 사람을 자동으로 찾아요. 아무도 없으면 내가 기다리고, 인원이 차면 바로 시작해요.<br>· 각자 자기 필드에서 진행하고, 몬스터가 50마리 쌓이면 그 사람만 탈락해요.<br>· 스토리 마왕은 모두의 피해를 합쳐서 깎아요. (마왕 체력: 2명 1.8배 · 3~4명 3.8배)<br>· 친구와 같이 하려면 '방 만들기' 탭에서 방 코드를 써요.</p></div>`;
+ <p class="rl">· 같은 인원·난이도로 기다리는 사람을 자동으로 찾아요. 아무도 없으면 내가 기다리고, 인원이 차면 바로 시작해요.<br>· 각자 자기 필드에서 진행하고, 몬스터가 50마리 쌓이면 그 사람만 탈락해요.<br>· 스토리 마왕은 모두의 피해를 합쳐서 깎아요. (마왕 체력: 2명 1.8배 · 3명 2.7배 · 4명 3.6배)<br>· 친구와 같이 하려면 '방 만들기' 탭에서 방 코드를 써요.</p></div>`;
   return `<div class="mpw">${tabs}<h3>방 만들기</h3>${mpCfg()}<div class="row"><button class="p" onclick="mpCreate()">방 만들기</button></div>
  <h3>방 참가</h3><div class="row"><input id="mpc" placeholder="방 코드" maxlength="5" autocomplete="off" aria-label="방 코드"><button class="sm" onclick="mpJoin()">입장</button></div>${m}
  <p class="rl">· 방 코드를 친구에게 알려 주면, 친구가 '방 참가'에 코드를 넣고 들어와요.<br>· 방장이 인원을 확인하고 직접 시작해요.<br>· 같은 방 사람끼리는 같은 난이도로 시작해요.</p></div>`}
@@ -2932,7 +2932,7 @@ function homeAnim(){const c=$('hcv');if(!c||lob.hidden){HRAF=0;return}HRAF=reque
  const {k:dk,o}=M,at=jt-(T.at||230),hit=jt>=0&&at>=0&&at<850; /* 대표 디지몬은 시작 모션 중간에 공격 */
  dgDraw(homeSp(dk),hit?'attack':'idle',hit?at/850*.5:now/1000,AX,GY,M.h*Math.max(o.bh,o.bw*.85)/(o.bh*(DSC[dk]||1)),false,g)}
 /* ===== 일일·주간 미션 — 일일 4개(게임 1판 고정 + 후보 중 랜덤 3), 주간 4개(일일 올클 5일 고정 + 후보 중 랜덤 3). 날짜로 정해져서 같은 날은 누구나 같은 미션
- 보상은 디지코인. 일일 1개 300 · 모두 완료 +500 / 주간 1개 1000 · 모두 완료 +1500 (값은 MSR만 바꾸면 됨). 일일은 매일 0시, 주간은 월요일 0시 초기화 ===== */
+ 보상은 디지코인. 일일 1개 300 · 모두 완료 +500 / 주간 1개 1000 · 모두 완료 +1500 (값은 MSR만 바꾸면 됨). 일일은 매일 0시, 주간은 화요일 0시 초기화 ===== */
 const MSR={d:300,da:500,w:1000,wa:1500},MSV=3; /* MSV: 미션 목록을 바꾸면 올려서 오늘·이번 주 미션을 새로 뽑음 */
 const MSD={ /* id: [문구, 목표, 세는 일] */
  play:['게임 1판 하기',1,'play'],get:['오늘의 디지몬 {n} 만들기',1,'get'],evo:['진화 20번 하기',20,'evo'],kill:['몬스터 300마리 처치하기',300,'kill'],
@@ -2943,7 +2943,7 @@ const MSD={ /* id: [문구, 목표, 세는 일] */
  zero:['필드 몬스터 0마리로 클리어하기',1,'zero']};
 const MSP={d:['get','evo','kill','boss','mvp','enh','hplay','tam','syn','low'],w:['ult','u50','k3k','clr','hard','tam3','sz20','zero','dz']}; /* 랜덤 후보 */
 const msDay=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const msWeek=(d=new Date())=>msDay(new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7));
+const msWeek=(d=new Date())=>msDay(new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+5)%7)); /* 주간은 화요일 0시에 새로 시작 */
 const msRng=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
 const msT=m=>MSD[m.id][1],msOk=m=>m.p>=msT(m);
 function msPick(key,fix,pool){const r=msRng(key),P=[...pool];for(let i=P.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[P[i],P[j]]=[P[j],P[i]]}
@@ -2951,6 +2951,7 @@ function msPick(key,fix,pool){const r=msRng(key),P=[...pool];for(let i=P.length-
 function msInit(){const ms=A.ms||(A.ms={}),dk=msDay(),wk=msWeek();if(A.dtm){A.coin+=A.dtm;A.dtm=0} /* 예전에 디지타마로 받은 보상은 디지코인으로 */
  if(ms.v!==MSV){ms.v=MSV;ms.dk=ms.wk=''}
  if(ms.dk!==dk){ms.dk=dk;ms.dc=0;ms.da=0;ms.d=msPick('d'+dk,'play',MSP.d)}
+ if(ms.wk){const p=ms.wk.split('-').map(Number);if(new Date(p[0],p[1]-1,p[2]).getDay()===1)ms.wk=msDay(new Date(p[0],p[1]-1,p[2]+1))} /* 예전(월요일 시작) 주간 기록은 그다음 화요일 주로 이어서 — 이번 주 진행이 날아가지 않게 */
  if(ms.wk!==wk){ms.wk=wk;ms.wa=0;ms.w=msPick('w'+wk,'dall',MSP.w.filter(k=>k!=='dz'||MIS.some(m=>tEnh(m[0])>0))) /* 분해는 테이머를 +1강 이상 올린 뒤에만 주간 미션에 나와요 */}
  return ms}
 let MSDIRTY=0;
@@ -2971,13 +2972,13 @@ function msEnd(win){if(S.tut)return;msFlush();msAdd('play',1,1);if(S.hard)msAdd(
 function msGet(k,i){const ms=msInit(),m=ms[k]&&ms[k][i];if(!m||m.c||!msOk(m))return;m.c=1;A.coin+=(k==='d'?MSR.d:MSR.w);save();renderLobby()}
 function msGetAll(k){const ms=msInit(),f=k==='d'?'da':'wa';if(ms[f]||!ms[k].every(msOk))return;ms[f]=1;A.coin+=(k==='d'?MSR.da:MSR.wa);save();renderLobby()}
 const msNew=()=>{const ms=msInit();return['d','w'].some(k=>ms[k].some(m=>msOk(m)&&!m.c)||(!ms[k==='d'?'da':'wa']&&ms[k].every(msOk)))};
-function msH(){const ms=msInit(),now=new Date(),left=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now,wl=7-(now.getDay()+6)%7,f=n=>n.toLocaleString();
+function msH(){const ms=msInit(),now=new Date(),left=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now,wl=7-(now.getDay()+5)%7,f=n=>n.toLocaleString();
  const row=(k,m,i)=>{const t=msT(m),ok=msOk(m),tx=MSD[m.id][0].replace('{n}',m.n||'');
   return `<div class="msi${ok?' ok':''}${m.c?' got':''}"><div class="msx"><span>${i?'':'<em>고정</em>'}${tx}</span><i><b style="width:${m.p/t*100}%"></b></i></div><span class="msq">${f(m.p)}/${f(t)}</span><button class="sm"${!ok||m.c?' disabled':''} onclick="msGet('${k}',${i})">${m.c?'받음':'💰 '+f(k==='d'?MSR.d:MSR.w)}</button></div>`};
  const all=(k,fl,amt,lab)=>{const ok=ms[k].every(msOk);return `<div class="msi msa${ok?' ok':''}${ms[fl]?' got':''}"><div class="msx"><span>${lab}</span></div><button class="sm"${!ok||ms[fl]?' disabled':''} onclick="msGetAll('${k}')">${ms[fl]?'받음':'💰 '+f(amt)}</button></div>`};
  const dot=k=>ms[k].some(m=>msOk(m)&&!m.c)||(!ms[k==='d'?'da':'wa']&&ms[k].every(msOk)),
   tabs=`<div class="mstb">${[['d','일일'],['w','주간']].map(([k,t],n)=>`<button class="${MSTB===n?'on':''}${dot(k)?' nt':''}" onclick="MSTB=${n};renderLobby()">${t} 미션</button>`).join('')}</div>`;
- return `<div class="msw">${tabs}`+(MSTB?`<div class="msh"><b>주간 미션</b><small>월요일 0시 초기화 · ${wl}일 남음</small></div>${ms.w.map((m,i)=>row('w',m,i)).join('')}${all('w','wa',MSR.wa,'주간 미션 모두 완료 보너스')}`
+ return `<div class="msw">${tabs}`+(MSTB?`<div class="msh"><b>주간 미션</b><small>화요일 0시 초기화 · ${wl}일 남음</small></div>${ms.w.map((m,i)=>row('w',m,i)).join('')}${all('w','wa',MSR.wa,'주간 미션 모두 완료 보너스')}`
  :`<div class="msh"><b>일일 미션</b><small>초기화까지 ${Math.floor(left/36e5)}시간 ${Math.floor(left%36e5/6e4)}분</small></div>${ms.d.map((m,i)=>row('d',m,i)).join('')}${all('d','da',MSR.da,'일일 미션 모두 완료 보너스')}`)
  +`<p class="msm">보유 디지코인 💰 <b>${f(A.coin)}</b></p></div>`}
 /* 상점·도감만 전체화면. 나머지는 로비 위에 뜨는 창 (디지타마·친구는 개발 중 안내만) */
