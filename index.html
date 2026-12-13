@@ -275,6 +275,13 @@ html.rot #intro .pak{font-size:clamp(11px,calc(2.17*var(--vw1)),32px)}
 .ecd i{display:block;width:80px;height:80px;border-radius:6px;background:#0c2c7a}
 .ecd b{color:#fff;font-size:12px;line-height:1.2;word-break:keep-all}
 .ecd span{font-size:11px;color:var(--gc);font-weight:800}
+/* 뽑기 결과: 한 줄에 5장씩(디지몬 10회 = 5·5, 테이머 5회 = 한 줄), 같은 정수도 카드 따로 · 왼쪽부터 차례로 펼쳐짐 */
+.ecg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0;justify-content:center;perspective:600px}
+.ecg .ecd{width:auto;min-width:0;padding:4px 3px;border-width:2px}
+.ecg .ecd i{width:100%;height:auto;aspect-ratio:1}
+.ecg .ecd b{font-size:11px}.ecg .ecd span{font-size:10px}
+.ecg.pop .ecd{animation:ecIn .42s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--i)*.1s)}
+@keyframes ecIn{0%{opacity:0;transform:translateY(16px) scale(.3) rotateY(90deg)}65%{opacity:1;transform:translateY(-3px) scale(1.08) rotateY(0)}100%{opacity:1;transform:none}}
 .spk{margin:6px 0 8px;padding:12px 12px 12px;border:3px solid #ffd54a;border-radius:16px;background:linear-gradient(#17409a,#0b2466);box-shadow:0 0 16px #ffd54a66,inset 0 0 14px #0007;text-align:center}
 .spk .spt{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.spk .spt b{font-size:20px;color:#ffe28a}.spk .spt small{font-size:12px;color:#cfe3ff}
 .spk .ecw{justify-content:center}.spk .spl{list-style:none;margin:4px auto 6px;padding:0;max-width:520px;text-align:left;font-size:13px;line-height:1.55;color:#e6f0ff}.spk .spl b{color:#fff}
@@ -2546,7 +2553,8 @@ const essPick=g=>{const L=essPool(g);return L[Math.floor(Math.random()*L.length)
 const essRoll=()=>{const r=Math.random()*100;return essPick(r<50?0:r<85?1:r<95?2:r<99.5?3:4)};
 function essPull(){const pt=(A.ep=(A.ep||0)+1)>=100;if(pt)A.ep=0;const r=Math.random()*100;let g=r<50?0:r<85?1:r<95?2:r<99.5?3:4;if(pt&&g<3)g=3;return essPick(g)} /* 천장: 100번째 뽑기는 궁극체 이상 확정 */
 function essAdd(g,k){const n=essPick(g);A.es[n]=(A.es[n]||0)+k;return n}
-let ESSLAST=null;
+let ESSLAST=null,ESSARR=null,TSARR=null,GCPOP=0; /* ESSARR·TSARR: 뽑기에서 나온 순서 그대로(중복도 따로) */
+const gcRes=(L,tm)=>{const n=L.length,pop=Date.now()-GCPOP<1500?' pop':'';return `<h3>이번에 얻은 ${tm?'테이머 ':''}정수 (${n}개)</h3><div class="ecg${pop}" style="grid-template-columns:repeat(${Math.min(5,n)},minmax(0,${n<5?'104px':'1fr'}))">${L.map((x,i)=>tm?`<div class="ecd" style="--gc:#ffd54a;--i:${i}"><i${picT(x)}></i><b>${x}</b><span>테이머</span></div>`:`<div class="ecd" style="--gc:${COL[GOF[x]]};--i:${i}"><i${pic(x)}></i><b>${x}</b><span>${DVTN[GOF[x]]}</span></div>`).join('')}</div>`};
 const essChip=(n,k)=>`<div class="ecd" style="--gc:${COL[GOF[n]]}"><i${pic(n)}></i><b>${n}의 정수</b><span>${DVTN[GOF[n]]} · ×${k}</span></div>`;
 const tsChip=(t,k)=>`<div class="ecd" style="--gc:#ffd54a"><i${picT(t)}></i><b>${t}의 정수</b><span>테이머 · ×${k}</span></div>`;
 let TSLAST=null;const tsNew=()=>TSLAST?`<h3>이번에 얻은 테이머 정수 (${Object.values(TSLAST).reduce((a,b)=>a+b,0)}개)</h3><div class="ecw">${Object.entries(TSLAST).map(([t,k])=>tsChip(t,k)).join('')}</div>`:'';
@@ -2671,7 +2679,7 @@ async function tfLoad(){const e=$('tfx'),t=((e&&e.value)||'').replace(/\s+/g,'')
   if(TFQ!==sum){TFQ=sum;return tfMsg('⚠️ 지금 이 주소의 진행 상황이 코드 내용(플레이 '+(o.games|0)+'회 · 💰'+(o.coin|0).toLocaleString()+')으로 바뀌어요. 한 번 더 누르면 불러와요.')}
   TFQ='';const keep={};for(const k of TFK)if(k in A)keep[k]=A[k];
   localStorage.setItem(KEY,JSON.stringify(Object.assign({},o,keep)));load();save();TFM='불러왔어요!'+(CL.u?' 로그인 중이라 클라우드에도 저장돼요.':'');renderLobby()}
-function showLobby(p){bgmMode('lobby');window.RS=0;HGO=0;inGame=false;$('game').hidden=true;lob.hidden=false;PANEL=p||'';LM='';ESSLAST=null;TSLAST=null;if(window.CLL)CLL();renderLobby()}
+function showLobby(p){bgmMode('lobby');window.RS=0;HGO=0;inGame=false;$('game').hidden=true;lob.hidden=false;PANEL=p||'';LM='';ESSLAST=null;TSLAST=null;ESSARR=null;TSARR=null;if(window.CLL)CLL();renderLobby()}
 const OWNER_UNLOCK=true; /* true: 상점 구매 없이 어드벤처 테이머 8명 모두 사용(임시 — 나중에 false로) */
 const tamerList=()=>[...new Set([...A.tamers,...(OWNER_UNLOCK?MIS.map(m=>m[0]):[])])].filter(t=>MISMAP[t]); /* 기존 테이머 5종은 삭제 — 어드벤처 테이머 8인만 */
 /* ===== 프로필 창: 로비 위에 뜸. 대표 디지몬(프로필 사진·로비 가운데)은 지금은 성장기만 ===== */
@@ -2714,7 +2722,7 @@ const spDone=t=>!!((A.sps&&A.sps[t])||(t==='신태일'&&A.sp)); /* A.sp = 예전
 let SPSEL='신태일';
 function spLv(g,k,tm){let L=0,u=0;const mx=tm?5:ENHMAX[g];while(L<mx&&u+(tm?5:1)*(L+1)<=k){u+=(tm?5:1)*(L+1);L++}return [L,k-u]} /* k개로 몇 강까지 가는지 · 남는 개수 */
 function buyPack(t){if(!SPL[t]||spDone(t))return;const K=spOf(t);if((A.cash|0)<K.p){LM='캐쉬가 부족합니다. (필요 💎'+K.p.toLocaleString()+' · 보유 💎'+(A.cash|0).toLocaleString()+')';return renderLobby()}
- A.cash-=K.p;A.sps=A.sps||{};A.sps[t]=1;A.tes=A.tes||{};A.es=A.es||{};TSLAST={};ESSLAST={};
+ A.cash-=K.p;A.sps=A.sps||{};A.sps[t]=1;A.tes=A.tes||{};A.es=A.es||{};TSLAST={};ESSLAST={};ESSARR=null;TSARR=null;
  K.t.forEach(([x,k])=>{A.tes[x]=(A.tes[x]||0)+k;TSLAST[x]=k});K.e.forEach(([n,k])=>{A.es[n]=(A.es[n]||0)+k;ESSLAST[n]=k});
  LM=K.n+' 구매 완료!';try{sfx('win')}catch(e){}save();renderLobby()}
 function packH(){const t=SPL[SPSEL]?SPSEL:'신태일',K=spOf(t),done=spDone(t),ok=(A.cash|0)>=K.p,
@@ -2731,8 +2739,8 @@ function buy(k,x){const P={ess:5000,ess1:600,ts:5000,ts1:1200,egg:10000,t:4000,m
  if(A.coin<P){LM='디지코인이 부족합니다.';return renderLobby()}
  if(k=='ts'||k=='ts1'){A.tes=A.tes||{};if(!MIS.some(m=>tEnh(m[0])<5)){LM='모든 테이머가 5강이에요.';return renderLobby()}}
  A.coin-=P;
- if(k=='ess'||k=='ess1'){const N=k=='ess'?10:1,got={};for(let i=0;i<N;i++){const n=essPull();A.es[n]=(A.es[n]||0)+1;got[n]=(got[n]||0)+1}ESSLAST=got;LM='디지몬 정수 '+N+'개 획득!'}
- else if(k=='ts'||k=='ts1'){const N=k=='ts'?5:1,got={};A.tes=A.tes||{};for(let i=0;i<N;i++){const L=MIS.map(m=>m[0]).filter(t=>tEnh(t)<5);if(!L.length)break;const t=L[Math.floor(Math.random()*L.length)];A.tes[t]=(A.tes[t]||0)+1;got[t]=(got[t]||0)+1}TSLAST=got;LM='테이머 정수 '+N+'개 획득!'}
+ if(k=='ess'||k=='ess1'){const N=k=='ess'?10:1,got={};ESSARR=[];for(let i=0;i<N;i++){const n=essPull();A.es[n]=(A.es[n]||0)+1;got[n]=(got[n]||0)+1;ESSARR.push(n)}ESSLAST=got;GCPOP=Date.now();LM='디지몬 정수 '+N+'개 획득!'}
+ else if(k=='ts'||k=='ts1'){const N=k=='ts'?5:1,got={};A.tes=A.tes||{};TSARR=[];for(let i=0;i<N;i++){const L=MIS.map(m=>m[0]).filter(t=>tEnh(t)<5);if(!L.length)break;const t=L[Math.floor(Math.random()*L.length)];A.tes[t]=(A.tes[t]||0)+1;got[t]=(got[t]||0)+1;TSARR.push(t)}TSLAST=got;GCPOP=Date.now();LM='테이머 정수 '+N+'개 획득!'}
  else if(k=='egg'){A.eggs++;LM='알 구매! (보유 '+A.eggs+'개) 로비의 디지타마에서 키우세요.'}
  else if(k=='nt'){A.nt=(A.nt|0)+1;LM='닉네임 변경권 구매! (보유 '+A.nt+'장) 프로필에서 쓸 수 있어요.'}
  else if(k=='t'){A.tamers.push(x);LM=x+' 구매'}
@@ -2835,7 +2843,7 @@ function dvAfter(){const L=$('dvls');L.scrollTop=DVSC;L.onscroll=()=>DVSC=L.scro
 let GCH=0,GCP=0; /* GCH: 고른 뽑기 (0 디지몬 · 1 테이머) · GCP: 확률 창 */
 const GCI=[{t:'디지몬 뽑기',ic:'💠',ds:'무작위 디지몬의 정수',img:'bg/gacha_digimon.webp',k:'ess',one:600,n:10,many:5000},
  {t:'테이머 뽑기',ic:'🧬',ds:'어드벤처 테이머의 정수',img:'bg/gacha_tamer.webp',k:'ts',one:1200,n:5,many:5000}];
-const gcClose=()=>{GCP=0;ESSLAST=null;TSLAST=null;renderLobby()};
+const gcClose=()=>{GCP=0;ESSLAST=null;TSLAST=null;ESSARR=null;TSARR=null;renderLobby()};
 function gcProbH(){let h;
  if(!GCH){const G=[['성장기',50],['성숙기',35],['완전체',10],['궁극체',4.5],['초궁극체',.5]];
   h=`<h3>디지몬 뽑기 확률</h3><table class="gct"><tr><th>등급</th><th>확률</th><th>종류</th><th>종류당</th></tr>${G.map(([n,pc],g)=>{const c=essPool(g).length;return `<tr><td>${n}</td><td>${pc}%</td><td>${c}종</td><td>${+(pc/c).toFixed(2)}%</td></tr>`}).join('')}</table>
@@ -2844,7 +2852,7 @@ function gcProbH(){let h;
   h=`<h3>테이머 뽑기 확률</h3><table class="gct"><tr><th>테이머</th><th>확률</th></tr>${L.map(t=>`<tr><td>${t}</td><td>${pc}%</td></tr>`).join('')}</table><p class="small">5강을 달성한 테이머는 나오지 않고, 나머지 테이머끼리 같은 확률이에요.</p>`}
  return `<div class="gcm" onclick="if(event.target===this)gcClose()"><div class="gcmb"><button class="gcx" aria-label="닫기" onclick="gcClose()">✕</button>${h}</div></div>`}
 function gachaH(){const g=GCI[GCH],ep=A.ep||0,btn=(k,lab,P)=>`<button class="gcb${A.coin<P?' no':''}" onclick="buy('${k}')">${lab}<u>💰 ${P.toLocaleString()}</u></button>`,
-  res=GCH?tsNew():essNew();
+  res=GCH?(TSARR?gcRes(TSARR,1):tsNew()):(ESSARR?gcRes(ESSARR,0):essNew());
  return `<div class="gch"><div class="gcl">${GCI.map((x,i)=>`<button class="shc${GCH===i?' on':''}" onclick="GCH=${i};renderLobby()"><i>${x.ic}</i><b>${x.t}</b><small>${x.ds}</small><u>1회 💰 ${x.one.toLocaleString()}</u></button>`).join('')}</div>
  <div class="gcw"><div class="gcr"><i style="background-image:url(${g.img})"></i><img src="${g.img}" alt="${g.t}"><button class="gcp" onclick="GCP=1;renderLobby()">확률</button>
  ${GCH?'':`<div class="gcy"><span>천장 ${ep}/100</span><em><b style="width:${ep}%"></b></em><small>100회째 뽑기는 궁극체 이상 확정</small></div>`}
