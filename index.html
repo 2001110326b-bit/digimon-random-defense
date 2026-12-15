@@ -34,7 +34,8 @@ select{background:var(--card);color:var(--fg)}
 .stage #msg{color:#e8fff0}.mdl{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:9}.mdl[hidden]{display:none}.mb{width:min(760px,96vw);max-height:80vh;overflow:auto;padding:12px}
 @media(max-width:700px){.bt{grid-template-columns:1fr 1fr}.sc{grid-column:1/3;order:-1}.nb{padding:5px 8px;font-size:12px}.rd{min-width:110px}.pt button{width:40px;height:40px;font-size:11px}}
 .dx{display:grid;grid-template-columns:1fr 24px 1fr;gap:6px;align-items:start}.arr{align-self:center;text-align:center;color:#8fe3ff;font-size:20px}
-.mdl{background:none!important;pointer-events:none}.mdl .mb{pointer-events:none;background:rgba(14,58,138,.6)!important}.mdl .mb :is(.dr,.scd,button,input,select,.emp,.row){pointer-events:auto}.dr,.scd{background:rgba(10,31,85,.8)!important}.dr.sb{background:rgba(10,42,106,.8)!important}
+.ggot{margin:8px 0;padding:8px 10px;border-radius:10px;background:#0006;text-align:left;font-size:14px;line-height:1.6}
+.mdl{background:none!important;pointer-events:none}.mdl .mb{pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:rgba(14,58,138,.6)!important}.mdl .mb :is(.dr,.scd,button,input,select,.emp,.row){pointer-events:auto}.dr,.scd{background:rgba(10,31,85,.8)!important}.dr.sb{background:rgba(10,42,106,.8)!important}
 .dr{border:1px solid #35c4ff55;border-radius:10px;padding:8px;margin-bottom:8px;background:#0a1f55cc}.dr.can{border-color:#6dff9a;box-shadow:0 0 8px #3dff7a66}.dr.sb .dp,.dr.sb .di{cursor:pointer}.dr.sb{margin:6px 0 0;background:#0a2a6acc}.d1{display:flex;align-items:center;gap:12px}.dp{width:56px;height:56px;border-radius:8px;flex:none;background-size:contain}.di{width:230px;flex:none}.dn{font-weight:800;font-size:16px;display:flex;align-items:center;gap:6px}.dt{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.tg{font-size:11px;padding:1px 6px;border-radius:5px;border:1px solid #8fe3ff77;color:#cfeaff}.gb{font-size:11px;font-weight:800;padding:1px 7px;border-radius:5px;color:#fff;background:#2c5aa8}.gb.g0{background:#3b8a4c}.gb.g2{background:#8a4cc0}.gb.g3{background:#c0572c}.rc{flex:1;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ig{display:inline-flex;align-items:center;gap:4px}.in{display:inline-flex;align-items:center;gap:4px;cursor:pointer;color:#ff9aa8;text-decoration:underline dotted;font-size:13px}.in.ok{color:#ffe066}.in i{width:24px;height:24px;border-radius:5px;background-size:contain!important}.cn{min-width:18px;text-align:center;font-size:11px;padding:1px 5px;border-radius:9px;background:#2a3550;color:#aab}.cn.ok{background:#1f8a45;color:#fff}.pl{color:#9bd}.go{flex:none;min-width:70px;padding:7px 10px;border-radius:8px;border:2px solid #6dff9a;background:#14803a;color:#fff;font-weight:800;cursor:pointer}.go.off{border:0;background:none;color:#789;font-size:11px;text-align:center;cursor:default;font-weight:400}.sk2{font-size:12px;color:#cfe;margin-top:6px;line-height:1.4}.nx{margin-top:6px;background:#0d3a7acc;color:#8fe3ff;border:1px solid #35c4ff88;border-radius:14px;padding:3px 12px;cursor:pointer;font-size:12px}.dxq{flex:1;padding:8px 10px;border-radius:8px;border:1px solid #35c4ff;background:#020a1c;color:#fff;font-size:15px}#dxl{max-height:56vh;overflow:auto;padding-right:4px}.sl{margin-top:4px;padding-left:12px;border-left:2px solid #35c4ff55}
 .dxc{display:flex;flex-wrap:wrap;gap:8px;border:1px solid #35c4ff88;border-radius:10px;padding:6px;margin-bottom:6px;background:#0a2260aa;cursor:pointer;align-items:flex-start}.dxc.cur{border:2px solid #8fe3ff;cursor:default}
 .dxc .ui{flex:1;min-width:0}.dxc h3{display:flex;align-items:center;gap:6px}.ati{flex:none;vertical-align:middle}.dxc .sk{flex:0 0 100%;display:block}.rm{display:flex;flex-direction:column;gap:4px;margin-left:auto}.rm .ph{width:40px;height:40px;border-style:solid}.ph{width:52px;height:52px;border:2px dashed #35c4ff88;border-radius:8px;flex:none}.mat{display:flex;gap:6px}.mat .dxc{flex:1;margin:0;align-items:center}
@@ -89,7 +90,7 @@ select{background:var(--card);color:var(--fg)}
 #stg .pnl{position:relative;height:100%;width:100%;box-sizing:border-box;padding:8px 26px 4px;display:flex;gap:22px;align-items:center;background:none;border-radius:0;font-weight:400;min-height:0;overflow:hidden}
 
 #stg .ava{width:150px;height:150px;border-radius:8px;border:3px solid #3bc8ff;font-size:40px;flex:none;display:grid;place-items:center;font-weight:800;color:#10261a}
-#stg #ht2 .ava{width:138px;height:184px}
+#stg #ht2 .ava{width:138px;height:184px}#stg #ht2 .ava.dzon{border-color:#ff4d5e;box-shadow:0 0 14px #ff4d5e}
 #stg .ui{flex:1;min-width:0;font-size:24px}
 #stg .ui h3{font-size:32px;margin:0 0 4px;padding:2px 16px;background:linear-gradient(90deg,#0a2a85,#0a1f66 75%,transparent);border-radius:8px;width:fit-content;min-width:60%}
 #stg #ht2 .ui h3{font-size:26px;margin-bottom:6px}
@@ -983,7 +984,7 @@ function hudUpd(){
   if(!u&&S.sv&&S.z&&S.z.dsel&&S.z.done<SZ.length&&!S.z.dk){const B=S.z.b;$('mhp').textContent=mHp(Math.max(0,B.hp));$('mdf').textContent=mDf(B.pd)}else if(!u&&S.msel){const m=S.msel,p=mDf(m.pd-(m.dr||0)-(m.amV||0)-SYN.bk),g=mDf(m.md-SYN.bk);$('mhp').textContent=mHp(Math.max(0,m.hp));$('mdf').textContent=mDf(m.pd)+(p!==mDf(m.pd)||g!==mDf(m.md)?` → 물 ${p} · 마 ${g}`:'')}
  const M=MISMAP[A.tamer];
  {const e=$('mpv');if(e&&u&&K)e.textContent=Math.floor(u.mp==null?K.mi:u.mp)+'/'+K.mx}
- setH('ht2',`<div class="ava"${picT(A.tamer)}>${PORT[A.tamer]?'':A.tamer.slice(0,1)}</div><div class="ui"><h3>테이머 &amp; 시너지</h3><div class="sy"><span class="dzh"><b>${A.tamer}</b>${dzTxt()}</span>${M?`<small>${M.join(' + ')} ${S.misDone?'✔ 문장 각성':S.mis1?'→ 2기: 각성':'→ 1기: 재료 · 2기: 각성'}</small>`:''}</div>`+SYO.slice(0,3).map(d=>`<div class="sy"><b>${d[0]}</b><small>${eff(d)}</small></div>`).join('')+(SYO.length>3?`<small>외 ${SYO.length-3}개 (시너지 버튼)</small>`:SYO.length?'':'<small>활성 시너지 없음</small>')+'</div>')}
+ setH('ht2',`<div class="ava${S.dzm?' dzon':''}" onclick="dzMode()" style="cursor:pointer"${picT(A.tamer)}>${PORT[A.tamer]?'':A.tamer.slice(0,1)}</div><div class="ui"><h3>테이머 &amp; 시너지</h3><div class="sy"><span class="dzh"><b>${A.tamer}</b>${dzTxt()}</span>${M?`<small>${M.join(' + ')} ${S.misDone?'✔ 문장 각성':S.mis1?'→ 2기: 각성':'→ 1기: 재료 · 2기: 각성'}</small>`:''}</div>`+SYO.slice(0,3).map(d=>`<div class="sy"><b>${d[0]}</b><small>${eff(d)}</small></div>`).join('')+(SYO.length>3?`<small>외 ${SYO.length-3}개 (시너지 버튼)</small>`:SYO.length?'':'<small>활성 시너지 없음</small>')+'</div>')}
 function openM(k){$('mdl').hidden=false;['dex','syn','set'].forEach(x=>$('m-'+x).hidden=x!==k);
  if(k==='set'){$('mres').innerHTML=resHtml();$('msnd').innerHTML=sndH()}if(k==='syn')synR();
  $('mdl').firstElementChild.style.width=k==='dex'?'min(1040px,calc(96*var(--vw1,1vw)))':'';if(k==='dex'){DXQ='';DXF=-1;DXP=0;DXO=new Set();if(S.sel>=0&&S.slots[S.sel]){DXQ=S.slots[S.sel].n;DXO.add(DXQ)}dexH()}}
@@ -1050,7 +1051,7 @@ function misCheck(){
   if(S.mis1||!(has[0]||has[1]))return;
   const other=M[has[0]?1:0],mats=matsOf(other);if(!mats.length)return;
   const i=S.slots.indexOf(null);if(i<0){if(!S.misW){S.misW=1;S.msg=`${A.tamer} 1단계 달성! 빈 칸이 생기면 재료 완전체가 지급됩니다.`}return}
-  const miss=mats.filter(n=>!h.includes(n)),L=miss.length?miss:mats,n=L[Math.floor(Math.random()*L.length)];S.slots[i]={n,g:2,cd:0,c:1};S.mis1=1;S.msg=`${A.tamer} 1단계 달성! ${other} 재료 ${n} 지급`}
+  const miss=mats.filter(n=>!h.includes(n)),L=miss.length?miss:mats,n=L[Math.floor(Math.random()*L.length)];S.slots[i]={n,g:2,cd:0,c:1};gotAdd(n,2);S.mis1=1;S.msg=`${A.tamer} 1단계 달성! ${other} 재료 ${n} 지급`}
 const W=800;let S;
 function newGame(){mpReset();
   S={r:1,rt:0,spawned:0,gold:900,mon:[],slots:Array(COLS*ROWS).fill(null),sel:-1,spv:-1,speed:2,over:false,hard:CFG.hard,enh:0,earned:0,fx:[],final:false,msg:'게임 시작! 소환 버튼으로 디지몬을 뽑아보세요.'};
@@ -1064,13 +1065,16 @@ let RREC=null;const dzRecipe=n=>{if(!RREC){RREC={};for(const k in REC)if(!RREC[R
 function dzLbl(){const b=$('bdis');if(!b||!S.dz)return;const n=S.dz.m+S.dz.a,t=n?'분해 '+n:'분해';if(b.textContent!==t)b.textContent=t;b.style.opacity=n?'':'.55'}
 function dzCan(){if(S.over||(S.tut&&!(TU&&TU.dz))||!S.dz||S.sel<0)return null;const u=S.slots[S.sel];if(!u||(u.g!==1&&u.g!==2))return null;
   if(!(u.g===2?S.dz.a>0:S.dz.m+S.dz.a>0))return null;const P=dzRecipe(u.n);return P?{u,P}:null}
-function dzEvo(){const c=dzCan();if(!c){S.dzq=0;S.dzk='';return false}
-  if(S.dzsel!==S.sel){S.dzsel=S.sel;S.dzq=0}
+function dzMode(){if(S.over||(S.tut&&!(TU&&TU.dz)))return; /* 오른쪽 아래 테이머를 누르면 분해 모드 */
+  if(!S.dz||!(S.dz.m+S.dz.a)){S.msg=tEnh(A.tamer)?'이번 판 분해 횟수를 모두 썼어요.':'분해는 테이머 +1강부터 쓸 수 있어요.';sfx('deny');return}
+  S.dzm=S.dzm?0:1;S.sel=-1;S.ask=null;S.dzq=0;S.dzk='';S.msg=S.dzm?'분해할 디지몬을 선택해주세요.':'분해를 취소했어요.'}
+function dzEvo(){if(!S.dzm){S.dzq=0;S.dzk='';return false}const c=dzCan();if(!c){S.dzq=0;S.dzk='';return false}
+  if(S.dzsel!==S.sel){S.dzsel=S.sel}S.dzq=1;
   const k=c.u.n+'|'+S.dzq+'|'+S.dz.m+'|'+S.dz.a;
   if(S.dzk!==k){S.dzk=k;const n=S.dz.m+S.dz.a;
-   $('evo').innerHTML=S.dzq?`분해할까요? ${c.u.n} → <b>${c.P.join(' + ')}</b> <button class="sm" onclick="disassemble()">예</button> <button class="sm" onclick="S.dzq=0">아니오</button>`:`<button class="sm dzr" onclick="S.dzq=1">분해 준비</button> <small>${c.u.n} → ${c.P.join(' + ')} · 남은 ${n}회</small>`}
+   $('evo').innerHTML=S.dzq?`분해할까요? ${c.u.n} → <b>${c.P.join(' + ')}</b> <button class="sm" onclick="disassemble()">예</button> <button class="sm" onclick="S.dzq=0;S.dzm=0;S.dzk='';S.sel=-1;S.msg='분해를 취소했어요.'">아니오</button> <small>남은 ${n}회</small>`:''}
   return true}
-function disassemble(){S.dzq=0;S.dzk='';
+function disassemble(){S.dzq=0;S.dzk='';S.dzm=0;
   if(S.over)return;const no=m=>{S.msg=m;sfx('deny')},i=S.sel,u=i>=0&&S.slots[i];
   if(S.tut&&!(TU&&TU.dz))return no('분해는 튜토리얼의 분해 단계에서 해볼 수 있어요.');
   if(!S.dz.m&&!S.dz.a)return no(tEnh(A.tamer)?'이번 판 분해 횟수를 모두 썼어요.':'분해는 테이머 +1강부터 쓸 수 있어요.');
@@ -1145,7 +1149,8 @@ function evoYes(){const[a,b]=S.ask;S.ask=null;tryMerge(a,b)}
 const EVFX=[],EVD=1.5,EVSP=1.3; /* EVSP: 재생 속도 배수 */
 const EVK=[[0,1],[.18,1],[.38,1.15],[.63,.86],[.93,1.15],[9,1.15]]; /* 웅- 웅- 두 번만 부풂 */
 function evoP(t){let k=1;while(k<EVK.length-1&&t>EVK[k][0])k++;const[a,p]=EVK[k-1],[b,q]=EVK[k],v=Math.min(1,Math.max(0,(t-a)/(b-a)));return p+(q-p)*v*v*(3-2*v)}
-function evoFx(i){const u=S.slots[i];if(u)EVFX.push({u,i,S,t0:performance.now()/1000})}
+function gotAdd(n,g){if(g>=2&&S&&!S.tut)(S.got=S.got||[]).push(n)} /* 이번 판에 얻은 완전체 이상 */
+function evoFx(i){const u=S.slots[i];if(u)gotAdd(u.n,u.g);if(u)EVFX.push({u,i,S,t0:performance.now()/1000})}
 const evoCv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const evoTx=st=>{const c=evoCv(192,192),g=c.getContext('2d'),gr=g.createRadialGradient(96,96,0,96,96,96);st.forEach(([p,col,a])=>gr.addColorStop(p,`rgba(${col},${a})`));g.fillStyle=gr;g.fillRect(0,0,192,192);return c};
 const EVT={rim:evoTx([[.35,'6,14,60',0],[.62,'10,22,92',.66],[1,'6,10,44',0]]),puf:evoTx([[0,'8,16,70',.55],[1,'8,16,70',0]]), /* 그라데이션은 한 번만 그려두고 재사용 */
@@ -1381,7 +1386,7 @@ function szKill(){
  const Z=S.z,b=SZ[Z.st];Z.dk=1;Z.dead=.001;Z.done++;
  let top=-1,mx=0;Z.L.forEach((l,i)=>{if(l.dm>mx){mx=l.dm;top=i}});Z.top=top;if(top===ME&&!S.tut)msAdd('mvp',1);
  const fin=Z.done>=SZ.length,names=[];if(!S.tut)msAdd('szk',1,1); /* 주간: 스토리 마왕 격파 수 */
- for(let k=0;k<b.rw[0]+(top>=0?b.rw[1]:0);k++){const n=TIER[2][Math.floor(Math.random()*TIER[2].length)];Z.pend.push({n,g:2});names.push(n)}
+ for(let k=0;k<b.rw[0]+(top>=0?b.rw[1]:0);k++){const n=TIER[2][Math.floor(Math.random()*TIER[2].length)];Z.pend.push({n,g:2});names.push(n);gotAdd(n,2)}
  if(fin){Z.sel=null;Z.L.forEach((l,li)=>l.u.forEach((u,i)=>{if(u){l.u[i]=null;if(!S.mp||li===ME)szBack(u)}}))}else Z.nt=2.6;
  szFlush();
  S.msg=(fin?'스토리 클리어!':`${b.n} 파괴! ${Z.done}/${SZ.length}`)+(top>=0&&szN()>1?` · 최다 피해 ${top+1}P`:'')+` · 보상 ${names.join(', ')}${Z.pend.length?' (빈 칸이 생기면 지급)':''}`;
@@ -1593,7 +1598,7 @@ function z3Merge(q){const{rs,us}=q;if(S.over||us.some((u,i)=>!u||zU(rs[i])!==u))
  if(ra.z){rs.slice(1).forEach(eat);const nu={n:R.n,g:R.g,cd:0,c:1};S.z.L[ra.li].u[ra.k]=nu;S.z.sel=null;szEvoFx(ra.li,ra.k,nu);szBadge()}
  else{rs.forEach(eat);const k=putUnit(R,ra.i);if(k>=0)evoFx(k);S.sel=-1;if(rs.some(r=>r.z))szBadge()}
  playCut(R.n);S.msg='진화 성공: '+R.n+(ra.z?' (스토리)':'');return true}
-function szEvoFx(li,k,u){const[x,y]=szPos(li,k);EVFX.push({u,i:0,S,t0:performance.now()/1000,xy:[x,y-26*STK]})}
+function szEvoFx(li,k,u){gotAdd(u.n,u.g);const[x,y]=szPos(li,k);EVFX.push({u,i:0,S,t0:performance.now()/1000,xy:[x,y-26*STK]})}
 /* 정보창의 진화 후보를 누르면: 재료가 있으면 "진화할까요?", 없으면 "○○ = ○○ 부족!" (스토리 유닛도 똑같이) */
 function nxClk(n){if(S.over)return;const ra=zSel();if(!ra)return;const u=zU(ra),o=(evo().NXT[u.n]||[]).find(q=>q.n===n);if(!o)return;
  if(o.q){const rs=z3Refs(ra,[u.n,o.p,o.q]);if(rs){z3Ask(rs);return} /* 3재료(초궁극체): 부족한 재료를 알려줌 */
@@ -2714,9 +2719,11 @@ function pickTamer(sel){TPSEL=sel;
 function tpGo(t,sel){A.tamer=t;save();TPM='';if(sel)return pickTamer(1);$('tpick').hidden=true;startGame()} /* sel=1: 로비 카드에서 테이머만 바꾸기 — 고르기만 하고 창은 그대로, 오른쪽 '창닫기'로 닫아요 */
 function tpClose(){TPM='';$('tpick').hidden=true;if(TPSEL)renderLobby()}
 function startGame(){if(MP.on&&!MP.go)mpLeave(1);bgmMode('battle');document.documentElement.classList.remove('lsub');lob.hidden=true;$('game').hidden=false;fitStage();inGame=true;newGame();last=performance.now();if((A.tutq||!A.tut&&!A.games)&&!MP.go)tutStart()}
+function gotH(){const L=S.got||[];if(!L.length)return '';const c={};L.forEach(n=>c[n]=(c[n]||0)+1); /* 이번 판에 얻은 디지몬: 초궁극체 → 궁극체 → 완전체 */
+ return `<div class="ggot">${[4,3,2].map(g=>{const ns=Object.keys(c).filter(n=>GOF[n]===g);return ns.length?`<div><b style="color:${COL[g]}">${DVTN[g]}</b> ${ns.map(n=>n+(c[n]>1?' ×'+c[n]:'')).join(', ')}</div>`:''}).join('')}</div>`}
 function finish(win){if(S.mp)mpFin(win);sfx(win?'win':'lose');msEnd(win);const c=Math.floor((S.earned*.1+(win?(S.hard?900:500):0))*(win&&S.hard&&S.clean?1.5:1));A.coin+=c;A.games++;if(S.mp){A.mg=(A.mg|0)+1;if(win){A.mclr=A.mclr||[0,0];A.mclr[S.hard?1:0]++}}else{if(win){A.clr=A.clr||[0,0];A.clr[S.hard?1:0]++}A.best[S.hard]=Math.max(A.best[S.hard],win?30:S.r-1)}S.msg+=' · 디지코인 +'+c;save();
  const why=win?'30라운드를 모두 막아내고 스토리 마왕 '+SZ.length+'체도 모두 파괴했습니다!':S.msg.replace(/^패배: /,'').replace(/ · 디지코인.*$/,''),g=$('gov');
- g.innerHTML=`<div class="gb2" style="--gc:${win?'#ffd54a':'#ff4d5e'}"><div class="gt">${win?'🏆 클리어!':S.mp?'💀 탈락':'💀 사망'}</div><div class="gs">${why}</div><div class="gst"><span>도달 라운드 <b>${win?30:S.r}R</b></span><span>획득 디지코인 <b>+${c}</b></span><span>${S.hard?'하드':'노말'} 최고 <b>${A.best[S.hard]}R</b></span></div>${S.mp?mpRes():'<div class="gbt"><button class="p" onclick="showLobby()">로비로 나가기</button></div>'}</div>`}
+ g.innerHTML=`<div class="gb2" style="--gc:${win?'#ffd54a':'#ff4d5e'}"><div class="gt">${win?'🏆 클리어!':S.mp?'💀 탈락':'💀 사망'}</div><div class="gs">${why}</div><div class="gst"><span>도달 라운드 <b>${win?30:S.r}R</b></span><span>획득 디지코인 <b>+${c}</b></span><span>${S.hard?'하드':'노말'} 최고 <b>${A.best[S.hard]}R</b></span></div>${gotH()}${S.mp?mpRes():'<div class="gbt"><button class="p" onclick="showLobby()">로비로 나가기</button></div>'}</div>`}
 /* ===== 스타터 팩 (캐쉬로 사는 상품) — 테이머마다 한 팩씩 · 팩마다 계정에서 1번만 · 정수는 바로 보유 정수에 들어가요 ===== */
 const SPT={p:5000,tn:5,a:[21,15,10,6]}; /* 모든 팩 공통: 캐쉬 5,000 · 그 테이머 정수 5개(1강) · 파트너 계열 성장기 21개(6강)·성숙기 15개(5강)·완전체 10개(4강)·궁극체 6개(3강) — 강화 단계에 딱 맞는 개수라 남는 게 없어요 */
 const SPL={'신태일':['아구몬','그레이몬','메탈그레이몬','워그레이몬'],'매튜':['파피몬','가루몬','워가루몬','메탈가루몬'],'한소라':['피요몬','버드라몬','가루다몬','페닉스몬'],'이미나':['팔몬','니드몬','릴리몬','로제몬'],'장한솔':['텐타몬','캅테리몬','아트라캅테리몬','헤라클레스캅테리몬'],'정석':['쉬라몬','원뿔몬','쥬드몬','바이킹몬'],'리키':['파닥몬','엔젤몬','홀리엔젤몬','세라피몬'],'신나리':['플루트몬','가트몬','엔젤우몬','홀리드라몬']};
@@ -3110,10 +3117,10 @@ const TUS=[ /* t: 설명 · g: 강조할 곳(선택자 또는 칸 번호) · ok:
  {small:1,enter:()=>{const i=tuAt('그레이몬');if(i>=0)S.sel=i},t:'<b>방법 ① 📖 진화표</b>를 눌러 보세요.<br>디지몬을 <b>선택한 채</b> 열면 그 디지몬이 <b>자동으로 맨 위</b>에 떠요! (지금은 그레이몬을 선택해 뒀어요)',g:()=>'#bdex',dex:1,ok:()=>{if(!$('mdl').hidden)TU.dex=1;return!!TU.dex&&$('mdl').hidden}},
  {small:1,enter:()=>{const i=tuAt('그레이몬');if(i>=0)S.sel=i},t:'<b>방법 ② 왼쪽 아래</b>: 디지몬을 선택하면 <b>다음 진화</b> 그림이 떠요.<br>재료가 있는 <b>밝은 그림</b>을 누르면 바로 진화 확인이 뜨고, 두 번 누르면 진화표로 이동해요.',g:()=>$('stg').querySelector('#hu .nxs')?'#hu .nxs':'.pw.L'},
  {small:1,t:()=>{const M=MISMAP[A.tamer];return M?`<b>${A.tamer} 테이머 미션</b>: ${M[0]} · ${M[1]}<br>① 하나를 얻으면 → 다른 쪽의 <b>재료 완전체</b> 지급<br>② 둘 다 모으면 <b>문장 각성</b>: 공격력 +50%, 처치 데이터 1.25배`:'<b>테이머 미션</b>을 달성하면 보상을 받아요.'},g:()=>'.pw.R'},
- {small:1,t:'<b>테이머 강화</b>(+1~5강)가 오르면 <b>분해</b>를 쓸 수 있어요.<br>조합한 디지몬을 선택하면 나오는 빨간 <b>분해 준비</b> 버튼으로 재료로 되돌려요. (예: 파일드라몬 → 엑스브이몬 + 스팅몬)<br>남은 횟수는 테이머 이름 옆 <b>분해가능</b>에 <em style="color:#6cf;font-style:normal">성숙기</em>, <em style="color:#f66;font-style:normal">완전체</em> 순서로 보여요. 튜토리얼에서는 <b>1번 직접</b> 해볼 수 있어요!',g:()=>'.pw.R'},
+ {small:1,t:'<b>테이머 강화</b>(+1~5강)가 오르면 <b>분해</b>를 쓸 수 있어요.<br>오른쪽 아래 <b>테이머</b>를 누르고 분해할 디지몬을 고르면 재료로 되돌려요. (예: 파일드라몬 → 엑스브이몬 + 스팅몬)<br>남은 횟수는 테이머 이름 옆 <b>분해가능</b>에 <em style="color:#6cf;font-style:normal">성숙기</em>, <em style="color:#f66;font-style:normal">완전체</em> 순서로 보여요. 튜토리얼에서는 <b>1번 직접</b> 해볼 수 있어요!',g:()=>'.pw.R'},
  {small:1,enter:()=>{TU.dz=1;TU.dzd=0;S.dz={m:1,a:0};S.ask=null;S.dzq=0;if(tuAt('그레이몬')<0)putUnit({n:'그레이몬',g:1})},
-  t:()=>{const i=tuAt('그레이몬');return TU.dzd?'분해 완료! 그레이몬이 재료 <b>아구몬 2마리</b>로 돌아갔어요.':S.dzq?'<b>예</b>를 누르면 분해!':i>=0&&S.sel===i?'빨간 <b>분해 준비</b> 버튼을 누르세요.':'<b>분해</b>를 직접 해볼게요!<br><b>그레이몬</b>을 눌러 선택하세요.'},
-  g:()=>{const i=tuAt('그레이몬');return i<0?-1:S.sel===i?'#evo':i},ok:()=>{if(TU.dzd){TU.dz=0;return true}return false}},
+  t:()=>{const i=tuAt('그레이몬');return TU.dzd?'분해 완료! 그레이몬이 재료 <b>아구몬 2마리</b>로 돌아갔어요.':S.dzq?'<b>예</b>를 누르면 분해!':S.dzm?'<b>그레이몬</b>을 눌러 선택하세요.':'<b>분해</b>를 직접 해볼게요!<br>오른쪽 아래 <b>테이머</b>를 누르세요.'},
+  g:()=>{const i=tuAt('그레이몬');return i<0?-1:S.dzq?'#evo':S.dzm?i:'#ht2 .ava'},ok:()=>{if(TU.dzd){TU.dz=0;return true}return false}},
  {small:1,enter:()=>{S.sel=-1;S.ask=null;if(!S.slots.some(u=>u&&u.n==='그레이몬')&&!S.slots.some(u=>u&&u.n==='아구몬'&&cOf(u)>=2))putUnit({n:'그레이몬',g:1})},
   t:()=>S.ask?'<b>예</b>를 누르면 진화!':'분해해도 괜찮아요. 재료가 모이면 <b>다시 진화</b>할 수 있어요!<br>겹친 <b>아구몬 칸</b>을 <b>두 번</b> 눌러 그레이몬으로 되돌려 보세요.',
   g:()=>S.ask?'#evo':S.slots.findIndex(u=>u&&u.n==='아구몬'&&cOf(u)>=2),ok:()=>S.slots.some(u=>u&&u.n==='그레이몬')},
