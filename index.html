@@ -92,7 +92,7 @@ select{background:var(--card);color:var(--fg)}
 #stg .pnl{position:relative;height:100%;width:100%;box-sizing:border-box;padding:8px 26px 4px;display:flex;gap:22px;align-items:center;background:none;border-radius:0;font-weight:400;min-height:0;overflow:hidden}
 
 #stg .ava{width:150px;height:150px;border-radius:8px;border:3px solid #3bc8ff;font-size:40px;flex:none;display:grid;place-items:center;font-weight:800;color:#10261a}
-#stg #ht2 .ava{width:138px;height:184px}#stg #ht2 .ava.dzon{border-color:#ff4d5e;box-shadow:0 0 14px #ff4d5e}
+#stg #ht2 .ava{width:138px;height:184px}#stg #ht2 .ava{cursor:pointer}#stg #ht2 .ava.dzon{border-color:#ff4d5e;box-shadow:0 0 14px #ff4d5e}
 #stg .ui{flex:1;min-width:0;font-size:24px}
 #stg .ui h3{font-size:32px;margin:0 0 4px;padding:2px 16px;background:linear-gradient(90deg,#0a2a85,#0a1f66 75%,transparent);border-radius:8px;width:fit-content;min-width:60%}
 #stg #ht2 .ui h3{font-size:26px;margin-bottom:6px}
@@ -990,7 +990,7 @@ function hudUpd(){
   if(!u&&S.sv&&S.z&&S.z.dsel&&S.z.done<SZ.length&&!S.z.dk){const B=S.z.b;$('mhp').textContent=mHp(Math.max(0,B.hp));$('mdf').textContent=mDf(B.pd)}else if(!u&&S.msel){const m=S.msel,p=mDf(m.pd-(m.dr||0)-(m.amV||0)-SYN.bk),g=mDf(m.md-SYN.bk);$('mhp').textContent=mHp(Math.max(0,m.hp));$('mdf').textContent=mDf(m.pd)+(p!==mDf(m.pd)||g!==mDf(m.md)?` → 물 ${p} · 마 ${g}`:'')}
  const M=MISMAP[A.tamer];
  {const e=$('mpv');if(e&&u&&K)e.textContent=Math.floor(u.mp==null?K.mi:u.mp)+'/'+K.mx}
- setH('ht2',`<div class="ava${S.dzm?' dzon':''}" onclick="dzMode()" style="cursor:pointer"${picT(A.tamer)}>${PORT[A.tamer]?'':A.tamer.slice(0,1)}</div><div class="ui"><h3>테이머 &amp; 시너지</h3><div class="sy"><span class="dzh"><b>${A.tamer}</b>${dzTxt()}</span>${M?`<small>${M.join(' + ')} ${S.misDone?'✔ 문장 각성':S.mis1?'→ 2기: 각성':'→ 1기: 재료 · 2기: 각성'}</small>`:''}</div>`+SYO.slice(0,3).map(d=>`<div class="sy"><b>${d[0]}</b><small>${eff(d)}</small></div>`).join('')+(SYO.length>3?`<small>외 ${SYO.length-3}개 (시너지 버튼)</small>`:SYO.length?'':'<small>활성 시너지 없음</small>')+'</div>')}
+ setH('ht2',`<div class="ava${S.dzm?' dzon':''}" onclick="dzMode()"${picT(A.tamer)}>${PORT[A.tamer]?'':A.tamer.slice(0,1)}</div><div class="ui"><h3>테이머 &amp; 시너지</h3><div class="sy"><span class="dzh"><b>${A.tamer}</b>${dzTxt()}</span>${M?`<small>${M.join(' + ')} ${S.misDone?'✔ 문장 각성':S.mis1?'→ 2기: 각성':'→ 1기: 재료 · 2기: 각성'}</small>`:''}</div>`+SYO.slice(0,3).map(d=>`<div class="sy"><b>${d[0]}</b><small>${eff(d)}</small></div>`).join('')+(SYO.length>3?`<small>외 ${SYO.length-3}개 (시너지 버튼)</small>`:SYO.length?'':'<small>활성 시너지 없음</small>')+'</div>')}
 function openM(k){$('mdl').hidden=false;['dex','syn','set'].forEach(x=>$('m-'+x).hidden=x!==k);
  if(k==='set'){$('mres').innerHTML=resHtml();$('msnd').innerHTML=sndH()}if(k==='syn')synR();
  $('mdl').firstElementChild.style.width=k==='dex'?'min(1040px,calc(96*var(--vw1,1vw)))':'';if(k==='dex'){DXQ='';DXF=-1;DXP=0;DXO=new Set();{const r=zSel();if(r){DXQ=zU(r).n;DXO.add(DXQ)}}dexH() /* 스토리에서 고른 유닛도 진화표에서 바로 보여줌 */}}
