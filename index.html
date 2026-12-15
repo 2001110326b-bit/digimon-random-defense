@@ -471,6 +471,7 @@ html.lsub #lobby button.gcp{position:absolute;z-index:2;top:10px;right:10px;padd
 html.lsub #lobby button.gcb{display:flex;flex-direction:column;align-items:center;line-height:1.3;padding:8px 18px;font-size:16px;background:linear-gradient(#ffd54a,#f2a413);color:#4a2a00;border:2px solid #fff3b0;text-shadow:none;box-shadow:0 2px 0 #7a4a00}
 .gcb u{text-decoration:none;font-size:13px}html.lsub #lobby button.gcb.no{background:linear-gradient(#8a93a8,#5a6276);color:#e5e9f5;border-color:#aab;box-shadow:0 2px 0 #333}
 .gcy{position:absolute;z-index:2;left:14px;bottom:12px;max-width:42%;font-size:13px;font-weight:700;text-shadow:0 1px 3px #000}.gcy em{display:block;height:8px;margin:4px 0;border-radius:4px;background:#0009;overflow:hidden;border:1px solid #fff6}.gcy em b{display:block;height:100%;background:linear-gradient(90deg,#ffd54a,#ff9d2e)}.gcy small{font-size:11px;font-weight:400;opacity:.9}
+.bkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:8px}.bkc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border-radius:10px;border:2px solid var(--gc);background:#0006;font-size:12px;text-align:center}.bkc i{width:64px;height:70px;border-radius:8px;background-size:cover;background-position:center top}.bkc b{color:#ffd54a}.bkb{margin-left:10px;vertical-align:middle;background:linear-gradient(#ffd54a,#e2860d)!important;color:#3a1d00!important;font-weight:900}.bkb.no{filter:grayscale(1);opacity:.6}
 .gcm{position:fixed;inset:0;z-index:60;background:#000b;display:flex;align-items:center;justify-content:center;padding:12px}.gcmb{position:relative;width:100%;max-width:520px;max-height:88vh;overflow:auto;padding:14px 16px 14px;border-radius:16px;border:2px solid #35c4ff;background:linear-gradient(#0f2f7c,#081a4a);box-shadow:0 0 24px #000}
 html.lsub #lobby button.gcx{position:absolute;top:8px;right:8px;width:34px;height:34px;padding:0;border-radius:50%;font-size:16px}.gcmb h3{margin-top:4px!important;margin-right:40px}
 .gct{width:100%;border-collapse:collapse;margin:6px 0;font-size:14px}.gct th,.gct td{padding:6px 8px;border-bottom:1px solid #35c4ff44;text-align:center}.gct th{color:#9fdcff;font-size:12px}
@@ -1315,7 +1316,7 @@ for(const f of (S.sv||GH?[]:S.fx)){ctx.strokeStyle=f.c;ctx.lineWidth=2;if(f.aoe)
   if(!S.sv&&!GH)evoDraw();
   if(D){const[x,y]=slotXY(DT<0?D.i:DT);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ring(x,y,st(D.u).rng);strokeS(); /* 끌고 있는 유닛: 커서를 따라 걷기 */
     ctx.save();ctx.setTransform(STK,0,0,STK,D.px,D.py);unitArt(D.u,'walking',performance.now()/1000,.21,D.fl);mpBar(D.u);ctx.restore()}
-  mwUpd();$('msg').textContent=S.msg;$('gov').hidden=!S.over;if(S.lack&&S.lack.sel!==S.sel)S.lack=null;zChk();$('evo').hidden=!((S.ask||S.lack||S.zq||S.zl)?(S.dzk='',1):dzEvo());hudUpd();
+  mwUpd();$('msg').textContent=S.msg;$('gov').hidden=!S.over;if(S.lack&&S.lack.sel!==S.sel)S.lack=null;if(S.slq&&(S.slq.sel!==S.sel||S.ask||S.zq))S.slq=null;zChk();$('evo').hidden=!((S.slq||S.ask||S.lack||S.zq||S.zl)?(S.dzk='',1):dzEvo());hudUpd();
 }
 /* ===== 스토리존: 마왕 4체를 1단계부터 차례로 파괴 (자리 1P~4P 마다 유닛 3마리 파견, 게임이 끝나기 전에 전부 파괴) ===== */
 /* 파견: 유닛을 끌어서 우측 1P~4P 육각형에 놓기 → 스토리 화면(맵 중앙에 마왕 1체, 네 모서리에 1P~4P 자리 3칸씩)에서 전투 */
@@ -2003,7 +2004,8 @@ cv.addEventListener('click',e=>{
   }else if(S.sel>=0){S.slots[i]=S.slots[S.sel];S.slots[S.sel]=null;S.sel=-1}
 });
 $('bs').onclick=summon;
-$('bsell').onclick=()=>{if(S.sel>=0){const u=S.slots[S.sel];if(u.g>=3){S.msg='궁극체 이상은 팔 수 없어요.';return} /* 궁극체·초궁극체 팔기 불가 */S.gold+=100*(u.g+1);if(cOf(u)>1)u.c=cOf(u)-1;else{S.slots[S.sel]=null;S.sel=-1}}};
+function sellDo(){S.slq=null;if(S.sel<0)return;const u=S.slots[S.sel];if(!u||u.g>=3)return;S.gold+=100*(u.g+1);if(cOf(u)>1)u.c=cOf(u)-1;else{S.slots[S.sel]=null;S.sel=-1}}
+$('bsell').onclick=()=>{if(S.sel>=0){const u=S.slots[S.sel];if(u.g>=3){S.msg='궁극체 이상은 팔 수 없어요.';return} /* 궁극체·초궁극체 팔기 불가 */if(u.g===2){S.ask=null;S.zq=null;S.slq={sel:S.sel};$('evo').innerHTML=`판매할까요? <b>${u.n}</b> → +${100*(u.g+1)} D <button class="sm" onclick="sellDo()">예</button> <button class="sm" onclick="S.slq=null">아니오</button>`;return} /* 완전체는 판매 확인 */S.gold+=100*(u.g+1);if(cOf(u)>1)u.c=cOf(u)-1;else{S.slots[S.sel]=null;S.sel=-1}}};
 $('blob').onclick=()=>{mpOut();showLobby()};
 
 /* ===== 로비 ===== */
@@ -2817,6 +2819,12 @@ function eggH(){
  ${msg}<div class="row"><button class="sm" onclick="SHT=1;showLobby('shop')">🛒 상점</button></div>${eggInfo()}`}
 setInterval(()=>{const b=$('eggb');if(b&&PANEL==='egg'&&!lob.hidden){egCheck();b.innerHTML=eggH()}},30000);
 function up(n,g){const e=A.enh[n]||0;if(e>=COST[g].length)return;const c=COST[g][e],own=A.es[n]||0,lg=A.ess[g]||0;if(own+lg<c){LM=n+'의 정수가 부족합니다 (필요 '+c+')';return renderLobby()}const u=Math.min(own,c);A.es[n]=own-u;A.ess[g]=lg-(c-u);A.enh[n]=e+1;LM=n+' '+(e+1)+'강!';msAdd('enh',1,1);save();renderLobby()}
+/* 일괄 강화: 정수가 쌓인 디지몬을 각자 정수로 갈 수 있는 데까지 강화 */
+let BKQ=0;
+function bkPlan(){const L=[];Object.keys(A.es||{}).forEach(n=>{const g=GOF[n];if(g==null||!ENHMAX[g])return;let e=A.enh[n]||0,k=A.es[n]||0;const e0=e;while(e<ENHMAX[g]&&k>=COST[g][e]){k-=COST[g][e];e++}if(e>e0)L.push({n,g,e0,e,k})});return L.sort((a,b)=>b.g-a.g||a.n.localeCompare(b.n,'ko'))}
+function bkAsk(){if(!bkPlan().length){LM='일괄 강화할 수 있는 디지몬이 없어요.';return renderLobby()}BKQ=1;renderLobby()}
+function bkDo(){const L=bkPlan();let t=0;L.forEach(p=>{A.es[p.n]=p.k;A.enh[p.n]=p.e;t+=p.e-p.e0});BKQ=0;if(t){msAdd('enh',t,1);LM=L.length+'마리 일괄 강화 완료! (총 +'+t+'강)';try{sfx('win')}catch(e){}}save();renderLobby()}
+function bkH(){if(!BKQ)return '';const L=bkPlan();return `<div class="gcm" onclick="if(event.target===this){BKQ=0;renderLobby()}"><div class="gcmb"><button class="gcx" aria-label="닫기" onclick="BKQ=0;renderLobby()">✕</button><h3>⚡ 일괄 강화하시겠습니까?</h3><p class="small">${L.length}마리 · 각 디지몬의 정수로 갈 수 있는 데까지 강화해요.</p><div class="bkl">${L.map(p=>`<div class="bkc" style="--gc:${COL[p.g]}"><i${pic(p.n)}></i><span>${p.n}</span><b>+${p.e0} → +${p.e}</b></div>`).join('')}</div><div class="row" style="margin-top:12px;justify-content:center"><button class="p" onclick="bkDo()">예</button><button onclick="BKQ=0;renderLobby()">아니오</button></div></div></div>`}
 /* ===== 로비 디지몬 도감 ===== */
 const DVTN=[...GR],DVR={};V6.forEach(r=>DVR[r[1]]=r);
 let DVS='',DVM='walking',DVSC=0,DVRAF=0;
@@ -2843,7 +2851,7 @@ ${p&&p.some(x=>E.PRE[x])?`<h3>전체 조합 트리</h3><div class="dvtr">${p.map
 <h3>이 디지몬이 재료인 조합 (${nx.length})</h3>${nx.map(x=>`<div class="row"><b>+</b>${dvChip(x.p)}${x.q?'<b>+</b>'+dvChip(x.q):''}<b>→</b>${dvChip(x.n)}</div>`).join('')||'<p class="small">없음</p>'}
 ${sy.length?`<h3>시너지 (${sy.length})</h3>`+sy.map(d=>`<div class="it"><b>${d[0]}</b><div class="row">${d[1].map(dvChip).join('')}</div><span class="small">${effK(d)}</span></div>`).join(''):''}`}
 function dvH(){const gg=DGF,ok=n=>{const e=A.enh[n]||0;return e<ENHMAX[gg]&&(A.es[n]||0)+(A.ess[gg]||0)>=COST[gg][e]?0:1},list=[...(TIER[DGF]||[])].sort((a,b)=>ok(a)-ok(b)||a.localeCompare(b,'ko'));if(!list.includes(DVS))DVS=list[0]||'';
- return `<h2>📖 디지몬 도감</h2><div class="dvw"><div class="dvl"><div class="dvt">${DVTN.map((t,i)=>`<button class="sm${DGF===i?' on':''}" style="border-left:7px solid ${COL[i]}" onclick="dvTab(${i})">${t} <small>${(TIER[i]||[]).length}</small></button>`).join('')}</div><div class="dvls" id="dvls">${list.map(n=>`<button class="dvi${n===DVS?' on':''}" data-n="${n}" onclick="dvPick('${n}')"><i${pic(n)}></i><span>${n}${A.enh[n]?' <b>+'+A.enh[n]+'</b>':''}</span></button>`).join('')||'<p class="small">준비 중</p>'}</div></div><div class="dvd" id="dvd">${dvDet()}</div></div>`}
+ const bn=bkPlan().length;return `<h2>📖 디지몬 도감 <button class="sm bkb${bn?'':' no'}" onclick="bkAsk()">⚡ 일괄 강화${bn?' ('+bn+')':''}</button></h2>${bkH()}<div class="dvw"><div class="dvl"><div class="dvt">${DVTN.map((t,i)=>`<button class="sm${DGF===i?' on':''}" style="border-left:7px solid ${COL[i]}" onclick="dvTab(${i})">${t} <small>${(TIER[i]||[]).length}</small></button>`).join('')}</div><div class="dvls" id="dvls">${list.map(n=>`<button class="dvi${n===DVS?' on':''}" data-n="${n}" onclick="dvPick('${n}')"><i${pic(n)}></i><span>${n}${A.enh[n]?' <b>+'+A.enh[n]+'</b>':''}</span></button>`).join('')||'<p class="small">준비 중</p>'}</div></div><div class="dvd" id="dvd">${dvDet()}</div></div>`}
 function dvSee(){const L=$('dvls'),b=L&&L.querySelector('.on');if(b&&(b.offsetTop<L.scrollTop||b.offsetTop+b.offsetHeight>L.scrollTop+L.clientHeight))L.scrollTop=b.offsetTop-L.clientHeight/3}
 function dvTab(i){DGF=i;DVS='';DVSC=0;LM='';renderLobby()}
 function dvPick(n){DVS=n;LM='';$('dvls').querySelectorAll('.dvi').forEach(b=>b.classList.toggle('on',b.dataset.n===n));$('dvd').innerHTML=dvDet();if(!ROT&&innerWidth<=460)$('dvd').scrollIntoView()}
