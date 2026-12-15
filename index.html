@@ -965,8 +965,9 @@ const MISMAP={};MIS.forEach(([t,k,a,b])=>MISMAP[t]=[a,b]);
 let SYN={at:0,sp:0,mg:0,bk:0,ig:0,ms:0},synSig='';
 let SN=new Set(),SYH=new Set(),SYO=[],DXG=3;
 function synCalc(){
- const have=new Set(S.slots.filter(Boolean).map(u=>u.n).concat(S.z?S.z.L.flatMap(l=>l.u).filter(Boolean).map(u=>u.n):[])),T={at:0,sp:0,mg:0,bk:0,ig:0,ms:0},on=[];SN=new Set();
+ const have=new Set(S.slots.filter(Boolean).map(u=>u.n).concat(S.z?S.z.L.flatMap(l=>l.u).filter(Boolean).map(u=>u.n):[]));[...have].forEach(n=>(TRI[n]||[]).forEach(x=>have.add(x))); /* 초궁극체가 있으면 재료 궁극체 3마리도 있는 걸로 쳐서 시너지 유지 */const T={at:0,sp:0,mg:0,bk:0,ig:0,ms:0},on=[];SN=new Set();
  for(const d of SYN_DATA){const[n,mem,at,sp,mg,bk,ig,ms]=d;if(mem.every(x=>have.has(x))){on.push(d);mem.forEach(x=>SN.add(x));T.at+=at;T.sp+=sp;T.mg+=mg;T.bk+=bk;T.ig+=ig;T.ms+=ms}}
+ for(const n in TRI)if(have.has(n)&&TRI[n].some(x=>SN.has(x)))SN.add(n); /* 재료로 시너지에 들어간 초궁극체도 노란 테두리 */
  SYN=T;SYH=have;SYO=on}
 const eff=d=>[['공증',d[2],1],['공속',d[3],1],['마나젠',d[4],1],['방깎',-d[5]],['이감',d[6],1],['마뎀',d[7],1]].filter(x=>x[1]).map(([l,v,p])=>l+' '+(v>0?'+':'')+(p?Math.round(v*100)+'%':v)).join(' / ');
 const setH=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}};
