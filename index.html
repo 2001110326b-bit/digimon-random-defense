@@ -987,7 +987,7 @@ function hudUpd(){
  setH('ht2',`<div class="ava${S.dzm?' dzon':''}" onclick="dzMode()" style="cursor:pointer"${picT(A.tamer)}>${PORT[A.tamer]?'':A.tamer.slice(0,1)}</div><div class="ui"><h3>테이머 &amp; 시너지</h3><div class="sy"><span class="dzh"><b>${A.tamer}</b>${dzTxt()}</span>${M?`<small>${M.join(' + ')} ${S.misDone?'✔ 문장 각성':S.mis1?'→ 2기: 각성':'→ 1기: 재료 · 2기: 각성'}</small>`:''}</div>`+SYO.slice(0,3).map(d=>`<div class="sy"><b>${d[0]}</b><small>${eff(d)}</small></div>`).join('')+(SYO.length>3?`<small>외 ${SYO.length-3}개 (시너지 버튼)</small>`:SYO.length?'':'<small>활성 시너지 없음</small>')+'</div>')}
 function openM(k){$('mdl').hidden=false;['dex','syn','set'].forEach(x=>$('m-'+x).hidden=x!==k);
  if(k==='set'){$('mres').innerHTML=resHtml();$('msnd').innerHTML=sndH()}if(k==='syn')synR();
- $('mdl').firstElementChild.style.width=k==='dex'?'min(1040px,calc(96*var(--vw1,1vw)))':'';if(k==='dex'){DXQ='';DXF=-1;DXP=0;DXO=new Set();if(S.sel>=0&&S.slots[S.sel]){DXQ=S.slots[S.sel].n;DXO.add(DXQ)}dexH()}}
+ $('mdl').firstElementChild.style.width=k==='dex'?'min(1040px,calc(96*var(--vw1,1vw)))':'';if(k==='dex'){DXQ='';DXF=-1;DXP=0;DXO=new Set();{const r=zSel();if(r){DXQ=zU(r).n;DXO.add(DXQ)}}dexH() /* 스토리에서 고른 유닛도 진화표에서 바로 보여줌 */}}
 let DXN='',EV=null,DXS='';const AN3={Va:'백신(Va)',Vi:'바이러스(Vi)',Da:'데이터(Da)',Fr:'프리(Fr)'};
 function evo(){if(EV)return EV;const PRE={},NXT={};V6.forEach(r=>{if(r[13].includes('+')){const P=r[13].replace(/\(.*?\)/g,'').split('+').map(s=>s.trim());
  if(P.length>2){PRE[r[1]]=P;P.forEach(x=>{const o=P.filter(y=>y!==x);(NXT[x]=NXT[x]||[]).push({n:r[1],p:o[0],q:o[1]})})} /* 3재료: p·q = 나머지 두 재료 */
