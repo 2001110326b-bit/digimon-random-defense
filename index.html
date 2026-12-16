@@ -462,7 +462,8 @@ html.lsub .small{color:#b9d4ff;opacity:1}
 html.lsub .it,html.lsub .dvs div{background:rgba(8,26,76,.78);border:1px solid #35c4ff55;color:#fff;border-radius:10px}
 html.lsub .dvs small{color:#8fe3ff;opacity:1}
 html.lsub input,html.lsub select{background:#0a2260;color:#fff;border:1px solid #35c4ff88}
-.gch{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-top:6px}.gcl{display:flex;flex-direction:column;gap:10px;flex:0 0 210px}.gcw{flex:1 1 380px;min-width:0}
+.gch{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
+.gcl>.shc{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:8px;padding:10px 8px 8px}.gcl>.shc i{width:44px;height:44px;font-size:26px}.gcl>.shc small{flex-basis:100%}.gcl>.shc u{flex-basis:auto;margin-top:2px}.gcl{display:flex;flex-direction:column;gap:10px;flex:0 0 210px}.gcw{flex:1 1 380px;min-width:0}
 .gcr{position:relative;aspect-ratio:16/9;max-height:72vh;width:100%;overflow:hidden;border-radius:16px;border:2px solid #35c4ff;box-shadow:0 0 14px #35c4ff66;background:#07163a}
 .gcr>i{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(14px) brightness(.7)}.gcr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .gcr::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,#000d);pointer-events:none}
@@ -2869,22 +2870,30 @@ function dvAfter(){const L=$('dvls');L.scrollTop=DVSC;L.onscroll=()=>DVSC=L.scro
 /* ===== 상점 뽑기 화면: 왼쪽에서 뽑기를 고르면 오른쪽에 큰 그림 · 우상단 확률 · 우하단 뽑기 ===== */
 let GCH=0,GCP=0; /* GCH: 고른 뽑기 (0 디지몬 · 1 테이머) · GCP: 확률 창 */
 const GCI=[{t:'디지몬 뽑기',ic:'💠',ds:'무작위 디지몬의 정수',img:'bg/gacha_digimon.webp',k:'ess',one:600,n:10,many:5000},
- {t:'테이머 뽑기',ic:'🧬',ds:'어드벤처 테이머의 정수',img:'bg/gacha_tamer.webp',k:'ts',one:1200,n:5,many:5000}];
+ {t:'테이머 뽑기',ic:'🧬',ds:'어드벤처 테이머의 정수',img:'bg/gacha_tamer.webp',k:'ts',one:1200,n:5,many:5000},
+ {t:'궁극 정수 뽑기',ic:'👑',ds:'궁극체 이상 디지몬의 정수',img:'bg/gacha_digimon.webp',k:'ups',dia:2000,n:10}]; /* 궁극 정수 뽑기: 💎2,000에 10회 · 궁극체 80% · 초궁극체 20% · 100회마다 초궁극체 정수 5개 확정 */
+function buyUps(){if((A.cash|0)<2000){LM='캐쉬가 부족합니다. (필요 💎2,000 · 보유 💎'+(A.cash|0).toLocaleString()+')';return renderLobby()}
+ A.cash-=2000;const got={};ESSARR=[];TSARR=null;const add=n=>{A.es[n]=(A.es[n]||0)+1;got[n]=(got[n]||0)+1;ESSARR.push(n)};let bn=0;
+ for(let i=0;i<10;i++){add(essPick(Math.random()<.8?3:4));if((A.up=(A.up|0)+1)>=100){A.up=0;bn=1;for(let j=0;j<5;j++)add(essPick(4))}}
+ ESSLAST=got;GCPOP=Date.now();LM=bn?'궁극 정수 10개 + 확정 초궁극체 정수 5개 획득!':'궁극 정수 10개 획득!';try{sfx('win')}catch(e){}save();renderLobby()}
 const gcClose=()=>{GCP=0;ESSLAST=null;TSLAST=null;ESSARR=null;TSARR=null;renderLobby()};
 function gcProbH(){let h;
- if(!GCH){const G=[['성장기',50],['성숙기',35],['완전체',10],['궁극체',4.5],['초궁극체',.5]];
+ if(GCH===2){const G=[['궁극체',80,3],['초궁극체',20,4]];
+  h=`<h3>궁극 정수 뽑기 확률</h3><table class="gct"><tr><th>등급</th><th>확률</th><th>종류</th><th>종류당</th></tr>${G.map(([n,pc,g])=>{const c=essPool(g).length;return `<tr><td>${n}</td><td>${pc}%</td><td>${c}종</td><td>${+(pc/c).toFixed(2)}%</td></tr>`}).join('')}</table>
+  <p class="small">💎2,000에 10회 뽑아요. 등급이 정해지면 그 등급의 디지몬 1종이 무작위로 나와요.</p><p class="small">확정: 뽑은 횟수가 100회가 될 때마다 <b>초궁극체 정수 5개</b>를 추가로 받아요. (지금 ${A.up|0}/100)</p>`}
+ else if(!GCH){const G=[['성장기',50],['성숙기',35],['완전체',10],['궁극체',4.5],['초궁극체',.5]];
   h=`<h3>디지몬 뽑기 확률</h3><table class="gct"><tr><th>등급</th><th>확률</th><th>종류</th><th>종류당</th></tr>${G.map(([n,pc],g)=>{const c=essPool(g).length;return `<tr><td>${n}</td><td>${pc}%</td><td>${c}종</td><td>${+(pc/c).toFixed(2)}%</td></tr>`}).join('')}</table>
   <p class="small">등급이 정해지면 그 등급의 디지몬 1종이 무작위로 나와요.</p><p class="small">천장: 뽑은 횟수가 100회가 될 때마다 <b>천장 뽑기권</b> 1장을 받아요. 뽑기권은 궁극체 70% · 초궁극체 30%로 1번 뽑아요. (지금 ${A.ep||0}/100)</p>`}
  else{const L=MIS.map(m=>m[0]).filter(t=>tEnh(t)<5),pc=L.length?+(100/L.length).toFixed(2):0;
   h=`<h3>테이머 뽑기 확률</h3><table class="gct"><tr><th>테이머</th><th>확률</th></tr>${L.map(t=>`<tr><td>${t}</td><td>${pc}%</td></tr>`).join('')}</table><p class="small">5강을 달성한 테이머는 나오지 않고, 나머지 테이머끼리 같은 확률이에요.</p>`}
  return `<div class="gcm" onclick="if(event.target===this)gcClose()"><div class="gcmb"><button class="gcx" aria-label="닫기" onclick="gcClose()">✕</button>${h}</div></div>`}
 function gachaH(){const g=GCI[GCH],ep=A.ep||0,btn=(k,lab,P)=>`<button class="gcb${A.coin<P?' no':''}" onclick="buy('${k}')">${lab}<u>💰 ${P.toLocaleString()}</u></button>`,
-  res=GCH?(TSARR?gcRes(TSARR,1):tsNew()):(ESSARR?gcRes(ESSARR,0):essNew());
- return `<div class="gch"><div class="gcl">${GCI.map((x,i)=>`<button class="shc${GCH===i?' on':''}" onclick="GCH=${i};renderLobby()"><i>${x.ic}</i><b>${x.t}</b><small>${x.ds}</small><u>1회 💰 ${x.one.toLocaleString()}</u></button>`).join('')}</div>
+  res=GCH===1?(TSARR?gcRes(TSARR,1):tsNew()):(ESSARR?gcRes(ESSARR,0):essNew());
+ return `<div class="gch"><div class="gcl">${GCI.map((x,i)=>`<button class="shc${GCH===i?' on':''}" onclick="GCH=${i};renderLobby()"><i>${x.ic}</i><b>${x.t}</b><small>${x.ds}</small><u>${x.dia?'10회 💎 '+x.dia.toLocaleString():'1회 💰 '+x.one.toLocaleString()}</u></button>`).join('')}</div>
  <div class="gcw"><div class="gcr"><i style="background-image:url(${g.img})"></i><img src="${g.img}" alt="${g.t}"><button class="gcp" onclick="GCP=1;renderLobby()">확률</button>
- ${GCH?'':`<div class="gcy"><span>천장 ${ep}/100</span><em><b style="width:${ep}%"></b></em><small>100회마다 천장 뽑기권 (궁극체 70% · 초궁극체 30%)</small>${A.ept>0?`<button class="gtk" onclick="essTicket()">🎟️ 천장 뽑기권 쓰기 (${A.ept}장)</button>`:''}</div>`}
- <div class="gcn">${btn(g.k+'1','1회 뽑기',g.one)}${btn(g.k,g.n+'회 뽑기',g.many)}</div></div>
- <p class="small">${GCH?'테이머 정수는 로비의 테이머 선택 창에서 강화할 때 써요. N강으로 올리려면 그 테이머의 정수 5×N개가 필요해요. (1강 5개 · 2강 10개 · 3강 15개 · 4강 20개 · 5강 25개)':'정수는 디지몬 도감의 "로비 강화"에서 해당 디지몬을 강화할 때 써요.'}</p></div></div>`
+ ${GCH===2?`<div class="gcy"><span>확정 ${A.up|0}/100</span><em><b style="width:${A.up|0}%"></b></em><small>궁극체 80% · 초궁극체 20% · 100회마다 초궁극체 정수 5개 확정</small></div>`:GCH?'':`<div class="gcy"><span>천장 ${ep}/100</span><em><b style="width:${ep}%"></b></em><small>100회마다 천장 뽑기권 (궁극체 70% · 초궁극체 30%)</small>${A.ept>0?`<button class="gtk" onclick="essTicket()">🎟️ 천장 뽑기권 쓰기 (${A.ept}장)</button>`:''}</div>`}
+ <div class="gcn">${g.dia?`<button class="gcb${(A.cash|0)<g.dia?' no':''}" onclick="buyUps()">10회 뽑기<u>💎 ${g.dia.toLocaleString()}</u></button>`:btn(g.k+'1','1회 뽑기',g.one)+btn(g.k,g.n+'회 뽑기',g.many)}</div></div>
+ <p class="small">${GCH===1?'테이머 정수는 로비의 테이머 선택 창에서 강화할 때 써요. N강으로 올리려면 그 테이머의 정수 5×N개가 필요해요. (1강 5개 · 2강 10개 · 3강 15개 · 4강 20개 · 5강 25개)':'정수는 디지몬 도감의 "로비 강화"에서 해당 디지몬을 강화할 때 써요.'}</p></div></div>`
  +(GCP?gcProbH():res?`<div class="gcm" onclick="if(event.target===this)gcClose()"><div class="gcmb"><button class="gcx" aria-label="닫기" onclick="gcClose()">✕</button>${res}<div class="row" style="margin-top:12px"><button onclick="gcClose()">확인</button></div></div></div>`:'')}
 const PANELS={
  start:()=>`<h2>게임 시작</h2><div class="row"><button class="on">솔로</button><button disabled>2인(준비중)</button><button disabled>4인(준비중)</button></div><div class="row"><button class="${CFG.hard?'':'on'}" onclick="CFG.hard=0;renderLobby()">노말</button><button class="${CFG.hard?'on':''}" onclick="CFG.hard=1;renderLobby()">하드</button><button disabled>랭크(하드 고정·준비중)</button></div><div class="row">테이머 <select onchange="A.tamer=this.value;save()">${tamerList().map(t=>`<option ${t==A.tamer?'selected':''}>${t}</option>`).join('')}</select> 맵 ${A.maps[0]}</div><div class="row"><button onclick="pickTamer()">▶ 게임 시작</button></div><p class="small">로비 강화는 게임 안에서 그 디지몬의 공격력에 강화 1강당 성장기·성숙기 +2% · 완전체 +3% · 궁극체 +6% · 초궁극체 +8%로 적용됩니다. 어드벤처 테이머 8인의 미션·시너지는 게임 안에서 적용됩니다.</p>`,
