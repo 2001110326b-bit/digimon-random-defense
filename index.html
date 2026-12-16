@@ -404,6 +404,8 @@ html.touch #stg .top .ro{min-width:120px;height:68px;font-size:48px}html.touch #
 #pop .mpw .rl{text-align:left;font-size:12px;color:#b9d4ff;line-height:1.55;margin:8px 0 2px}#pop .mpw .fri{text-align:left}
 #stg .pt.multi .pr button{cursor:pointer}#stg .pt.multi .pr.vw{filter:drop-shadow(0 0 18px #ffe066) brightness(1.12)}#stg .pr.vw button::after{content:"👁";position:absolute;right:16px;top:8px;font-size:26px;line-height:1}
 #stg .pr button small.mcn{max-width:none;font-size:30px;line-height:1.1;font-weight:900}
+.pt.multi .pr .pnk{display:block;max-width:104px;margin:0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:20px;line-height:1.15}.pt.multi .pr .ptt{position:absolute;left:50%;top:-30px;transform:translateX(-50%);z-index:3;padding:0 12px;border-radius:14px;background:#14083cdd;border:2px solid #ffd54a;color:#ffe066;font-style:normal;font-size:20px;font-weight:800;line-height:26px;white-space:nowrap;pointer-events:none}
+.ttl{margin-top:8px}.pft2{margin:2px 0;color:#ffe066;font-weight:800}.ttg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:5px;max-height:150px;overflow:auto}.ttg button{margin:0;padding:5px 6px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-size:13px;line-height:1.2}.ttg button small{font-size:10.5px;opacity:.8;font-weight:400}.ttg button.on{outline:2px solid #ffd54a;background:linear-gradient(#ffd54a,#e2860d);color:#3a1d00}.ttg button.lk{filter:grayscale(1);opacity:.55}
 #stg #spb{position:absolute;left:50%;top:640px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:18px;padding:8px 12px 8px 24px;font-size:28px;font-weight:800;color:#fff;background:#14083cf2;border:4px solid #ffe066;border-radius:34px;box-shadow:0 6px 20px #000a;white-space:nowrap}#stg #spb[hidden]{display:none}#stg #spb b{color:#ffe066}#stg #spb button{font-size:26px;font-weight:900;padding:6px 24px;border-radius:22px;border:3px solid #fff;background:linear-gradient(#ffb02e,#e0701a);color:#2a1200;cursor:pointer}
 #stg .pt.multi .pr button{font-size:34px}#stg .pr button small{display:block;max-width:116px;margin:0 auto;font-size:19px;font-weight:800;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #stg .pt.multi .pr .szn{right:auto;left:50%;bottom:-27px;transform:translateX(-50%);padding:0 12px;font-size:24px;line-height:30px;white-space:nowrap}#stg .pr.me{filter:drop-shadow(0 0 16px #fff)}#stg .pr.out{filter:grayscale(1) brightness(.55)}#stg .pr.clr{filter:drop-shadow(0 0 16px #ffe066)}
@@ -2470,7 +2472,7 @@ function mpSnap(snap){
  if(PANEL==='mp'&&!MP.go)mpRe()}
 function mpGo(d){clearInterval(MP.tm);clearInterval(MP.tk);
  const L=mpList(d),me=L.findIndex(x=>x.id===MP.uid);if(me<0)return;
- MP.hard0=CFG.hard;CFG.hard=d.hard?1:0;CFG.rank=MP.q&&/^Q\dR/.test(MP.code)?1:0;ME=me;PHP=MPHP[L.length]||3.8;SZON.fill(0);L.forEach((x,i)=>{SZON[i]=1});
+ MP.tt={};mpTtl(L);MP.hard0=CFG.hard;CFG.hard=d.hard?1:0;CFG.rank=MP.q&&/^Q\dR/.test(MP.code)?1:0;ME=me;PHP=MPHP[L.length]||3.8;SZON.fill(0);L.forEach((x,i)=>{SZON[i]=1});
  if(!lob.hidden){PANEL='';renderLobby()}mpCount(3)}
 function mpCount(n){
  let e=$('mpcd');if(!e){e=document.createElement('div');e.id='mpcd';document.body.appendChild(e)}
@@ -2523,12 +2525,14 @@ function mpApply(){
   ln.dm=dm;rd+=dm;if((s.dn|0)>mx)mx=s.dn|0});
  if(!Z.dk&&Z.done<SZ.length){if(rd>(Z.rd||0)){Z.b.hp-=rd-(Z.rd||0);Z.rd=rd}if(mx>Z.done){Z.b.hp=0;Z.en=1}}else if(Z.dk&&mx>Z.done&&Z.nt>.4)Z.nt=.4; /* 다른 사람의 피해를 마왕 체력에서 빼고, 이미 잡혔다는 소식이면 바로 처치 */
  szBadge();mpHud();const e=$('mpr');if(e&&S.over)e.innerHTML=mpRank()}
+function mpTtl(L){pfUpd({tt:myTtl()});const F=CL.F;if(!F)return;L.forEach(x=>{if(x.id===MP.uid)return;try{F.fs.getDoc(F.fs.doc(F.db,'profiles',x.id)).then(q=>{const v=q.exists()&&q.data().tt;if(v&&MP.tt){MP.tt[x.id]=String(v).slice(0,12);if(S&&S.mp)mpHud()}}).catch(()=>{})}catch(e){}})} /* 다른 사람 칭호는 그 사람 공개 프로필의 tt */
 function mpHud(){
   const d=MP.d;if(!d||!S.mp)return;const L=mpList(d),now=performance.now();
   document.querySelectorAll('#stg .pt .pr').forEach((e,i)=>{const x=L.find(y=>y.i===i),b=e.querySelector('button');if(!b)return;
    if(!x){e.style.display='none';return}e.style.display='';
    const s=x.s||{},me=x.id===MP.uid,k=MP.seen[x.id],off=!s.fin&&!me&&k&&now-k.at>30000;
-   const mc=me?S.mon.length:(s.mc|0),h=`${i+1}P${x.id===d.host?' ♛':''}<small class="mcn">${s.fin?(s.win?'클리어':'탈락'):off?'끊김':mc+'/'+MWN}</small>`; /* 닉네임 없이 번호 + 그 라인의 몬스터 수만 */
+   const mc=me?S.mon.length:(s.mc|0),h=`<b class="pnk">${clE(String(x.n||(i+1)+'P'))}${x.id===d.host?' ♛':''}</b><small class="mcn">${s.fin?(s.win?'클리어':'탈락'):off?'끊김':mc+'/'+MWN}</small>`; /* 닉네임 + 그 라인의 몬스터 수 */
+   let tg=e.querySelector('.ptt');if(!tg){tg=document.createElement('em');tg.className='ptt';e.appendChild(tg)}const tt=me?myTtl():(MP.tt&&MP.tt[x.id])||'';if(tg.textContent!==tt)tg.textContent=tt;tg.hidden=!tt; /* 칭호: 육각형 위 */
    if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}
    e.classList.toggle('me',me);e.classList.toggle('vw',S.spv===i);e.classList.toggle('out',(!!s.fin&&!s.win)||!!off);e.classList.toggle('clr',!!(s.fin&&s.win))});spvUi()}
 /* ===== 다른 사람 라인 구경 (멀티): 1P~4P 육각형을 누르면 그 사람의 칸·몬스터를 보기만 해요 (몇 초마다 받는 정보 + 그 사이는 몬스터를 걸어가게 예측) ===== */
@@ -2715,16 +2719,27 @@ const tamerList=()=>[...new Set([...A.tamers,...(OWNER_UNLOCK?MIS.map(m=>m[0]):[
 /* ===== 프로필 창: 로비 위에 뜸. 대표 디지몬(프로필 사진·로비 가운데)은 지금은 성장기만 ===== */
 let PFG=-1; /* 창에서 보고 있는 등급 */
 function repOk(n){return GOF[n]===0} /* 지금은 성장기만 대표로 (예전 규칙: 성숙기부터 +3강 이상) */
+/* ===== 칭호: 조건을 한 번 채우면 계속 가짐 (A.ttlu) · 고른 칭호 A.ttl · 멀티에서 닉네임과 같이 보여요 ===== */
+const LTK={szk:1,mvp:1,ult:1}; /* 평생 기록: 마왕 격파 · 마왕 MVP · 초궁극체 */
+const ltN=k=>(A.lt&&A.lt[k])|0,clrN=h=>(A.clr[h]|0)+((A.mclr||[0,0])[h]|0);
+const TTL=[['t0','새싹 테이머','기본 칭호',()=>1],['t1','모험의 시작','게임 10판 하기',()=>A.games>=10],['t2','선택받은 아이','노말 클리어 (솔로·멀티)',()=>clrN(0)>=1],
+ ['t3','하드 정복자','하드 클리어',()=>clrN(1)>=1],['t4','하드 마스터','하드 클리어 10번',()=>clrN(1)>=10],['t5','협동의 달인','멀티 클리어 5번',()=>((A.mclr||[0,0])[0]+(A.mclr||[0,0])[1])>=5],
+ ['t6','마왕 사냥꾼','스토리 마왕 50체 격파',()=>ltN('szk')>=50],['t7','최다 피해의 주인공','스토리 마왕 MVP 30번',()=>ltN('mvp')>=30],['t8','진화의 대가','초궁극체 10번 만들기',()=>ltN('ult')>=10],
+ ['t9','디지타마 보모','디지타마 3번 부화',()=>(A.hc|0)>=3],['t10','랭커','랭크 모드 해금',()=>!!A.rku],['t11','시즌 챔피언','한 시즌 랭크 3,000점',()=>!!(A.rk&&A.rk.pt>=3000)]];
+function ttlChk(){A.ttlu=A.ttlu||{};let n=0;TTL.forEach(([id,,,f])=>{if(!A.ttlu[id]&&f()){A.ttlu[id]=Date.now();n++}});return n}
+const ttlName=id=>{const t=TTL.find(x=>x[0]===id);return t?t[1]:''},myTtl=()=>ttlName(A.ttl&&A.ttlu&&A.ttlu[A.ttl]?A.ttl:'t0');
+function ttlPick(id){if(!(A.ttlu&&A.ttlu[id]))return;A.ttl=id;save();pfUpd({tt:ttlName(id)});LM='칭호를 「'+ttlName(id)+'」(으)로 바꿨어요.';pfRe()}
+function ttlH(){ttlChk();const cur=A.ttl&&A.ttlu[A.ttl]?A.ttl:'t0';return `<div class="ttl"><b>🎖️ 칭호</b><div class="ttg">${TTL.map(([id,nm,ds])=>{const own=!!A.ttlu[id];return `<button class="${id===cur?'on':''}${own?'':' lk'}" ${own?`onclick="ttlPick('${id}')"`:'disabled'} title="${ds}"><span>${nm}</span><small>${own?(id===cur?'사용 중':'획득'):'🔒 '+ds}</small></button>`}).join('')}</div></div>`}
 function pfH(){PFG=0;
  const list=TIER[PFG].filter(n=>n!=='레어몬').sort((a,b)=>repOk(b)-repOk(a));
  return `<div id="pfw"><div class="pfb"><h2>프로필</h2><button class="tx" aria-label="닫기" onclick="PFG=-1;showLobby()">✕</button>
  <div class="pfl"><i class="pfi"${pic(A.rep)}></i><b>${A.rep} <small>+${A.enh[A.rep]||0}강</small></b>
-  ${nkH()}
+  <p class="pft2">🎖️ ${myTtl()}</p>${nkH()}
   <p class="small">${A.code&&A.nset?'내 코드 <b>'+clE(A.nick)+' #'+A.code+'</b>':(CL.u?'':'로그인하고 ')+'닉네임을 정하면 닉네임 뒤에 붙는 코드가 생겨요'}</p>
   <p>🎮 솔로 클리어<br>노말 <b>${A.clr[0]}</b>회 · 하드 <b>${A.clr[1]}</b>회 · 플레이 ${A.games-(A.mg|0)}회</p><p>🌐 멀티 클리어<br>노말 <b>${(A.mclr||[0,0])[0]}</b>회 · 하드 <b>${(A.mclr||[0,0])[1]}</b>회 · 플레이 ${A.mg|0}회</p>${clBox()}</div>
  <div class="pfr"><div class="pft"><b>대표 디지몬</b>${GR.slice(0,1).map((g,i)=>`<button class="${i===PFG?'on':''}" onclick="PFG=${i};LM='';renderLobby()">${g}</button>`).join('')}</div>
   <div class="pfg" id="pfg">${list.map(n=>`<button class="pfc${n===A.rep?' on':''}${repOk(n)?'':' lk'}" onclick="pfPick('${n}')"><i${pic(n)}></i><span>${n}</span>${repOk(n)?'':'<em>🔒 +3강</em>'}</button>`).join('')}</div>
-  <p class="pfm">${LM||'지금은 성장기만 대표로 등록할 수 있어요.'}</p></div></div></div>`}
+  <p class="pfm">${LM||'지금은 성장기만 대표로 등록할 수 있어요.'}</p>${ttlH()}</div></div></div>`}
 function pfRe(){const y=$('pfg')?$('pfg').scrollTop:0;renderLobby();const e=$('pfg');if(e)e.scrollTop=y}
 function pfPick(n){if(repOk(n)){A.rep=n;save();LM=`${n}을 대표로 등록했어요.`}else LM=`${n}은 +3강부터 대표로 등록할 수 있어요. (지금 +${A.enh[n]||0}강)`;pfRe()}
 let TPSEL=0,TPM='';
@@ -2754,7 +2769,7 @@ function rkInfo(){const R=rkSeason();return `<div class="rkin"><b>🏆 이번 �
 const rkMon=m=>Math.max(0,50-m)*6; /* 필드 몬스터: 1마리 적을 때마다 +6 (0마리 +300 · 10마리 +240 · 25마리 +150) */
 function rkEnd(win){if(!S.rank||S.tut)return null;const R=rkSeason(),mv=win&&rkMvp(),n=win?rkLeft():0,b=win?rkBonus(n):0,mc=S.mon.length,mb=win?rkMon(mc):0,p=win?300+b+mb+(mv?500:0):100;
  R.pt+=p;R.g++;if(win)R.w++;if(mv)R.mv++;R.best=Math.max(R.best,p);return{p,n,b,mv,win,mc,mb}}
-function finish(win){if(S.mp)mpFin(win);sfx(win?'win':'lose');msEnd(win);const RK=rkEnd(win);if(win&&S.hard&&!S.tut&&!A.rku&&(!S.mp||rkMvp()))A.rku=1; /* 랭크 해금: 하드에서 판 MVP로 클리어 (솔로 하드 클리어 포함) */const c=Math.floor((S.earned*.1+(win?(S.hard?900:500):0))*(win&&S.hard&&S.clean?1.5:1));A.coin+=c;A.games++;if(S.mp){A.mg=(A.mg|0)+1;if(win){A.mclr=A.mclr||[0,0];A.mclr[S.hard?1:0]++}}else{if(win){A.clr=A.clr||[0,0];A.clr[S.hard?1:0]++}A.best[S.hard]=Math.max(A.best[S.hard],win?30:S.r-1)}S.msg+=' · 디지코인 +'+c;save();
+function finish(win){if(S.mp)mpFin(win);sfx(win?'win':'lose');msEnd(win);const RK=rkEnd(win);if(win&&S.hard&&!S.tut&&!A.rku&&(!S.mp||rkMvp()))A.rku=1; /* 랭크 해금: 하드에서 판 MVP로 클리어 (솔로 하드 클리어 포함) */const c=Math.floor((S.earned*.1+(win?(S.hard?900:500):0))*(win&&S.hard&&S.clean?1.5:1));A.coin+=c;A.games++;if(S.mp){A.mg=(A.mg|0)+1;if(win){A.mclr=A.mclr||[0,0];A.mclr[S.hard?1:0]++}}else{if(win){A.clr=A.clr||[0,0];A.clr[S.hard?1:0]++}A.best[S.hard]=Math.max(A.best[S.hard],win?30:S.r-1)}{const tn=ttlChk();if(tn)S.msg+=' · 새 칭호 '+tn+'개!'}S.msg+=' · 디지코인 +'+c;save();
  const why=win?'30라운드를 모두 막아내고 스토리 마왕 '+SZ.length+'체도 모두 파괴했습니다!':S.msg.replace(/^패배: /,'').replace(/ · 디지코인.*$/,''),g=$('gov');
  g.innerHTML=`<div class="gb2" style="--gc:${win?'#ffd54a':'#ff4d5e'}"><div class="gt">${win?'🏆 클리어!':S.mp?'💀 탈락':'💀 사망'}</div><div class="gs">${why}</div><div class="gst"><span>도달 라운드 <b>${win?30:S.r}R</b></span><span>획득 디지코인 <b>+${c}</b></span><span>${S.hard?'하드':'노말'} 최고 <b>${A.best[S.hard]}R</b></span></div>${RK?`<div class="grk">🏆 랭크 점수 <b>+${RK.p}</b><small>${RK.win?`클리어 300 · 남은 유닛 ${RK.n} → +${RK.b} · 몬스터 ${RK.mc}마리 → +${RK.mb}${RK.mv?' · MVP +500':''}`:'탈락 100'} · 이번 시즌 ${A.rk.pt.toLocaleString()}점</small></div>`:''}${gotH()}${S.mp?mpRes():'<div class="gbt"><button class="p" onclick="showLobby()">로비로 나가기</button></div>'}</div>`}
 /* ===== 스타터 팩 (캐쉬로 사는 상품) — 테이머마다 한 팩씩 · 팩마다 계정에서 1번만 · 정수는 바로 보유 정수에 들어가요 ===== */
@@ -3011,7 +3026,7 @@ function msInit(){const ms=A.ms||(A.ms={}),dk=msDay(),wk=msWeek();if(A.dtm){A.co
  if(ms.wk!==wk){ms.wk=wk;ms.wa=0;ms.w=msPick('w'+wk,'dall',MSP.w.filter(k=>k!=='dz'||MIS.some(m=>tEnh(m[0])>0))) /* 분해는 테이머를 +1강 이상 올린 뒤에만 주간 미션에 나와요 */}
  return ms}
 let MSDIRTY=0;
-function msAdd(ev,v,quiet){const ms=msInit();let ch=0; /* ev: 세는 일. tam3은 v가 테이머 이름 */
+function msAdd(ev,v,quiet){if(LTK[ev]&&typeof v==='number'){A.lt=A.lt||{};A.lt[ev]=(A.lt[ev]|0)+v}const ms=msInit();let ch=0; /* ev: 세는 일. tam3은 v가 테이머 이름 */
  for(const L of[ms.d,ms.w])for(const m of L){if(MSD[m.id][2]!==ev||msOk(m))continue;
   if(ev==='tam3'){m.t=m.t||[];if(m.t.includes(v))continue;m.t.push(v);m.p=Math.min(msT(m),m.t.length)}else m.p=Math.min(msT(m),m.p+v);ch=1}
  if(!ch)return;MSDIRTY=1;if(!ms.dc&&ms.d.every(msOk)){ms.dc=1;msAdd('dall',1,1)}if(!quiet)save()}
