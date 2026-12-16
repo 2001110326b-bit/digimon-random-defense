@@ -5,5 +5,6 @@ window.FIREBASE_CONFIG = {
   projectId: "digimon-random-defense",
   storageBucket: "digimon-random-defense.firebasestorage.app",
   messagingSenderId: "566560484087",
-  appId: "1:566560484087:web:21fc8f3fab0643345d41f2"
+  appId: "1:566560484087:web:21fc8f3fab0643345d41f2",
+  measurementId: "G-K129VBVYKR"
 };
