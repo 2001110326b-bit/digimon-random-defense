@@ -609,6 +609,16 @@ html.lsub #lobby button.shc.soon{filter:grayscale(.6) brightness(.8);border-styl
 #lobby .dvc i{font-style:normal;font-size:17px}#lobby .dvc b{font-size:12px}#lobby .dvc small{font-size:10px;opacity:.8}
 #lobby .dvc.on{background:linear-gradient(#ffe36a,#f0a81c)!important;border-color:#fff3b0!important;color:#3a1d00!important;-webkit-text-fill-color:#3a1d00!important}
 #lobby .dvc.z{opacity:.4}#lobby .dvc.x{background:linear-gradient(#6b7080,#3a3e4a)!important;border-color:#a0a6b8!important}
+
+/* 도감: 왼쪽(목록·필터) 크게, 오른쪽 그림 작게 */
+@media(min-width:461px){.dvw{grid-template-columns:minmax(260px,44%) minmax(0,1fr)!important;gap:14px}}
+#lobby .dvt button{font-size:16px!important;padding:7px 10px!important}#lobby .dvt button small{font-size:13px}
+.dvfr{gap:7px!important}
+#lobby .dvc{padding:6px 2px 5px!important}#lobby .dvc i{width:auto!important;height:auto!important;background:none!important;border:0!important;font-size:22px!important}#lobby .dvc b{font-size:15px!important}#lobby .dvc small{font-size:12px!important}
+#lobby .dvi{font-size:16px!important;padding:6px 10px!important;gap:10px}.dvi i{width:40px!important;height:40px!important}
+#dvcv{width:62%!important;display:block;margin:0 auto!important}
+
+.dvt{grid-template-columns:repeat(5,1fr)!important}#lobby .dvt button{font-size:15px!important;padding:6px 2px!important;text-align:center!important;border-left-width:2px!important;display:flex;flex-direction:column;align-items:center;line-height:1.15}#lobby .dvt button small{display:block;font-size:12px}
 </style></head><body>
 <div id="intro"><canvas id="ic"></canvas><div class="pak"><i>&lt;&lt;</i> PRESS ANY KEY <i class="r">&gt;&gt;</i></div></div><div id="lobby"></div><div id="game" hidden><div id="stg">
 <canvas id="c" width="1920" height="1080"></canvas>
