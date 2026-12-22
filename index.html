@@ -714,6 +714,8 @@ html.lsub #lobby button.shc.soon{filter:grayscale(.6) brightness(.8);border-styl
 #pfw .bdgs button{flex:none;flex-direction:row!important;align-items:center!important;width:auto;min-height:0!important;padding:3px 10px 3px 4px!important;gap:6px!important;font-size:12px}
 #pfw .bdgs .bdg{width:24px;height:24px;margin:0;display:block}
 #pfw .bdgs button small{font-size:11.5px;opacity:1;line-height:1.2}
+/* 뽑기: 왼쪽 목록만 안에서 스크롤 (오른쪽 큰 그림 높이에 맞춤) */
+@media(min-width:701px){#lobby .gch{align-items:stretch}#lobby .gcl{contain:size;overflow-y:auto;overflow-x:hidden;padding-right:2px}}
 </style></head><body>
 <div id="intro"><canvas id="ic"></canvas><div class="pak"><i>&lt;&lt;</i> PRESS ANY KEY <i class="r">&gt;&gt;</i></div></div><div id="lobby"></div><div id="game" hidden><div id="stg">
 <canvas id="c" width="1920" height="1080"></canvas>
